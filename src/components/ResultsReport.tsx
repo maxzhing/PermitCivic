@@ -1,0 +1,319 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { Check, ClipboardCopy, Download, HelpCircle } from "lucide-react";
+import { EASE_OUT } from "@/lib/motion";
+import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
+import type { AnalysisResponse, RuleStatus, Verdict } from "@/lib/types";
+
+const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
+  "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "Fits the county rules as proposed" },
+  "CONDITIONAL / NEEDS VARIANCE": { color: "#D97706", tint: "rgba(217,119,6,0.08)", note: "Can work once the blockers are resolved" },
+  RESTRICTED: { color: "#E11D48", tint: "rgba(225,29,72,0.06)", note: "Does not fit this pathway as proposed" },
+  "INSUFFICIENT INFO": { color: "#475569", tint: "rgba(71,85,105,0.07)", note: "More project detail is needed" },
+};
+
+const STATUS_STYLE: Record<RuleStatus, string> = {
+  PASS: "bg-pass/10 text-[#047857] ring-pass/25",
+  WARNING: "bg-warn/10 text-[#B45309] ring-warn/30",
+  BLOCKER: "bg-block/10 text-[#BE123C] ring-block/25",
+};
+
+/** Keep zone names like "R-60" on one line. */
+const nb = (s: string) => s.replace(/\bR-(\d+)/g, "R\u2011$1");
+
+const cascade: Variants = {
+  hidden: {},
+  show: { transition: { delayChildren: 0.2, staggerChildren: 0.06 } },
+};
+const item: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.42, ease: EASE_OUT } },
+};
+
+export function ResultsReport({ report }: { report: AnalysisResponse }) {
+  const [done, setDone] = useState<ReadonlySet<number>>(() => new Set());
+  const [copied, setCopied] = useState(false);
+  const tone = VERDICT_TONE[report.verdict];
+  const counts = report.deterministicFlags.reduce(
+    (acc, f) => ({ ...acc, [f.status]: acc[f.status] + 1 }),
+    { PASS: 0, WARNING: 0, BLOCKER: 0 } as Record<RuleStatus, number>,
+  );
+  const total = report.actionChecklist.length;
+
+  const toggle = (n: number) =>
+    setDone((prev) => {
+      const next = new Set(prev);
+      if (next.has(n)) next.delete(n);
+      else next.add(n);
+      return next;
+    });
+
+  const copyReport = async () => {
+    try {
+      await navigator.clipboard.writeText(reportToMarkdown(report, done));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* Clipboard unavailable; the download button still works. */
+    }
+  };
+
+  const downloadChecklist = () => {
+    const blob = new Blob([checklistToMarkdown(report, done)], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `permitclear-checklist-${report.inputs.zone.toLowerCase()}-${report.inputs.aduType.toLowerCase()}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="grid gap-5">
+      {/* Verdict ------------------------------------------------------------------ */}
+      <motion.article
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.36, ease: EASE_OUT }}
+        className="overflow-hidden rounded-2xl border border-hairline bg-card"
+      >
+        <div className="h-1.5" style={{ backgroundColor: tone.color }} />
+        <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_280px]">
+          <div className="min-w-0">
+            <p className="text-[13px] text-muted">{tone.note}</p>
+            <h2 className="mt-1 text-[clamp(1.75rem,4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.025em]" style={{ color: tone.color }}>
+              {report.verdict}
+            </h2>
+            <p className="mt-4 max-w-[68ch] text-[15.5px] leading-relaxed text-ink">{nb(report.plainEnglishSummary)}</p>
+            <p className="mt-4 max-w-[68ch] text-[13.5px] leading-relaxed text-ink-2">
+              <span className="font-medium text-ink">Timeline: </span>
+              {report.estimatedTimeline}
+            </p>
+          </div>
+          <aside className="grid content-start gap-4 rounded-xl p-4 ring-1 ring-hairline" style={{ backgroundColor: tone.tint }}>
+            <div>
+              <div className="flex items-baseline justify-between text-[12.5px] text-ink-2">
+                <span>Confidence</span>
+                <span className="font-mono text-[20px] font-semibold text-ink tabular">{report.confidenceScore}</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white">
+                <motion.div
+                  className="h-full origin-left rounded-full"
+                  style={{ backgroundColor: tone.color }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: report.confidenceScore / 100 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }}
+                />
+              </div>
+            </div>
+            <dl className="grid gap-1.5 text-[12.5px]">
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted">Rules</dt>
+                <dd className="font-mono text-ink tabular">
+                  <span className="text-[#047857]">{counts.PASS} pass</span>, <span className="text-[#B45309]">{counts.WARNING} warn</span>,{" "}
+                  <span className="text-[#BE123C]">{counts.BLOCKER} block</span>
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted">Dataset</dt>
+                <dd className="font-mono text-ink">v{report.dataset.datasetVersion}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted">Effective</dt>
+                <dd className="font-mono text-ink">{report.dataset.effectiveDate}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted">Mode</dt>
+                <dd className="text-right font-medium text-ink">
+                  {report.analysisMode === "GEMINI_ENRICHED" ? "Rules + Gemini" : "Rule engine only"}
+                </dd>
+              </div>
+            </dl>
+            {report.modeReason ? <p className="text-[11.5px] leading-snug text-muted">{report.modeReason}</p> : null}
+          </aside>
+        </div>
+      </motion.article>
+
+      <motion.div variants={cascade} initial="hidden" animate="show" className="grid gap-5">
+        {/* 1. Deterministic rule audit ------------------------------------------- */}
+        <motion.section variants={item} className="rounded-2xl border border-hairline bg-card" aria-labelledby="audit-h">
+          <header className="flex flex-wrap items-baseline gap-x-3 border-b border-hairline px-5 py-3.5 sm:px-6">
+            <h3 id="audit-h" className="text-[15px] font-semibold">
+              Deterministic rule audit
+            </h3>
+            <p className="text-[12.5px] text-muted">{report.dataset.ordinance}</p>
+          </header>
+          <ul className="divide-y divide-hairline">
+            {report.deterministicFlags.map((f) => (
+              <li key={f.ruleId + f.label} className="grid gap-x-4 gap-y-1 px-5 py-3 sm:grid-cols-[92px_72px_1fr] sm:px-6 lg:grid-cols-[92px_72px_1fr_minmax(0,300px)]">
+                <span className={`inline-flex h-6 w-fit items-center rounded-md px-2 font-mono text-[11px] font-semibold ring-1 ${STATUS_STYLE[f.status]}`}>{f.status}</span>
+                <span className="font-mono text-[12px] leading-6 text-muted">{f.ruleId}</span>
+                <span className="text-[13.5px] leading-6 text-ink">{nb(f.label)}</span>
+                <span className="font-mono text-[11.5px] leading-6 text-ink-2 sm:col-start-3 lg:col-start-auto lg:text-right">{f.citation}</span>
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+
+        {/* 2. Hidden traps ---------------------------------------------------------- */}
+        {report.hiddenTraps.length > 0 ? (
+          <motion.section variants={item} aria-labelledby="traps-h">
+            <h3 id="traps-h" className="mb-3 text-[15px] font-semibold">
+              Hidden bureaucratic traps
+            </h3>
+            <div className="grid gap-3 md:grid-cols-2">
+              {report.hiddenTraps.map((t) => (
+                <motion.article
+                  key={t.title}
+                  whileHover={{ y: -2, boxShadow: "0 14px 30px -18px rgba(15,23,42,0.30)" }}
+                  transition={{ duration: 0.16 }}
+                  className="flex flex-col rounded-xl border border-hairline bg-card p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                >
+                  <h4 className="text-[14.5px] font-semibold leading-snug">{t.title}</h4>
+                  <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-ink-2">{t.explanation}</p>
+                  <div className="mt-3 grid gap-1 border-t border-dashed border-hairline pt-3 text-[12px]">
+                    <p className="font-mono text-muted">{t.ruleCitation}</p>
+                    <p className="font-medium text-[#B45309]">{t.estimatedCostImpact}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </motion.section>
+        ) : null}
+
+        {/* 3. Action checklist ------------------------------------------------------ */}
+        <motion.section variants={item} className="rounded-2xl border border-hairline bg-card" aria-labelledby="check-h">
+          <header className="border-b border-hairline px-5 py-3.5 sm:px-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 id="check-h" className="text-[15px] font-semibold">
+                Permit checklist, in filing order
+              </h3>
+              <span className="font-mono text-[12px] text-muted tabular">
+                {done.size}/{total} done
+              </span>
+            </div>
+            <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-hairline">
+              <motion.div
+                className="h-full origin-left rounded-full bg-pass"
+                initial={false}
+                animate={{ scaleX: total ? done.size / total : 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              />
+            </div>
+          </header>
+          <ol className="divide-y divide-hairline">
+            {report.actionChecklist.map((s) => {
+              const isDone = done.has(s.stepNumber);
+              return (
+                <li key={s.stepNumber}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(s.stepNumber)}
+                    aria-pressed={isDone}
+                    className="grid w-full grid-cols-[28px_1fr] gap-3 px-5 py-4 text-left transition-colors hover:bg-canvas/60 sm:px-6"
+                  >
+                    <span
+                      className={`mt-0.5 grid size-6 place-items-center rounded-full border transition-colors ${
+                        isDone ? "border-pass bg-pass text-white" : "border-[#CBD5E1] text-muted"
+                      }`}
+                    >
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        {isDone ? (
+                          <motion.span
+                            key="check"
+                            initial={{ scale: 0.8 }}
+                            animate={{ scale: [0.8, 1.1, 1] }}
+                            exit={{ scale: 0.8, opacity: 0 }}
+                            transition={{ duration: 0.22, ease: EASE_OUT }}
+                          >
+                            <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                          </motion.span>
+                        ) : (
+                          <motion.span key="num" className="font-mono text-[11px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                            {s.stepNumber}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </span>
+                    <span className={`min-w-0 transition-opacity duration-200 ${isDone ? "opacity-55" : ""}`}>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-ink px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-white">{s.agency}</span>
+                        <span className={`text-[14px] font-medium text-ink ${isDone ? "line-through decoration-ink/50" : ""}`}>{s.action}</span>
+                      </span>
+                      <span className="mt-2 grid gap-x-6 gap-y-1 text-[12.5px] text-ink-2 sm:grid-cols-[1fr_auto]">
+                        <span>
+                          <span className="text-muted">Bring: </span>
+                          {s.requiredFormOrDoc}
+                        </span>
+                        <span className="font-mono text-ink tabular sm:text-right">{s.estimatedFee}</span>
+                      </span>
+                      <span className="mt-1.5 block text-[12.5px] italic text-muted">{s.proTip}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </motion.section>
+
+        {/* 4. Inspector questions + export ------------------------------------------ */}
+        <motion.section variants={item} className="rounded-2xl border border-hairline bg-card p-5 sm:p-6" aria-labelledby="q-h">
+          <h3 id="q-h" className="flex items-center gap-2 text-[15px] font-semibold">
+            <HelpCircle className="size-4 text-muted" aria-hidden />
+            Ask the inspector
+          </h3>
+          <ol className="mt-3 grid gap-2.5">
+            {report.questionsToAskInspector.map((q, i) => (
+              <li key={q} className="grid grid-cols-[22px_1fr] gap-2 text-[14px] leading-relaxed">
+                <span className="font-mono text-[12px] leading-[22px] text-muted">{i + 1}.</span>
+                <span>{q}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
+            <button
+              type="button"
+              onClick={copyReport}
+              className="inline-flex h-10 min-w-[200px] items-center justify-center gap-2 rounded-lg border border-hairline px-4 text-[13.5px] font-medium transition-colors hover:border-ink/40"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {copied ? (
+                  <motion.span
+                    key="copied"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="inline-flex items-center gap-2 text-pass"
+                  >
+                    <Check className="size-4" strokeWidth={2.5} aria-hidden /> Copied!
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="copy"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <ClipboardCopy className="size-4" aria-hidden /> Copy Markdown Report
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+            <button
+              type="button"
+              onClick={downloadChecklist}
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-ink-2"
+            >
+              <Download className="size-4" aria-hidden /> Download Checklist (.md)
+            </button>
+          </div>
+        </motion.section>
+      </motion.div>
+    </div>
+  );
+}
