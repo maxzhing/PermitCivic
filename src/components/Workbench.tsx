@@ -148,6 +148,11 @@ export function Workbench({
   const ids = useId();
 
   const set = <K extends keyof Params>(key: K, value: Params[K]) => setParams((p) => ({ ...p, [key]: value }));
+  // The goal text a preset wrote. If the user then changes the project by hand and has not edited
+  // that text, it no longer describes the project, so it is cleared rather than left to contradict it.
+  const [presetGoal, setPresetGoal] = useState<string | null>(null);
+  const setProject = <K extends "municipality" | "zone" | "aduType" | "sqft">(key: K, value: Params[K]) =>
+    setParams((p) => ({ ...p, [key]: value, goal: presetGoal !== null && p.goal === presetGoal ? "" : p.goal }));
 
   const readFile = useCallback(async (file: File) => {
     if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
@@ -236,6 +241,7 @@ export function Workbench({
   const applyPreset = (preset: Preset) => {
     const source: DocSource = { kind: "sample", id: preset.docId };
     setParams(preset.params);
+    setPresetGoal(preset.params.goal);
     setDoc(source);
     setUpload({ status: "idle" });
     void run(preset.params, source);
@@ -260,9 +266,9 @@ export function Workbench({
           <p className="text-[13px] text-muted">Pick a rulebook, describe the project, run the check.</p>
         </div>
 
-        <div className="grid lg:grid-cols-12">
+        <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           {/* Step 1 ------------------------------------------------------------ */}
-          <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:border-r">
+          <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:border-r">
             <StepHeading n={1} id={`${ids}-s1`} title="Document source" />
             <LayoutGroup id="docs">
               <div className="mt-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Built-in Montgomery County documents">
@@ -368,24 +374,10 @@ export function Workbench({
                 </dd>
               </dl>
             ) : null}
-
-            <div className="mt-6 hidden rounded-xl border border-hairline bg-canvas/50 p-4 lg:block">
-              <SitePlan
-                zone={params.zone}
-                aduType={params.aduType}
-                aduSqFt={toNum(params.sqft)}
-                primarySqFt={toNum(params.primarySqFt) || 2000}
-                lotSqFt={toNum(params.lotSqFt) || geometry.minLot}
-                sideSetbackFt={geometry.side}
-                rearSetbackFt={geometry.rear}
-                maxCoveragePct={geometry.maxCoverage}
-                legacyGarageSetbackFt={legacyGarageSetbackFt}
-              />
-            </div>
           </section>
 
           {/* Step 2 ------------------------------------------------------------ */}
-          <section aria-labelledby={`${ids}-s2`} className="border-t border-hairline p-5 sm:p-6 lg:col-span-7 lg:border-t-0">
+          <section aria-labelledby={`${ids}-s2`} className="border-t border-hairline p-5 sm:p-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:border-t-0">
             <StepHeading n={2} id={`${ids}-s2`} title="Project parameters" />
 
             <div className="mt-4">
@@ -412,7 +404,7 @@ export function Workbench({
                 <select
                   id={`${ids}-muni`}
                   value={params.municipality}
-                  onChange={(e) => set("municipality", e.target.value as Municipality)}
+                  onChange={(e) => setProject("municipality", e.target.value as Municipality)}
                   className={inputCls}
                 >
                   {(Object.keys(MUNICIPALITY_LABELS) as Municipality[]).map((m) => (
@@ -428,7 +420,7 @@ export function Workbench({
                   name={`${ids}-zone`}
                   value={params.zone}
                   options={ZONES.map((z) => ({ value: z, label: z }))}
-                  onChange={(v) => set("zone", v)}
+                  onChange={(v) => setProject("zone", v)}
                   mono
                   grid
                 />
@@ -440,7 +432,7 @@ export function Workbench({
               </Field>
 
               <Field label="Proposed ADU floor area" htmlFor={`${ids}-sqft`}>
-                <NumberInput id={`${ids}-sqft`} value={params.sqft} onChange={(v) => set("sqft", v)} unit="sq ft" />
+                <NumberInput id={`${ids}-sqft`} value={params.sqft} onChange={(v) => setProject("sqft", v)} unit="sq ft" />
               </Field>
 
               <Field label="Structure type" className="sm:col-span-2">
@@ -448,7 +440,7 @@ export function Workbench({
                   name={`${ids}-type`}
                   value={params.aduType}
                   options={(Object.keys(ADU_TYPE_LABELS) as AduType[]).map((t) => ({ value: t, label: ADU_TYPE_LABELS[t] }))}
-                  onChange={(v) => set("aduType", v)}
+                  onChange={(v) => setProject("aduType", v)}
                 />
               </Field>
 
@@ -499,6 +491,25 @@ export function Workbench({
               </Field>
             </div>
           </section>
+
+          {/* Live site plan: its own grid cell. Phones and tablets get it after the parameters, so
+              it sits next to the inputs that change it; desktop keeps it under step 1. */}
+          <div className="border-t border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:border-r lg:border-t-0 lg:pt-0">
+            <p className="mb-2 text-[12.5px] font-medium text-ink-2 lg:sr-only">Live site plan</p>
+            <div className="mx-auto w-full max-w-[360px] rounded-xl border border-hairline bg-canvas/50 p-4 lg:max-w-none">
+              <SitePlan
+                zone={params.zone}
+                aduType={params.aduType}
+                aduSqFt={toNum(params.sqft)}
+                primarySqFt={toNum(params.primarySqFt) || 2000}
+                lotSqFt={toNum(params.lotSqFt) || geometry.minLot}
+                sideSetbackFt={geometry.side}
+                rearSetbackFt={geometry.rear}
+                maxCoveragePct={geometry.maxCoverage}
+                legacyGarageSetbackFt={legacyGarageSetbackFt}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-3 border-t border-hairline bg-canvas/60 px-5 py-4 sm:flex-row sm:items-center sm:px-6">

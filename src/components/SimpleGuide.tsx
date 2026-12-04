@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, type Variants } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, type Variants } from "framer-motion";
 import {
   ArrowRight,
   BadgePercent,
@@ -19,7 +19,7 @@ import {
   ShowerHead,
   X,
 } from "lucide-react";
-import { EASE_OUT, PRESS, VIEWPORT_ONCE } from "@/lib/motion";
+import { EASE_OUT, PRESS } from "@/lib/motion";
 import { useMode } from "./ModeContext";
 
 interface Concept {
@@ -113,6 +113,10 @@ const STEPS = [
 ] as const;
 
 const grid: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.065 } } };
+/** The 12 cards stack into a ~2,700 px column on phones; start the reveal when its top is in view. */
+const LIST_VIEWPORT = { once: true, margin: "0px 0px -60px 0px" } as const;
+const SETTLED = { opacity: 1, y: 0, transition: { duration: 0 } };
+
 const card: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
@@ -134,8 +138,11 @@ function highlight(text: string, q: string): React.ReactNode {
 export function SimpleGuide() {
   const { selectMode } = useMode();
   const [query, setQuery] = useState("");
+  // After the first staggered reveal, cards that come back when a search is cleared appear at once.
+  const [revealed, setRevealed] = useState(false);
   const deferred = useDeferredValue(query.trim());
   const needle = deferred.toLowerCase();
+  const settled = revealed || needle !== "";
   const visible = needle
     ? CONCEPTS.filter((c) => `${c.term} ${c.body} ${c.keywords}`.toLowerCase().includes(needle))
     : CONCEPTS;
@@ -157,11 +164,19 @@ export function SimpleGuide() {
           <label className="relative block">
             <span className="sr-only">Search the guide</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+            {/* type="text": a search input adds the browser's own clear icon next to ours. */}
             <input
-              type="search"
+              type="text"
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              spellCheck={false}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a term, like DHCA or septic"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setQuery("");
+              }}
+              placeholder="Search terms"
               className="h-12 w-full rounded-xl border border-hairline bg-canvas pl-10 pr-10 text-[15px] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-ink"
             />
             {query ? (
@@ -188,34 +203,40 @@ export function SimpleGuide() {
             <p className="text-[15px] font-medium">No term matches “{deferred}”.</p>
             <p className="mt-1 text-[14px] text-muted">Try a shorter word, like setback, fee, water or license.</p>
           </div>
-        ) : (
-          <motion.ul
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
-            variants={grid}
-            initial="hidden"
-            whileInView="show"
-            viewport={VIEWPORT_ONCE}
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map(({ term, body, Icon }) => (
-                <motion.li
-                  key={term}
-                  layout
-                  variants={card}
-                  exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.16 } }}
-                  whileHover={{ y: -3, transition: { duration: 0.16 } }}
-                  className="flex flex-col rounded-2xl border border-hairline bg-card p-5 transition-colors duration-150 hover:border-ink/25"
-                >
-                  <span className="grid size-10 place-items-center rounded-xl bg-canvas text-ink ring-1 ring-hairline">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="mt-4 text-[16px] font-semibold leading-snug">{highlight(term, deferred)}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-ink-2">{highlight(body, deferred)}</p>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </motion.ul>
-        )}
+        ) : null}
+        {/* Stays mounted while a search shows nothing, so the reveal never replays. */}
+        <motion.ul
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          variants={grid}
+          initial="hidden"
+          whileInView="show"
+          viewport={LIST_VIEWPORT}
+        >
+          {/* No layout or exit animation: filtering snaps, so a leaving card never overlaps the
+              ones taking its place. Only the first reveal is staggered; once it has played, or as
+              soon as someone searches, cards are pinned fully visible with no transition. */}
+          {visible.map(({ term, body, Icon }, i) => (
+            <motion.li
+              key={term}
+              variants={card}
+              initial={settled ? false : undefined}
+              animate={settled ? SETTLED : undefined}
+              // The list itself animates nothing, so it reports "complete" at once; the last card
+              // finishing its "show" entrance is the real end of the reveal.
+              onAnimationComplete={
+                !settled && i === visible.length - 1 ? (def) => def === "show" && setRevealed(true) : undefined
+              }
+              whileHover={{ y: -3, transition: { duration: 0.16 } }}
+              className="flex flex-col rounded-2xl border border-hairline bg-card p-5 transition-colors duration-150 hover:border-ink/25"
+            >
+              <span className="grid size-10 place-items-center rounded-xl bg-canvas text-ink ring-1 ring-hairline">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <h3 className="mt-4 text-[16px] font-semibold leading-snug">{highlight(term, deferred)}</h3>
+              <p className="mt-2 text-[15px] leading-[1.65] text-ink-2">{highlight(body, deferred)}</p>
+            </motion.li>
+          ))}
+        </motion.ul>
       </section>
 
       <Timeline onDone={() => selectMode("workbench", { scroll: true })} />

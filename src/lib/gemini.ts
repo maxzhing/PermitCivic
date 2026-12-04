@@ -9,10 +9,16 @@ import type { AnalysisReport, HiddenTrap } from "./types";
  */
 const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"] as const;
 const MAX_DOC_CHARS = 60_000;
-/** Total time for all attempts; leaves headroom inside the route's 30 s maxDuration. */
-const TOTAL_BUDGET_MS = 24_000;
+/**
+ * A slow model must not hold the report hostage: each attempt is cut off at 6.5 s, and all
+ * attempts share the same 6.5 s, so the deterministic report is back within about 6.5 s even
+ * when the free tier is slow. A fast failure (a 429 in a few hundred ms) still leaves time
+ * to try the next model.
+ */
+const ATTEMPT_TIMEOUT_MS = 6_500;
+const TOTAL_BUDGET_MS = 6_500;
 /** Below this, another attempt cannot finish, so stop and fall back to the engine. */
-const MIN_ATTEMPT_MS = 4_000;
+const MIN_ATTEMPT_MS = 2_500;
 
 export function geminiModelChain(env = process.env.GEMINI_MODELS): string[] {
   const fromEnv = (env ?? "")
@@ -130,7 +136,7 @@ export async function enrichWithGemini(args: {
           // 2.5 Flash models "think" by default; this task does not need it, and skipping it
           // cuts latency and token use, which keeps free-tier requests under quota and on time.
           ...(model.startsWith("gemini-2.5-flash") ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
-          abortSignal: AbortSignal.timeout(remaining),
+          abortSignal: AbortSignal.timeout(Math.min(remaining, ATTEMPT_TIMEOUT_MS)),
         },
       });
       const raw = response.text;
