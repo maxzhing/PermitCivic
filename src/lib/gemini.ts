@@ -1,13 +1,14 @@
-import { ApiError, GoogleGenAI, Type, type Schema } from "@google/genai";
+import { ApiError, GoogleGenAI, ThinkingLevel, Type, type Schema, type ThinkingConfig } from "@google/genai";
 import type { AnalysisReport, HiddenTrap } from "./types";
 
 /**
- * Models tried in order until one returns a usable report. Free-tier quotas on Google AI
- * Studio are per model, so a 429 on the first model often succeeds on the next.
- * gemini-2.0-flash is not in the default chain: Google shut it down on June 1, 2026, and
- * every call to it now fails. Override with GEMINI_MODELS="model-a,model-b".
+ * Models tried in order until one returns a usable report. gemini-3.5-flash-lite is built for
+ * fast, high-volume structured output, which suits the 6.5 s budget below. Free-tier quotas on
+ * Google AI Studio are per model, so a 429 on it often succeeds on gemini-2.5-flash-lite.
+ * gemini-2.0-flash is not in the chain: Google shut it down on June 1, 2026.
+ * Override with GEMINI_MODELS="model-a,model-b".
  */
-const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"] as const;
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"] as const;
 const MAX_DOC_CHARS = 60_000;
 /**
  * A slow model must not hold the report hostage: each attempt is cut off at 6.5 s, and all
@@ -133,9 +134,7 @@ export async function enrichWithGemini(args: {
           responseMimeType: "application/json",
           responseSchema: reportSchema,
           temperature: 0.2,
-          // 2.5 Flash models "think" by default; this task does not need it, and skipping it
-          // cuts latency and token use, which keeps free-tier requests under quota and on time.
-          ...(model.startsWith("gemini-2.5-flash") ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+          ...thinkingFor(model),
           abortSignal: AbortSignal.timeout(Math.min(remaining, ATTEMPT_TIMEOUT_MS)),
         },
       });
@@ -158,6 +157,17 @@ export async function enrichWithGemini(args: {
   }
 
   return { ok: false, reason: reasonFor(failures) };
+}
+
+/**
+ * This task rewrites prose around a finished report; it needs no reasoning, and thinking only
+ * adds latency and tokens. Gemini 3.x models take a thinking level (MINIMAL is the lowest);
+ * 2.5 Flash models take a token budget (0 turns it off). Other models keep their defaults.
+ */
+function thinkingFor(model: string): { thinkingConfig?: ThinkingConfig } {
+  if (/^gemini-3(\.\d+)?-flash/.test(model)) return { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } };
+  if (model.startsWith("gemini-2.5-flash")) return { thinkingConfig: { thinkingBudget: 0 } };
+  return {};
 }
 
 const str = (v: unknown, max = 1200): string | null =>
