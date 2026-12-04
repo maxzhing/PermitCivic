@@ -1,0 +1,108 @@
+export type Municipality = "UNINCORPORATED" | "ROCKVILLE" | "GAITHERSBURG" | "TAKOMA_PARK";
+export type ZoneId = "R-60" | "R-90" | "R-200";
+export type AduType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
+export type RuleStatus = "PASS" | "WARNING" | "BLOCKER";
+export type Agency = "DHCA" | "DPS" | "WSSC" | "Municipality";
+
+export type Verdict =
+  | "LIKELY ALLOWED"
+  | "CONDITIONAL / NEEDS VARIANCE"
+  | "RESTRICTED"
+  | "INSUFFICIENT INFO";
+
+export interface StructuredInputs {
+  municipality: Municipality;
+  zone: ZoneId;
+  aduType: AduType;
+  /** Proposed ADU gross floor area. */
+  sqft: number;
+  /** Finished floor area of the principal dwelling. */
+  primaryDwellingSqFt?: number;
+  lotSizeSqFt?: number;
+  /** Within 0.5 miles of a Metrorail or Purple Line station. */
+  nearTransit?: boolean;
+  /** An NFPA 13D sprinkler system is in the plans. */
+  sprinklersPlanned?: boolean;
+  /** ADUs the owner already holds in the county (Bill 41-26 caps owners at 2). */
+  existingAdusOwned?: number;
+  /** Owner commits to rent at or below 65% AMI for 10 years (Bill 41-26 fee waiver). */
+  affordableCommitment?: boolean;
+}
+
+export interface DeterministicFlag {
+  ruleId: string;
+  status: RuleStatus;
+  label: string;
+  citation: string;
+}
+
+export interface HiddenTrap {
+  title: string;
+  explanation: string;
+  ruleCitation: string;
+  estimatedCostImpact: string;
+}
+
+export interface ChecklistStep {
+  stepNumber: number;
+  action: string;
+  agency: Agency;
+  requiredFormOrDoc: string;
+  estimatedFee: string;
+  proTip: string;
+}
+
+export interface AnalysisReport {
+  verdict: Verdict;
+  confidenceScore: number;
+  plainEnglishSummary: string;
+  estimatedTimeline: string;
+  deterministicFlags: DeterministicFlag[];
+  hiddenTraps: HiddenTrap[];
+  actionChecklist: ChecklistStep[];
+  questionsToAskInspector: string[];
+}
+
+export type AnalysisMode = "GEMINI_ENRICHED" | "DETERMINISTIC_ENGINE";
+
+export interface AnalysisResponse extends AnalysisReport {
+  analysisMode: AnalysisMode;
+  /** Why the response is deterministic-only, when it is. */
+  modeReason?: string;
+  dataset: { datasetVersion: string; ordinance: string; effectiveDate: string };
+  inputs: Required<StructuredInputs>;
+  documentTitle: string;
+  generatedAt: string;
+}
+
+export interface ExtractResult {
+  text: string;
+  pageCount: number;
+  charCount: number;
+  needsLocalOCR: boolean;
+  title: string;
+  source: "sample" | "upload";
+}
+
+export const MUNICIPALITY_LABELS: Record<Municipality, string> = {
+  UNINCORPORATED: "Bethesda / Silver Spring (Unincorporated MoCo)",
+  ROCKVILLE: "City of Rockville",
+  GAITHERSBURG: "City of Gaithersburg",
+  TAKOMA_PARK: "City of Takoma Park",
+};
+
+export const ADU_TYPE_LABELS: Record<AduType, string> = {
+  DETACHED: "Detached Backyard ADU",
+  ATTACHED: "Attached / Basement ADU",
+  GARAGE_CONVERSION: "Garage Conversion",
+};
+
+/** Mid-sentence form of the structure type. */
+export const ADU_TYPE_PHRASES: Record<AduType, string> = {
+  DETACHED: "detached backyard ADU",
+  ATTACHED: "attached or basement ADU",
+  GARAGE_CONVERSION: "garage conversion",
+};
+
+export const ZONES: readonly ZoneId[] = ["R-60", "R-90", "R-200"];
+export const LOCAL_OCR_THRESHOLD = 100;

@@ -1,0 +1,620 @@
+"use client";
+
+import { useCallback, useId, useRef, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { FileText, FileUp, Loader2, Play, ScanLine } from "lucide-react";
+import { EASE_OUT } from "@/lib/motion";
+import {
+  ADU_TYPE_LABELS,
+  MUNICIPALITY_LABELS,
+  ZONES,
+  type AduType,
+  type AnalysisResponse,
+  type ExtractResult,
+  type Municipality,
+  type ZoneId,
+} from "@/lib/types";
+import { SitePlan } from "./SitePlan";
+import { AnalysisStepper } from "./AnalysisStepper";
+import { OcrBanner } from "./OcrBanner";
+import { ResultsReport } from "./ResultsReport";
+
+export interface SampleDocMeta {
+  id: string;
+  shortLabel: string;
+  title: string;
+  issuer: string;
+  pageCount: number;
+  charCount: number;
+}
+
+export type ZoneGeometry = Record<ZoneId, { side: number; rear: number; minLot: number }>;
+
+type DocSource = { kind: "sample"; id: string } | { kind: "upload"; extract: ExtractResult };
+
+interface Params {
+  municipality: Municipality;
+  zone: ZoneId;
+  aduType: AduType;
+  sqft: string;
+  primarySqFt: string;
+  lotSqFt: string;
+  nearTransit: boolean;
+  sprinklersPlanned: boolean;
+  existingAdus: string;
+  affordable: boolean;
+  goal: string;
+}
+
+interface Preset {
+  label: string;
+  docId: string;
+  params: Params;
+}
+
+const PRESETS: readonly Preset[] = [
+  {
+    label: "750 sq ft detached ADU in Bethesda (R-60 lot)",
+    docId: "zta-26-06",
+    params: {
+      municipality: "UNINCORPORATED",
+      zone: "R-60",
+      aduType: "DETACHED",
+      sqft: "750",
+      primarySqFt: "2200",
+      lotSqFt: "7500",
+      nearTransit: false,
+      sprinklersPlanned: true,
+      existingAdus: "0",
+      affordable: false,
+      goal: "Build a 750 sq ft one-bedroom cottage in the backyard of our Bethesda home (R-60 lot) for my parents, with an NFPA 13D sprinkler system.",
+    },
+  },
+  {
+    label: "Convert existing garage in Silver Spring (no sprinklers)",
+    docId: "scanned-variance",
+    params: {
+      municipality: "UNINCORPORATED",
+      zone: "R-60",
+      aduType: "GARAGE_CONVERSION",
+      sqft: "420",
+      primarySqFt: "1800",
+      lotSqFt: "6500",
+      nearTransit: false,
+      sprinklersPlanned: false,
+      existingAdus: "0",
+      affordable: false,
+      goal: "Convert our detached 1950s garage in Silver Spring into a studio rental. We were hoping to skip the sprinkler system to keep costs down.",
+    },
+  },
+  {
+    label: "Detached backyard cottage inside City of Rockville",
+    docId: "zta-26-06",
+    params: {
+      municipality: "ROCKVILLE",
+      zone: "R-90",
+      aduType: "DETACHED",
+      sqft: "900",
+      primarySqFt: "2400",
+      lotSqFt: "10000",
+      nearTransit: true,
+      sprinklersPlanned: true,
+      existingAdus: "0",
+      affordable: false,
+      goal: "Build a 900 sq ft detached cottage behind our house in the City of Rockville, near the Rockville Metro station.",
+    },
+  },
+];
+
+const STEP_MS = 450;
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const toNum = (s: string) => {
+  const n = Number(s.replace(/[,\s]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+};
+
+export function Workbench({
+  sampleDocs,
+  zoneGeometry,
+  legacyGarageSetbackFt,
+}: {
+  sampleDocs: SampleDocMeta[];
+  zoneGeometry: ZoneGeometry;
+  legacyGarageSetbackFt: number;
+}) {
+  const [doc, setDoc] = useState<DocSource>({ kind: "sample", id: sampleDocs[0]?.id ?? "zta-26-06" });
+  const [upload, setUpload] = useState<{ status: "idle" | "reading" | "error"; message?: string }>({ status: "idle" });
+  const [dragOver, setDragOver] = useState(false);
+  const [params, setParams] = useState<Params>(() => ({ ...PRESETS[0]!.params, goal: "" }));
+  const [phase, setPhase] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [step, setStep] = useState(0);
+  const [report, setReport] = useState<AnalysisResponse | null>(null);
+  const [extract, setExtract] = useState<ExtractResult | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
+  const runId = useRef(0);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const ids = useId();
+
+  const set = <K extends keyof Params>(key: K, value: Params[K]) => setParams((p) => ({ ...p, [key]: value }));
+
+  const readFile = useCallback(async (file: File) => {
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
+      setUpload({ status: "error", message: "Choose a PDF file." });
+      return;
+    }
+    setUpload({ status: "reading" });
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const res = await fetch("/api/extract-pdf", { method: "POST", body });
+      const json = (await res.json()) as ExtractResult | { error: string };
+      if (!res.ok || "error" in json) {
+        setUpload({ status: "error", message: "error" in json ? json.error : "The PDF could not be read." });
+        return;
+      }
+      setDoc({ kind: "upload", extract: json });
+      setUpload({ status: "idle" });
+    } catch {
+      setUpload({ status: "error", message: "Upload failed. Check your connection and try again." });
+    }
+  }, []);
+
+  const run = async (p: Params, source: DocSource) => {
+    const id = ++runId.current;
+    setPhase("running");
+    setRunError(null);
+    setReport(null);
+    setStep(0);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("results")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+
+    const ticker = window.setInterval(() => setStep((s) => Math.min(s + 1, 2)), STEP_MS);
+    try {
+      const work = (async () => {
+        let ex: ExtractResult;
+        if (source.kind === "upload") {
+          ex = source.extract;
+        } else {
+          const res = await fetch("/api/extract-pdf", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sampleDocId: source.id }),
+          });
+          if (!res.ok) throw new Error("extract");
+          ex = (await res.json()) as ExtractResult;
+        }
+        if (id === runId.current) setExtract(ex);
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            documentText: ex.text,
+            documentTitle: ex.title,
+            userGoal: p.goal,
+            structuredInputs: {
+              municipality: p.municipality,
+              zone: p.zone,
+              aduType: p.aduType,
+              sqft: toNum(p.sqft),
+              primaryDwellingSqFt: toNum(p.primarySqFt),
+              lotSizeSqFt: toNum(p.lotSqFt),
+              nearTransit: p.nearTransit,
+              sprinklersPlanned: p.sprinklersPlanned,
+              existingAdusOwned: toNum(p.existingAdus),
+              affordableCommitment: p.affordable,
+            },
+          }),
+        });
+        if (!res.ok) throw new Error("analyze");
+        return (await res.json()) as AnalysisResponse;
+      })();
+      const [result] = await Promise.all([work, wait(STEP_MS * 3)]);
+      if (id !== runId.current) return;
+      setReport(result);
+      setPhase("done");
+    } catch {
+      if (id !== runId.current) return;
+      setRunError("The diagnostic could not reach the server. Check your connection, then run it again.");
+      setPhase("error");
+    } finally {
+      window.clearInterval(ticker);
+    }
+  };
+
+  const applyPreset = (preset: Preset) => {
+    const source: DocSource = { kind: "sample", id: preset.docId };
+    setParams(preset.params);
+    setDoc(source);
+    setUpload({ status: "idle" });
+    void run(preset.params, source);
+  };
+
+  const geometry = zoneGeometry[params.zone];
+  const activeSample = doc.kind === "sample" ? sampleDocs.find((d) => d.id === doc.id) : undefined;
+  const docMeta =
+    doc.kind === "upload"
+      ? { title: doc.extract.title, pages: doc.extract.pageCount, chars: doc.extract.charCount, issuer: "Uploaded PDF" }
+      : activeSample
+        ? { title: activeSample.title, pages: activeSample.pageCount, chars: activeSample.charCount, issuer: activeSample.issuer }
+        : null;
+  const lowText = docMeta ? docMeta.chars < 100 : false;
+  const running = phase === "running";
+
+  return (
+    <>
+      <div className="overflow-hidden rounded-2xl border border-hairline bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-28px_rgba(15,23,42,0.18)]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline px-5 py-3.5 sm:px-6">
+          <h2 className="text-[15px] font-semibold">Diagnostic workbench</h2>
+          <p className="text-[13px] text-muted">Pick a rulebook, describe the project, run the check.</p>
+        </div>
+
+        <div className="grid lg:grid-cols-12">
+          {/* Step 1 ------------------------------------------------------------ */}
+          <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:border-r">
+            <StepHeading n={1} id={`${ids}-s1`} title="Document source" />
+            <LayoutGroup id="docs">
+              <div className="mt-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Built-in Montgomery County documents">
+                {sampleDocs.map((d) => {
+                  const active = doc.kind === "sample" && doc.id === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => {
+                        setDoc({ kind: "sample", id: d.id });
+                        setUpload({ status: "idle" });
+                      }}
+                      className={`relative isolate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                        active ? "text-white" : "text-ink-2 hover:text-ink"
+                      }`}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId="activeDocPill"
+                          className="absolute inset-0 -z-10 rounded-full bg-ink"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        />
+                      ) : (
+                        <span className="absolute inset-0 -z-10 rounded-full border border-hairline" />
+                      )}
+                      {d.id === "scanned-variance" ? (
+                        <ScanLine className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
+                      ) : (
+                        <FileText className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
+                      )}
+                      {d.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+
+            <motion.div
+              onDragEnter={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragOver={(e) => e.preventDefault()}
+              onDragLeave={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOver(false);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                const file = e.dataTransfer.files[0];
+                if (file) void readFile(file);
+              }}
+              animate={{ scale: dragOver ? 1.015 : 1 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
+              className={`mt-4 rounded-xl border border-dashed px-4 py-5 text-center transition-colors duration-[180ms] ${
+                dragOver ? "border-ink bg-canvas" : doc.kind === "upload" ? "border-ink/40 bg-canvas/60" : "border-[#CBD5E1]"
+              }`}
+            >
+              <FileUp className="mx-auto size-5 text-muted" aria-hidden />
+              <p className="mt-2 text-[13px] text-ink-2">
+                Drop a county PDF here, or{" "}
+                <button type="button" className="font-medium text-ink underline underline-offset-2" onClick={() => fileInput.current?.click()}>
+                  choose a file
+                </button>
+              </p>
+              <p className="mt-1 text-[12px] text-muted">Up to 4 MB. Text is read on the server and not stored.</p>
+              <input
+                ref={fileInput}
+                type="file"
+                accept="application/pdf,.pdf"
+                className="sr-only"
+                tabIndex={-1}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void readFile(file);
+                  e.target.value = "";
+                }}
+              />
+              {upload.status === "reading" ? (
+                <p className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] text-ink-2">
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden /> Reading text layer…
+                </p>
+              ) : upload.status === "error" ? (
+                <p className="mt-2 text-[12.5px] font-medium text-block" role="alert">
+                  {upload.message}
+                </p>
+              ) : null}
+            </motion.div>
+
+            {docMeta ? (
+              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12.5px]">
+                <dt className="text-muted">Document</dt>
+                <dd className="font-medium text-ink">{docMeta.title}</dd>
+                <dt className="text-muted">Issuer</dt>
+                <dd className="text-ink-2">{docMeta.issuer}</dd>
+                <dt className="text-muted">Text layer</dt>
+                <dd className="font-mono text-ink-2 tabular">
+                  {docMeta.pages} pp, {docMeta.chars.toLocaleString("en-US")} chars
+                  {lowText ? <span className="ml-2 rounded bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">needs OCR</span> : null}
+                </dd>
+              </dl>
+            ) : null}
+
+            <div className="mt-6 hidden rounded-xl border border-hairline bg-canvas/50 p-4 lg:block">
+              <SitePlan
+                zone={params.zone}
+                aduType={params.aduType}
+                aduSqFt={toNum(params.sqft)}
+                primarySqFt={toNum(params.primarySqFt) || 2000}
+                lotSqFt={toNum(params.lotSqFt) || geometry.minLot}
+                sideSetbackFt={geometry.side}
+                rearSetbackFt={geometry.rear}
+                legacyGarageSetbackFt={legacyGarageSetbackFt}
+              />
+            </div>
+          </section>
+
+          {/* Step 2 ------------------------------------------------------------ */}
+          <section aria-labelledby={`${ids}-s2`} className="border-t border-hairline p-5 sm:p-6 lg:col-span-7 lg:border-t-0">
+            <StepHeading n={2} id={`${ids}-s2`} title="Project parameters" />
+
+            <div className="mt-4">
+              <p className="text-[12.5px] text-muted">Try a scenario. Each one fills the form and runs the diagnostic.</p>
+              <div className="mt-2 grid gap-1.5">
+                {PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    disabled={running}
+                    onClick={() => applyPreset(preset)}
+                    className="group flex items-center gap-2.5 rounded-lg border border-hairline px-3 py-2 text-left text-[13px] text-ink-2 transition-colors hover:border-ink/35 hover:text-ink disabled:opacity-60"
+                  >
+                    <Play className="size-3.5 shrink-0 text-muted transition-colors group-hover:text-pass" aria-hidden />
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <Field label="Jurisdiction" htmlFor={`${ids}-muni`} className="sm:col-span-2">
+                <select
+                  id={`${ids}-muni`}
+                  value={params.municipality}
+                  onChange={(e) => set("municipality", e.target.value as Municipality)}
+                  className={inputCls}
+                >
+                  {(Object.keys(MUNICIPALITY_LABELS) as Municipality[]).map((m) => (
+                    <option key={m} value={m}>
+                      {MUNICIPALITY_LABELS[m]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field label="Zoning district">
+                <Segmented
+                  name={`${ids}-zone`}
+                  value={params.zone}
+                  options={ZONES.map((z) => ({ value: z, label: z }))}
+                  onChange={(v) => set("zone", v)}
+                  mono
+                />
+              </Field>
+
+              <Field label="Proposed ADU floor area" htmlFor={`${ids}-sqft`}>
+                <NumberInput id={`${ids}-sqft`} value={params.sqft} onChange={(v) => set("sqft", v)} unit="sq ft" />
+              </Field>
+
+              <Field label="Structure type" className="sm:col-span-2">
+                <Segmented
+                  name={`${ids}-type`}
+                  value={params.aduType}
+                  options={(Object.keys(ADU_TYPE_LABELS) as AduType[]).map((t) => ({ value: t, label: ADU_TYPE_LABELS[t] }))}
+                  onChange={(v) => set("aduType", v)}
+                />
+              </Field>
+
+              <Field label="Main house floor area" htmlFor={`${ids}-primary`}>
+                <NumberInput id={`${ids}-primary`} value={params.primarySqFt} onChange={(v) => set("primarySqFt", v)} unit="sq ft" />
+              </Field>
+              <Field label="Lot size" htmlFor={`${ids}-lot`}>
+                <NumberInput id={`${ids}-lot`} value={params.lotSqFt} onChange={(v) => set("lotSqFt", v)} unit="sq ft" />
+              </Field>
+
+              <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:gap-5">
+                <Toggle
+                  checked={params.nearTransit}
+                  onChange={(v) => set("nearTransit", v)}
+                  label="Within 0.5 mi of Metrorail or Purple Line"
+                />
+                <Toggle
+                  checked={params.sprinklersPlanned}
+                  onChange={(v) => set("sprinklersPlanned", v)}
+                  label="NFPA 13D sprinklers planned"
+                />
+              </div>
+
+              <Field label="ADUs you already own in the county" htmlFor={`${ids}-owned`}>
+                <NumberInput id={`${ids}-owned`} value={params.existingAdus} onChange={(v) => set("existingAdus", v)} unit="units" />
+              </Field>
+              <div className="flex items-end pb-2.5">
+                <Toggle
+                  checked={params.affordable}
+                  onChange={(v) => set("affordable", v)}
+                  label="Affordable ADU (≤65% AMI for 10 yrs — waives DHCA/DPS fees)"
+                />
+              </div>
+
+              <Field label="Your goal, in plain English" htmlFor={`${ids}-goal`} className="sm:col-span-2">
+                <textarea
+                  id={`${ids}-goal`}
+                  rows={3}
+                  value={params.goal}
+                  onChange={(e) => set("goal", e.target.value)}
+                  placeholder="For example: rent a basement apartment to a grad student while we live upstairs."
+                  className={`${inputCls} h-auto resize-y py-2 leading-relaxed`}
+                />
+              </Field>
+            </div>
+          </section>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-hairline bg-canvas/60 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <p className="text-[12.5px] text-muted">
+            Rules run locally against the open dataset first. Gemini only rewrites the explanation when a key is configured.
+          </p>
+          <button
+            type="button"
+            disabled={running}
+            onClick={() => void run(params, doc)}
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-70 sm:ml-auto"
+          >
+            {running ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+            {running ? "Running diagnostic" : "Run Regulatory Diagnostic"}
+          </button>
+        </div>
+      </div>
+
+      {/* Results ---------------------------------------------------------------- */}
+      <section id="results" aria-label="Diagnostic results" aria-live="polite" className="mt-10 scroll-mt-24">
+        <AnimatePresence initial={false}>
+          {extract?.needsLocalOCR && phase !== "idle" ? <OcrBanner key="ocr" charCount={extract.charCount} pageCount={extract.pageCount} /> : null}
+        </AnimatePresence>
+        {running ? <AnalysisStepper step={step} /> : null}
+        {phase === "error" && runError ? (
+          <div role="alert" className="rounded-xl border border-block/30 bg-white px-5 py-4 text-[14px] text-ink">
+            {runError}
+          </div>
+        ) : null}
+        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={report} /> : null}
+        {phase === "idle" ? (
+          <div className="rounded-2xl border border-dashed border-[#CBD5E1] px-6 py-10 text-center">
+            <p className="text-[15px] font-medium">Your verdict, rule audit and permit checklist will appear here.</p>
+            <p className="mt-1 text-[13.5px] text-muted">Run the diagnostic above, or start with one of the three scenarios.</p>
+          </div>
+        ) : null}
+      </section>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------------
+
+const inputCls =
+  "h-10 w-full rounded-lg border border-hairline bg-white px-3 text-[14px] text-ink outline-none transition-colors placeholder:text-[#94A3B8] hover:border-[#CBD5E1] focus:border-ink focus-visible:outline-none";
+
+function StepHeading({ n, id, title }: { n: number; id: string; title: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="grid size-6 place-items-center rounded-full border border-ink font-mono text-[11.5px] font-semibold">{n}</span>
+      <h3 id={id} className="text-[15px] font-semibold">
+        {title}
+      </h3>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  htmlFor,
+  className = "",
+  children,
+}: {
+  label: string;
+  htmlFor?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const Tag = htmlFor ? "label" : "div";
+  return (
+    <div className={className}>
+      <Tag {...(htmlFor ? { htmlFor } : {})} className="mb-1.5 block text-[12.5px] font-medium text-ink-2">
+        {label}
+      </Tag>
+      {children}
+    </div>
+  );
+}
+
+function NumberInput({ id, value, onChange, unit }: { id: string; value: string; onChange: (v: string) => void; unit: string }) {
+  return (
+    <div className="relative">
+      <input
+        id={id}
+        inputMode="numeric"
+        value={value}
+        onChange={(e) => onChange(e.target.value.replace(/[^\d,]/g, ""))}
+        className={`${inputCls} pr-14 font-mono tabular`}
+      />
+      <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-muted">{unit}</span>
+    </div>
+  );
+}
+
+function Segmented<T extends string>({
+  name,
+  value,
+  options,
+  onChange,
+  mono = false,
+}: {
+  name: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+  mono?: boolean;
+}) {
+  return (
+    <div role="radiogroup" className="flex flex-wrap gap-1 rounded-lg border border-hairline bg-canvas/70 p-1">
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            name={name}
+            onClick={() => onChange(o.value)}
+            className={`min-h-8 flex-1 whitespace-nowrap rounded-md px-2.5 text-[12.5px] font-medium transition-colors ${mono ? "font-mono" : ""} ${
+              active ? "bg-white text-ink shadow-[0_0_0_1px_#E2E8F0,0_1px_2px_rgba(15,23,42,0.06)]" : "text-muted hover:text-ink"
+            }`}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 text-[13px] text-ink-2">
+      <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span
+        aria-hidden
+        className="relative h-5 w-9 shrink-0 rounded-full bg-[#CBD5E1] transition-colors peer-checked:bg-pass peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-4"
+      />
+      {label}
+    </label>
+  );
+}
