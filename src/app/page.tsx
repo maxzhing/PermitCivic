@@ -83,7 +83,7 @@ const PIPELINE = [
   { name: "Character gate", tool: "charCount < 100", detail: "Fewer than 100 selectable characters means the pages are images: the file is flagged needsLocalOCR." },
   { name: "Local OCR", tool: "Marker / Surya on a 64 GB, high-VRAM workstation", detail: "Layout-aware OCR turns scanned Board of Appeals filings into text. This is the step serverless cannot run." },
   { name: "Deterministic audit", tool: "moco-adu-rules.json", detail: "The engine evaluates size, lot, coverage, setbacks, sprinklers, parking, utilities and filing order." },
-  { name: "Optional enrichment", tool: "gemini-2.5-flash, JSON mode", detail: "Rewrites the summary and finds extra traps in the document. It cannot change a flag, fee or verdict." },
+  { name: "Optional enrichment", tool: "gemini-3.5-flash-lite, JSON mode", detail: "Rewrites the summary and finds extra traps in the document. It cannot change a flag, fee or verdict." },
 ] as const;
 
 const SCHEMA_KEYS = [
