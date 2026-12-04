@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
+import { MODE_ANCHOR_ID } from "./ModeContext";
+import { ModeTabs } from "./ModeTabs";
+import { ModeViews } from "./ModeViews";
 
-/** The one orchestrated page-load moment: eyebrow, headline, subtitle, then the workbench. */
+/** The one orchestrated page-load moment: eyebrow, headline, subtitle, then the view tabs and workbench. */
 export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
   return (
     <>
@@ -40,9 +43,13 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.52, delay: 0.24, ease: EASE_OUT }}
-        className="mt-10"
+        id={MODE_ANCHOR_ID}
+        className="mt-10 scroll-mt-24"
       >
-        {workbench}
+        <div className="mb-5 flex justify-center sm:justify-start">
+          <ModeTabs group="inline" variant="inline" />
+        </div>
+        <ModeViews workbench={workbench} />
       </motion.div>
     </>
   );

@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Braces } from "lucide-react";
+import { PRESS } from "@/lib/motion";
 import { BrandMark } from "./BrandMark";
+import { ModeTabs } from "./ModeTabs";
 
 // The drawer (and its JSON highlighter) loads only when someone opens it.
 const DatasetDrawer = dynamic(() => import("./DatasetDrawer").then((m) => m.DatasetDrawer), { ssr: false });
@@ -48,24 +50,28 @@ export function SiteHeader({ ordinancePill }: { ordinancePill: string }) {
             <BrandMark />
             <span className="text-[15px] font-semibold tracking-[-0.01em]">PermitClear</span>
           </a>
-          <span className="hidden items-center gap-1.5 rounded-full border border-hairline bg-card px-2.5 py-1 font-mono text-[11.5px] text-ink-2 sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-hairline bg-card px-2.5 py-1 font-mono text-[11.5px] text-ink-2 lg:inline-flex">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-pass opacity-50 motion-reduce:animate-none" />
               <span className="relative inline-flex size-1.5 rounded-full bg-pass" />
             </span>
             {ordinancePill}
           </span>
-          <button
+          <nav aria-label="Views" className="ml-auto hidden md:block">
+            <ModeTabs group="header" variant="header" />
+          </nav>
+          <motion.button
             type="button"
             onClick={openDrawer}
             onMouseEnter={preloadDrawer}
             onFocus={preloadDrawer}
-            className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg border border-ink/90 bg-ink px-3.5 text-[13px] font-medium text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition-colors hover:bg-ink-2"
+            {...PRESS}
+            className="ml-auto inline-flex md:ml-3 h-9 items-center gap-2 rounded-lg border border-ink/90 bg-ink px-3.5 text-[13px] font-medium text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition-colors hover:bg-ink-2"
           >
             <Braces className="size-4" aria-hidden />
             <span className="hidden sm:inline">Inspect Open Dataset (JSON)</span>
             <span className="sm:hidden">Dataset</span>
-          </button>
+          </motion.button>
         </div>
         <motion.div
           aria-hidden

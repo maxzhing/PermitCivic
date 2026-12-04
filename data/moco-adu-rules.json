@@ -1,7 +1,7 @@
 {
   "datasetId": "permitclear/moco-adu",
-  "schemaVersion": "1.1.0",
-  "datasetVersion": "2026.12.01-r4",
+  "schemaVersion": "1.2.0",
+  "datasetVersion": "2026.12.04-r5",
   "title": "Montgomery County, Maryland: Accessory Dwelling Unit rules after the October 2026 overhaul",
   "jurisdiction": "Montgomery County, Maryland (Maryland-Washington Regional District, unincorporated areas and municipalities without zoning authority)",
   "ordinance": "Ordinance 20-36 / ZTA 26-06",
@@ -16,6 +16,7 @@
       "Detached accessory structure setbacks as enacted: 5 ft side / 5 ft rear in R-90 and R-60; 12 ft side / 7 ft rear in R-200.",
       "The 75% of primary dwelling size limit matches the Planning Board ADU comparison matrix (May 2026).",
       "Bill 41-26 (ADU licensing) was vetoed by the County Executive on November 27, 2026. The County Council overrode the veto 10-0 on December 1, 2026. It removes the owner-occupancy requirement, caps each owner at 2 ADUs, and waives DHCA and DPS fees for ADUs kept affordable at or below 65% of AMI for 10 years. The override and the owner-occupancy and fee-waiver provisions are corroborated by press reports; the vote count, 2-ADU cap and 65% AMI threshold are confirmed by the dataset maintainer.",
+      "The dataset covers 7 residential zones: R-40, R-60, R-90, R-200, RE-1, RE-2 and RE-2C. Lot size, coverage, setback and height values for R-40 and the RE estate zones are confirmed by the dataset maintainer.",
       "Lot coverage, minimum lot size and fee values are dataset values; confirm against current DPS and DHCA fee schedules."
     ],
     "sources": [
@@ -66,27 +67,16 @@
   },
 
   "zones": {
-    "R-200": {
-      "label": "R-200 Residential (one-family, large lot)",
-      "minLotSizeSqFt": 20000,
-      "minLotSizeForDetachedAduSqFt": 20000,
-      "maxLotCoveragePct": 25,
-      "detachedAdu": { "sideSetbackFt": 12, "rearSetbackFt": 7, "maxHeightFt": 25, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
-      "citations": {
-        "lotSize": "MoCo Zoning Code § 59.4.4.7.B / Ord. 20-36",
-        "coverage": "MoCo Zoning Code § 59.4.4.7.B.2 / Ord. 20-36",
-        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
-      }
-    },
-    "R-90": {
-      "label": "R-90 Residential (one-family, medium lot)",
-      "minLotSizeSqFt": 9000,
-      "minLotSizeForDetachedAduSqFt": 9000,
-      "maxLotCoveragePct": 30,
+    "R-40": {
+      "label": "R-40 Residential (one-family, small lot infill)",
+      "minLotSizeSqFt": 4000,
+      "minLotSizeForDetachedAduSqFt": 4000,
+      "maxLotCoveragePct": 35,
       "detachedAdu": { "sideSetbackFt": 5, "rearSetbackFt": 5, "maxHeightFt": 20, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": false,
       "citations": {
-        "lotSize": "MoCo Zoning Code § 59.4.4.8.B / Ord. 20-36",
-        "coverage": "MoCo Zoning Code § 59.4.4.8.B.2 / Ord. 20-36",
+        "lotSize": "MoCo Zoning Code § 59.4.4.10.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.10.B.2 / Ord. 20-36",
         "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
       }
     },
@@ -96,9 +86,75 @@
       "minLotSizeForDetachedAduSqFt": 6000,
       "maxLotCoveragePct": 35,
       "detachedAdu": { "sideSetbackFt": 5, "rearSetbackFt": 5, "maxHeightFt": 20, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": false,
       "citations": {
         "lotSize": "MoCo Zoning Code § 59.4.4.9.B / Ord. 20-36",
         "coverage": "MoCo Zoning Code § 59.4.4.9.B.2 / Ord. 20-36",
+        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
+      }
+    },
+    "R-90": {
+      "label": "R-90 Residential (one-family, medium lot)",
+      "minLotSizeSqFt": 9000,
+      "minLotSizeForDetachedAduSqFt": 9000,
+      "maxLotCoveragePct": 30,
+      "detachedAdu": { "sideSetbackFt": 5, "rearSetbackFt": 5, "maxHeightFt": 20, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": false,
+      "citations": {
+        "lotSize": "MoCo Zoning Code § 59.4.4.8.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.8.B.2 / Ord. 20-36",
+        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
+      }
+    },
+    "R-200": {
+      "label": "R-200 Residential (one-family, large lot)",
+      "minLotSizeSqFt": 20000,
+      "minLotSizeForDetachedAduSqFt": 20000,
+      "maxLotCoveragePct": 25,
+      "detachedAdu": { "sideSetbackFt": 12, "rearSetbackFt": 7, "maxHeightFt": 20, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": false,
+      "citations": {
+        "lotSize": "MoCo Zoning Code § 59.4.4.7.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.7.B.2 / Ord. 20-36",
+        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
+      }
+    },
+    "RE-1": {
+      "label": "RE-1 Residential Estate (1 acre)",
+      "minLotSizeSqFt": 40000,
+      "minLotSizeForDetachedAduSqFt": 40000,
+      "maxLotCoveragePct": 15,
+      "detachedAdu": { "sideSetbackFt": 17, "rearSetbackFt": 35, "maxHeightFt": 25, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": true,
+      "citations": {
+        "lotSize": "MoCo Zoning Code § 59.4.4.6.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.6.B.2 / Ord. 20-36",
+        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
+      }
+    },
+    "RE-2": {
+      "label": "RE-2 Residential Estate (2 acres)",
+      "minLotSizeSqFt": 87120,
+      "minLotSizeForDetachedAduSqFt": 87120,
+      "maxLotCoveragePct": 10,
+      "detachedAdu": { "sideSetbackFt": 17, "rearSetbackFt": 35, "maxHeightFt": 25, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": true,
+      "citations": {
+        "lotSize": "MoCo Zoning Code § 59.4.4.4.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.4.B.2 / Ord. 20-36",
+        "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
+      }
+    },
+    "RE-2C": {
+      "label": "RE-2C Residential Estate (2 acres, cluster option)",
+      "minLotSizeSqFt": 87120,
+      "minLotSizeForDetachedAduSqFt": 87120,
+      "maxLotCoveragePct": 10,
+      "detachedAdu": { "sideSetbackFt": 17, "rearSetbackFt": 35, "maxHeightFt": 25, "frontSetbackRule": "Behind the front building line of the principal dwelling" },
+      "estateZone": true,
+      "citations": {
+        "lotSize": "MoCo Zoning Code § 59.4.4.5.B / Ord. 20-36",
+        "coverage": "MoCo Zoning Code § 59.4.4.5.B.2 / Ord. 20-36",
         "setbacks": "MoCo Zoning Code § 59.3.3.3.A.2.d / Ord. 20-36"
       }
     }
@@ -112,7 +168,7 @@
 
   "setbacks": {
     "ruleId": "SB-01",
-    "basis": "Detached accessory structure setbacks under Ordinance 20-36 as enacted Sept 15, 2026: 5 ft side / 5 ft rear (R-90, R-60), 12 ft side / 7 ft rear (R-200).",
+    "basis": "Detached accessory structure setbacks under Ordinance 20-36 as enacted Sept 15, 2026: 5 ft side / 5 ft rear (R-40, R-60, R-90), 12 ft side / 7 ft rear (R-200), 17 ft side / 35 ft rear (RE-1, RE-2, RE-2C).",
     "tightLotRatio": 1.15,
     "garageConversion": {
       "ruleId": "SB-02",
@@ -179,6 +235,18 @@
     }
   },
 
+  "wellSeptic": {
+    "ruleId": "WELL-SEPTIC-01",
+    "appliesToZones": ["RE-1", "RE-2", "RE-2C"],
+    "status": "WARNING",
+    "label": "Estate zone typically relies on private well & septic; DPS Well and Septic Section must verify reserve field capacity before building permit approval.",
+    "agency": "DPS",
+    "citation": "Montgomery County Code Ch. 27A (Individual Water Supply and Sewage Disposal Facilities) / COMAR 26.04.02",
+    "estimatedCostUsd": { "low": 2500, "high": 8000 },
+    "expansionCostUsd": { "low": 15000, "high": 40000 },
+    "costNote": "Percolation testing and septic design typically $2,500–$8,000; enlarging or replacing a drainfield for a second unit can cost $15,000–$40,000. Planning estimates, not quotes."
+  },
+
   "utilities": {
     "ruleId": "UTIL-01",
     "agency": "WSSC",
@@ -223,6 +291,26 @@
       "citation": "City of Takoma Park Code Ch. 6.16 (Rental Housing Licensing) / Ch. 12.12 (Tree Permits)",
       "note": "County zoning standards apply, but the city runs its own rental licensing and tree permitting. File with the city before DPS."
     }
+  },
+
+  "confidenceModel": {
+    "description": "Deterministic, additive confidence score. It measures how complete and verifiable the inputs are, not the probability of approval.",
+    "base": 58,
+    "min": 52,
+    "max": 98,
+    "adjustments": [
+      { "id": "TEXT_LAYER", "points": 12, "when": "The selected document has a text layer (charCount >= 100)", "reason": "text-layer document verified" },
+      { "id": "SCANNED_PDF", "points": -10, "when": "The selected document is a flat scan (charCount < 100)", "reason": "scanned PDF lacks text layer" },
+      { "id": "SITE_GEOMETRY", "points": 9, "when": "Both lot size and main house floor area are provided", "reason": "lot and main house size provided" },
+      { "id": "ADU_SIZE", "points": 6, "when": "Proposed ADU floor area is provided", "reason": "ADU size provided" },
+      { "id": "VERIFIED_ZONE", "points": 7, "when": "Zone is one of the 7 districts in this dataset", "reason": "zone is a verified district" },
+      { "id": "UNINCORPORATED", "points": 4, "when": "Project is in unincorporated Montgomery County", "reason": "county jurisdiction confirmed" },
+      { "id": "ESTATE_WELL_SEPTIC", "points": -6, "when": "Zone is RE-1, RE-2 or RE-2C", "reason": "on-site well & septic capacity requires DPS field test" }
+    ],
+    "overrides": [
+      { "id": "MUNICIPAL_CARVE_OUT", "score": 97, "when": "Municipality is City of Rockville or City of Gaithersburg", "reason": "Statutory municipal carve-out verified in MoCo Code § 59.3.3.3.A" },
+      { "id": "OWNERSHIP_CAP", "score": 96, "when": "Owner already holds 2 or more ADUs", "reason": "Statutory 2-ADU ownership cap verified in Bill 41-26" }
+    ]
   },
 
   "ownerOccupancy": {
