@@ -16,7 +16,7 @@ A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabu
 ## How the deterministic + Gemini hybrid works
 
 1. **The rule engine decides.** `runDeterministicChecks()` in `src/lib/deterministicEngine.ts` evaluates the project against `data/moco-adu-rules.json` and produces a complete `AnalysisReport`: verdict, flags, traps, fees, checklist and questions. Same inputs, same output, every time, and every number traces to a line of JSON.
-2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-2.5-flash` (JSON mode, schema-constrained) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never touches the confidence score, which the engine computes.
+2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-3.5-flash-lite` (JSON mode, schema-constrained, minimal thinking) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never touches the confidence score, which the engine computes.
 3. **Anything else falls back.** Each model in `GEMINI_MODELS` is tried in turn; each attempt is cut off at 6.5 s and all attempts share one 6.5 s budget, so a slow free tier falls back to the deterministic report in about 6.5 s. Every failure is logged with `console.error` including the HTTP status and Google's exact error message (visible in Vercel's function logs). An invalid API key stops the chain immediately. If no model succeeds, the API returns the deterministic report with `analysisMode: "DETERMINISTIC_ENGINE"` and a `modeReason`. The UI never shows an error for this.
 
 Why not let the model answer directly? General chatbots learned the pre-2026 rules (the 1,200 sq ft cap, owner occupancy), answer without citations, and get the filing order wrong. A versioned ruleset can be audited, corrected and diffed.
@@ -52,7 +52,7 @@ Open http://localhost:3000 and click one of the three scenario buttons.
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | No | Enables Gemini enrichment. Server-only. |
-| `GEMINI_MODELS` | No | Comma-separated models tried in order. Default `gemini-2.5-flash,gemini-2.5-flash-lite`. Free-tier quotas are per model, so a 429 on one often succeeds on the next. `gemini-2.0-flash` is not a default because Google shut it down on June 1, 2026. |
+| `GEMINI_MODELS` | No | Comma-separated models tried in order. Default `gemini-3.5-flash-lite,gemini-2.5-flash-lite`. Free-tier quotas are per model, so a 429 on one often succeeds on the next. `gemini-2.0-flash` is not a default because Google shut it down on June 1, 2026. |
 | `NEXT_PUBLIC_FEEDBACK_EMAIL` | No | Inbox for the footer's **Verify or Report a Zoning Rule** link. Without it, the link opens a pre-filled email with no recipient. Inlined at build time, so redeploy after changing it. |
 
 ```bash

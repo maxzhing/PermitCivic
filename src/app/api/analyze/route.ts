@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   } else if (documentText.trim().length < LOCAL_OCR_THRESHOLD) {
     modeReason = `The document has fewer than ${LOCAL_OCR_THRESHOLD} selectable characters, so there is no text for Gemini to read.`;
   } else {
-    // Tries each model in geminiModelChain() (default gemini-2.5-flash, then gemini-2.5-flash-lite).
+    // Tries each model in geminiModelChain() (default gemini-3.5-flash-lite, then gemini-2.5-flash-lite).
     const enriched = await enrichWithGemini({ apiKey, baseline, documentText, documentTitle, userGoal });
     if (enriched.ok) {
       const payload: AnalysisResponse = { ...enriched.report, analysisMode: "GEMINI_ENRICHED", geminiModel: enriched.model, ...base };
