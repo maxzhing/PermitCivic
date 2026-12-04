@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion, type Variants } from "framer-motion";
 import { Check, ClipboardCopy, Download, HelpCircle } from "lucide-react";
-import { EASE_OUT } from "@/lib/motion";
+import { EASE_OUT, PRESS } from "@/lib/motion";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
 import type { AnalysisResponse, RuleStatus, Verdict } from "@/lib/types";
 
@@ -31,6 +31,65 @@ const item: Variants = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: 0.42, ease: EASE_OUT } },
 };
+const pillList: Variants = {
+  hidden: {},
+  show: { transition: { delayChildren: 0.08, staggerChildren: 0.04 } },
+};
+const pill: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.26, ease: EASE_OUT } },
+};
+const trapList: Variants = {
+  hidden: {},
+  show: { transition: { delayChildren: 0.06, staggerChildren: 0.07 } },
+};
+const trap: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.36, ease: EASE_OUT } },
+};
+
+/**
+ * Counts 0 -> value over 550ms. Writes straight to the DOM node, so the 30-odd frames of the
+ * count do not re-render the report. Screen readers get the final value from the sr-only copy.
+ */
+function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (reduce) {
+      node.textContent = `${value}${suffix}`;
+      return;
+    }
+    const controls = animate(0, value, {
+      duration: 0.55,
+      ease: EASE_OUT,
+      onUpdate: (v) => {
+        node.textContent = `${Math.round(v)}${suffix}`;
+      },
+    });
+    // Frames can pause (background tab, throttled renderer); the score must still land.
+    const settle = window.setTimeout(() => {
+      controls.stop();
+      node.textContent = `${value}${suffix}`;
+    }, 600);
+    return () => {
+      controls.stop();
+      window.clearTimeout(settle);
+    };
+  }, [value, suffix, reduce]);
+  return (
+    <>
+      {/* Starts at 0 so there is no one-frame flash of the final value; React never rewrites
+          this text afterwards because the rendered string does not change. */}
+      <span ref={ref} aria-hidden>
+        {reduce ? `${value}${suffix}` : `0${suffix}`}
+      </span>
+      <span className="sr-only">{`${value}${suffix}`}</span>
+    </>
+  );
+}
 
 export function ResultsReport({ report }: { report: AnalysisResponse }) {
   const [done, setDone] = useState<ReadonlySet<number>>(() => new Set());
@@ -74,9 +133,9 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
     <div className="grid gap-5">
       {/* Verdict ------------------------------------------------------------------ */}
       <motion.article
-        initial={{ opacity: 0, scale: 0.98 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.36, ease: EASE_OUT }}
+        transition={{ duration: 0.34, ease: EASE_OUT }}
         className="overflow-hidden rounded-2xl border border-hairline bg-card"
       >
         <div className="h-1.5" style={{ backgroundColor: tone.color }} />
@@ -96,7 +155,9 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
             <div>
               <div className="flex items-baseline justify-between text-[12.5px] text-ink-2">
                 <span>Confidence</span>
-                <span className="font-mono text-[20px] font-semibold text-ink tabular">{report.confidenceScore}</span>
+                <span className="font-mono text-[20px] font-semibold text-ink tabular">
+                  <CountUp value={report.confidenceScore} suffix="%" />
+                </span>
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white">
                 <motion.div
@@ -104,9 +165,10 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
                   style={{ backgroundColor: tone.color }}
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: report.confidenceScore / 100 }}
-                  transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }}
+                  transition={{ duration: 0.65, delay: 0.12, ease: EASE_OUT }}
                 />
               </div>
+              <p className="mt-2 text-[11.5px] leading-snug text-ink-2">{nb(report.confidenceReason)}</p>
             </div>
             <dl className="grid gap-1.5 text-[12.5px]">
               <div className="flex justify-between gap-3">
@@ -145,16 +207,16 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
             </h3>
             <p className="text-[12.5px] text-muted">{report.dataset.ordinance}</p>
           </header>
-          <ul className="divide-y divide-hairline">
+          <motion.ul variants={pillList} className="divide-y divide-hairline">
             {report.deterministicFlags.map((f) => (
-              <li key={f.ruleId + f.label} className="grid gap-x-4 gap-y-1 px-5 py-3 sm:grid-cols-[92px_72px_1fr] sm:px-6 lg:grid-cols-[92px_72px_1fr_minmax(0,300px)]">
+              <motion.li variants={pill} key={f.ruleId + f.label} className="grid gap-x-4 gap-y-1 px-5 py-3 sm:grid-cols-[92px_72px_1fr] sm:px-6 lg:grid-cols-[92px_72px_1fr_minmax(0,300px)]">
                 <span className={`inline-flex h-6 w-fit items-center rounded-md px-2 font-mono text-[11px] font-semibold ring-1 ${STATUS_STYLE[f.status]}`}>{f.status}</span>
                 <span className="font-mono text-[12px] leading-6 text-muted">{f.ruleId}</span>
                 <span className="text-[13.5px] leading-6 text-ink">{nb(f.label)}</span>
                 <span className="font-mono text-[11.5px] leading-6 text-ink-2 sm:col-start-3 lg:col-start-auto lg:text-right">{f.citation}</span>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </motion.section>
 
         {/* 2. Hidden traps ---------------------------------------------------------- */}
@@ -163,13 +225,19 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
             <h3 id="traps-h" className="mb-3 text-[15px] font-semibold">
               Hidden bureaucratic traps
             </h3>
-            <div className="grid gap-3 md:grid-cols-2">
+            <motion.div variants={trapList} className="grid gap-3 md:grid-cols-2">
               {report.hiddenTraps.map((t) => (
                 <motion.article
                   key={t.title}
-                  whileHover={{ y: -2, boxShadow: "0 14px 30px -18px rgba(15,23,42,0.30)" }}
-                  transition={{ duration: 0.16 }}
-                  className="flex flex-col rounded-xl border border-hairline bg-card p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                  variants={trap}
+                  whileHover={{
+                    y: -3,
+                    borderColor: "rgba(217,119,6,0.55)",
+                    boxShadow: "0 14px 30px -18px rgba(15,23,42,0.30)",
+                    transition: { duration: 0.16, ease: EASE_OUT },
+                  }}
+                  style={{ borderColor: "#E2E8F0" }}
+                  className="flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
                 >
                   <h4 className="text-[14.5px] font-semibold leading-snug">{t.title}</h4>
                   <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-ink-2">{t.explanation}</p>
@@ -179,7 +247,7 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
                   </div>
                 </motion.article>
               ))}
-            </div>
+            </motion.div>
           </motion.section>
         ) : null}
 
@@ -199,7 +267,7 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
                 className="h-full origin-left rounded-full bg-pass"
                 initial={false}
                 animate={{ scaleX: total ? done.size / total : 0 }}
-                transition={{ type: "spring", stiffness: 260, damping: 30 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
               />
             </div>
           </header>
@@ -223,10 +291,10 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
                         {isDone ? (
                           <motion.span
                             key="check"
-                            initial={{ scale: 0.8 }}
-                            animate={{ scale: [0.8, 1.1, 1] }}
-                            exit={{ scale: 0.8, opacity: 0 }}
-                            transition={{ duration: 0.22, ease: EASE_OUT }}
+                            initial={{ scale: 0.7 }}
+                            animate={{ scale: [0.7, 1.15, 1] }}
+                            exit={{ scale: 0.7, opacity: 0 }}
+                            transition={{ duration: 0.24, ease: EASE_OUT }}
                           >
                             <Check className="size-3.5" strokeWidth={3} aria-hidden />
                           </motion.span>
@@ -273,9 +341,10 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
-            <button
+            <motion.button
               type="button"
               onClick={copyReport}
+              {...PRESS}
               className="inline-flex h-10 min-w-[200px] items-center justify-center gap-2 rounded-lg border border-hairline px-4 text-[13.5px] font-medium transition-colors hover:border-ink/40"
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -303,14 +372,15 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
                   </motion.span>
                 )}
               </AnimatePresence>
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
               onClick={downloadChecklist}
+              {...PRESS}
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-ink-2"
             >
               <Download className="size-4" aria-hidden /> Download Checklist (.md)
-            </button>
+            </motion.button>
           </div>
         </motion.section>
       </motion.div>

@@ -13,7 +13,7 @@ export function reportToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> 
     `**Dataset:** ${r.dataset.ordinance}, effective ${r.dataset.effectiveDate} (v${r.dataset.datasetVersion})`,
     `**Source document:** ${r.documentTitle}`,
     `**Analysis mode:** ${r.analysisMode === "GEMINI_ENRICHED" ? `Deterministic engine + Gemini enrichment (${r.geminiModel ?? "Gemini"})` : "Deterministic engine"}`,
-    `**Confidence:** ${r.confidenceScore}/100`,
+    `**Confidence:** ${r.confidenceScore}% (${r.confidenceReason})`,
     "",
     "## Summary",
     r.plainEnglishSummary,

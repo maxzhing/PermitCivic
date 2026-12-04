@@ -8,6 +8,7 @@ import {
   type AnalysisReport,
   type ChecklistStep,
   type DeterministicFlag,
+  type DocumentContext,
   type HiddenTrap,
   type Municipality,
   type StructuredInputs,
@@ -60,7 +61,71 @@ interface Finding extends DeterministicFlag {
   curable?: boolean;
 }
 
-export function runDeterministicChecks(raw: Partial<StructuredInputs>): AnalysisReport {
+export interface Confidence {
+  score: number;
+  reason: string;
+}
+
+const LOCAL_OCR_CHARS = 100;
+const pts = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+
+/**
+ * Transparent confidence score, from the weights in confidenceModel of the dataset.
+ * It rates how complete and verifiable the inputs are, not the odds of approval:
+ * 58 base, then text layer +12 / scanned -10, site geometry +9, ADU size +6,
+ * verified zone +7, unincorporated +4, estate well & septic -6; clamped to 52-98.
+ * Rockville/Gaithersburg (97) and the 2-ADU cap (96) are statutory, so they override.
+ */
+export function computeConfidence(raw: Partial<StructuredInputs> | null | undefined, doc?: DocumentContext): Confidence {
+  const m = RULES.confidenceModel;
+  const src = raw ?? {};
+  const adj = (id: string) => {
+    const a = m.adjustments.find((x) => x.id === id);
+    if (!a) throw new Error(`confidenceModel is missing adjustment ${id}`);
+    return a;
+  };
+  const override = (id: string) => {
+    const o = m.overrides.find((x) => x.id === id);
+    if (!o) throw new Error(`confidenceModel is missing override ${id}`);
+    return o;
+  };
+  const positive = (v: unknown) => {
+    const n = typeof v === "string" ? Number(v) : v;
+    return typeof n === "number" && Number.isFinite(n) && n > 0;
+  };
+
+  if (src.municipality === "ROCKVILLE" || src.municipality === "GAITHERSBURG") {
+    const o = override("MUNICIPAL_CARVE_OUT");
+    return { score: o.score, reason: o.reason };
+  }
+  if (positive(src.existingAdusOwned) && Number(src.existingAdusOwned) >= RULES.ownershipCap.maxAdusPerOwner) {
+    const o = override("OWNERSHIP_CAP");
+    return { score: o.score, reason: o.reason };
+  }
+
+  let score = m.base;
+  const parts: string[] = [];
+  const apply = (id: string) => {
+    const a = adj(id);
+    score += a.points;
+    parts.push(`${a.reason} (${pts(a.points)})`);
+  };
+
+  apply((doc?.charCount ?? 0) >= LOCAL_OCR_CHARS ? "TEXT_LAYER" : "SCANNED_PDF");
+  if (positive(src.lotSizeSqFt) && positive(src.primaryDwellingSqFt)) apply("SITE_GEOMETRY");
+  if (positive(src.sqft)) apply("ADU_SIZE");
+  const zoneKnown = ZONES.includes(src.zone as ZoneId);
+  if (zoneKnown) apply("VERIFIED_ZONE");
+  if (src.municipality === "UNINCORPORATED") apply("UNINCORPORATED");
+  if (zoneKnown && RULES.zones[src.zone as ZoneId].estateZone) apply("ESTATE_WELL_SEPTIC");
+
+  const clamped = Math.max(m.min, Math.min(m.max, score));
+  const clampNote = clamped !== score ? `; clamped to ${clamped}` : "";
+  return { score: clamped, reason: `Base ${m.base}: ${parts.join(", ")}${clampNote}.` };
+}
+
+export function runDeterministicChecks(raw: Partial<StructuredInputs>, doc?: DocumentContext): AnalysisReport {
+  const confidence = computeConfidence(raw, doc);
   const input = normalizeInputs(raw);
   const { municipality, zone, aduType, primaryDwellingSqFt, lotSizeSqFt, nearTransit, sprinklersPlanned, existingAdusOwned } = input;
   const carve = RULES.municipalCarveOuts[municipality];
@@ -74,7 +139,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
   const traps: HiddenTrap[] = [];
 
   if (input.sqft <= 0) {
-    return insufficientInfo(input);
+    return insufficientInfo(input, confidence);
   }
 
   // JUR-01: municipal carve-outs ------------------------------------------------
@@ -91,7 +156,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
       ruleCitation: carve.citation ?? "Md. Code, Land Use § 20-101",
       estimatedCostImpact: "$2,500–$6,000 in architect redraws, plus the $615 DHCA fee if it was already paid",
     });
-    return finalize(input, flags, traps, buildMunicipalChecklist(input));
+    return finalize(input, flags, traps, buildMunicipalChecklist(input), confidence);
   }
 
   if (carve.carveOut === "PARTIAL") {
@@ -343,12 +408,27 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     }
   }
 
+  // WELL-SEPTIC-01: estate zones on private well & septic ------------------------------
+  const ws = RULES.wellSeptic;
+  const estate = zoneRules.estateZone;
+  if (ws.appliesToZones.includes(zone)) {
+    flags.push({ ruleId: ws.ruleId, status: "WARNING", label: ws.label, citation: ws.citation });
+    traps.push({
+      title: "The septic field decides how big your ADU can be",
+      explanation: `A second unit adds bedrooms and wastewater. On a private system, DPS sizes the drainfield and its reserve area from a percolation test, so the soil can cap the ADU before zoning does. ${ws.costNote}`,
+      ruleCitation: ws.citation,
+      estimatedCostImpact: `${usdRange(ws.estimatedCostUsd)} for testing and design; ${usdRange(ws.expansionCostUsd)} if the drainfield must grow`,
+    });
+  }
+
   // UTIL-01: WSSC ---------------------------------------------------------------------
   if (isDetachedLike) {
     flags.push({
       ruleId: RULES.utilities.ruleId,
       status: "WARNING",
-      label: "WSSC must confirm the existing water and sewer service can carry a second unit.",
+      label: estate
+        ? "If the lot is on public water or sewer, WSSC must confirm the service can carry a second unit."
+        : "WSSC must confirm the existing water and sewer service can carry a second unit.",
       citation: RULES.utilities.citation,
     });
     if (aduType === "DETACHED") {
@@ -361,15 +441,16 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     }
   }
 
-  return finalize(input, flags, traps, buildCountyChecklist(input));
+  return finalize(input, flags, traps, buildCountyChecklist(input), confidence);
 }
 
 // ---------------------------------------------------------------------------------
 
-function insufficientInfo(input: Required<StructuredInputs>): AnalysisReport {
+function insufficientInfo(input: Required<StructuredInputs>, confidence: Confidence): AnalysisReport {
   return {
     verdict: "INSUFFICIENT INFO",
-    confidenceScore: 20,
+    confidenceScore: confidence.score,
+    confidenceReason: confidence.reason,
     plainEnglishSummary:
       "Enter the proposed ADU floor area to run the diagnostic. Every size, coverage and parking check depends on it.",
     estimatedTimeline: "Not estimated until the ADU size is known.",
@@ -394,6 +475,7 @@ function finalize(
   findings: Finding[],
   traps: HiddenTrap[],
   checklist: ChecklistStep[],
+  confidence: Confidence,
 ): AnalysisReport {
   const blockers = findings.filter((f) => f.status === "BLOCKER");
   const warnings = findings.filter((f) => f.status === "WARNING");
@@ -404,19 +486,13 @@ function finalize(
   else if (blockers.length > 0) verdict = "CONDITIONAL / NEEDS VARIANCE";
   else verdict = "LIKELY ALLOWED";
 
-  // Confidence reflects how much of the outcome depends on assumptions rather than the dataset.
-  const assumed = (input.lotSizeSqFt === RULES.zones[input.zone].minLotSizeSqFt ? 1 : 0) + 1; // primary-dwelling footprint is always estimated
-  const confidenceScore = Math.max(
-    35,
-    Math.min(96, 94 - warnings.length * 3 - blockers.length * 2 - assumed * 2),
-  );
-
   return {
     verdict,
-    confidenceScore,
+    confidenceScore: confidence.score,
+    confidenceReason: confidence.reason,
     plainEnglishSummary: summarize(input, verdict, blockers, warnings),
     estimatedTimeline: estimateTimeline(input, blockers.length > 0),
-    deterministicFlags: findings.map(({ curable: _curable, ...flag }) => flag),
+    deterministicFlags: findings.map((f): DeterministicFlag => ({ ruleId: f.ruleId, status: f.status, label: f.label, citation: f.citation })),
     hiddenTraps: traps,
     actionChecklist: checklist,
     questionsToAskInspector: inspectorQuestions(input, findings),
@@ -486,6 +562,9 @@ function inspectorQuestions(input: Required<StructuredInputs>, findings: Finding
   if (input.aduType === "GARAGE_CONVERSION") {
     q.push("My garage is closer to the lot line than today's ADU setback. Is it a legal nonconforming structure, and can it be converted without a Board of Appeals variance?");
   }
+  if (has("WELL-SEPTIC-01")) {
+    q.push("Can my existing septic reserve area carry the ADU's bedrooms, or will DPS Well and Septic require a new perc test and a larger drainfield?");
+  }
   if (has("OWN-02", "BLOCKER")) {
     q.push("Does the 2-ADU cap count ADUs held by an LLC I control, and can I surrender an existing license to make room for this one?");
   }
@@ -543,6 +622,15 @@ function buildCountyChecklist(input: Required<StructuredInputs>): ChecklistStep[
       requiredFormOrDoc: "Affidavit of Posting with dated photographs on day 1 and day 30",
       estimatedFee: "$0",
       proTip: "Photograph the sign weekly. If it blows down, the 30-day clock restarts, and photos prove continuity.",
+    });
+  }
+  if (RULES.zones[input.zone].estateZone) {
+    steps.push({
+      action: "Have DPS Well and Septic verify drainfield and reserve-area capacity for the added unit",
+      agency: "DPS",
+      requiredFormOrDoc: "Percolation test results, septic system design for the added bedrooms, well location plat",
+      estimatedFee: usdRange(RULES.wellSeptic.estimatedCostUsd),
+      proTip: "Book perc testing early: the county may require water-table testing in the late-winter wet season, which can add months.",
     });
   }
   if (input.aduType !== "ATTACHED") {

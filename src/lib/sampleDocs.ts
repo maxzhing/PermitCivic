@@ -27,9 +27,9 @@ These guidelines explain how DPS reviews building permit applications for attach
 2.2 Cellar space and attic space with less than 7 feet of clear height are excluded from both figures. Applicants must submit a floor area worksheet signed by the designer of record.
 
 3. LOT AND SITE STANDARDS
-3.1 A detached ADU is permitted on any lot that meets the minimum lot area of its zone: 6,000 sq ft (R-60), 9,000 sq ft (R-90) and 20,000 sq ft (R-200).
-3.2 Total lot coverage, including the ADU, must not exceed 35 percent (R-60), 30 percent (R-90) or 25 percent (R-200).
-3.3 Detached accessory structure setbacks, including detached ADUs: side 5 ft and rear 5 ft (R-60 and R-90); side 12 ft and rear 7 ft (R-200). The ADU must sit behind the front building line of the principal dwelling.
+3.1 A detached ADU is permitted on any lot that meets the minimum lot area of its zone: 4,000 sq ft (R-40), 6,000 sq ft (R-60), 9,000 sq ft (R-90), 20,000 sq ft (R-200), 40,000 sq ft (RE-1) and 87,120 sq ft (RE-2 and RE-2C).
+3.2 Total lot coverage, including the ADU, must not exceed 35 percent (R-40 and R-60), 30 percent (R-90), 25 percent (R-200), 15 percent (RE-1) or 10 percent (RE-2 and RE-2C).
+3.3 Detached accessory structure setbacks, including detached ADUs: side 5 ft and rear 5 ft (R-40, R-60 and R-90); side 12 ft and rear 7 ft (R-200); side 17 ft and rear 35 ft (RE-1, RE-2 and RE-2C). Maximum height is 20 ft, or 25 ft in the RE zones. The ADU must sit behind the front building line of the principal dwelling.
 3.4 An existing accessory structure that does not meet 3.3 may not be converted to habitable space unless the Board of Appeals grants a variance.
 
 4. FIRE PROTECTION
@@ -46,6 +46,7 @@ These guidelines explain how DPS reviews building permit applications for attach
 
 7. UTILITIES
 7.1 A detached ADU may share the water and sewer service of the principal dwelling only where WSSC confirms capacity. WSSC may assess a System Development Charge.
+7.2 In the RE-1, RE-2 and RE-2C zones, most lots are served by a private well and septic system. The DPS Well and Septic Section must confirm that the drainfield and its reserve area can carry the added unit before the building permit is approved.
 
 8. MUNICIPALITIES
 8.1 These guidelines do not apply in the City of Rockville or the City of Gaithersburg, which administer their own zoning and building permits. In the City of Takoma Park, county zoning and DPS permits apply, but rental licensing and tree permits are issued by the City.`;

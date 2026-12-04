@@ -3,7 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FileText, FileUp, Loader2, Play, ScanLine } from "lucide-react";
-import { EASE_OUT } from "@/lib/motion";
+import { EASE_OUT, PRESS } from "@/lib/motion";
 import {
   ADU_TYPE_LABELS,
   MUNICIPALITY_LABELS,
@@ -28,7 +28,17 @@ export interface SampleDocMeta {
   charCount: number;
 }
 
-export type ZoneGeometry = Record<ZoneId, { side: number; rear: number; minLot: number }>;
+export type ZoneGeometry = Record<
+  ZoneId,
+  { side: number; rear: number; minLot: number; maxCoverage: number; maxHeight: number; estate: boolean }
+>;
+
+/** Short fee and cost impact lines shown in the toggle badges (built on the server from the dataset). */
+export interface CostHints {
+  affordable: string;
+  sprinklers: string;
+  transit: string;
+}
 
 type DocSource = { kind: "sample"; id: string } | { kind: "upload"; extract: ExtractResult };
 
@@ -117,10 +127,12 @@ export function Workbench({
   sampleDocs,
   zoneGeometry,
   legacyGarageSetbackFt,
+  costHints,
 }: {
   sampleDocs: SampleDocMeta[];
   zoneGeometry: ZoneGeometry;
   legacyGarageSetbackFt: number;
+  costHints: CostHints;
 }) {
   const [doc, setDoc] = useState<DocSource>({ kind: "sample", id: sampleDocs[0]?.id ?? "zta-26-06" });
   const [upload, setUpload] = useState<{ status: "idle" | "reading" | "error"; message?: string }>({ status: "idle" });
@@ -366,6 +378,7 @@ export function Workbench({
                 lotSqFt={toNum(params.lotSqFt) || geometry.minLot}
                 sideSetbackFt={geometry.side}
                 rearSetbackFt={geometry.rear}
+                maxCoveragePct={geometry.maxCoverage}
                 legacyGarageSetbackFt={legacyGarageSetbackFt}
               />
             </div>
@@ -379,16 +392,17 @@ export function Workbench({
               <p className="text-[12.5px] text-muted">Try a scenario. Each one fills the form and runs the diagnostic.</p>
               <div className="mt-2 grid gap-1.5">
                 {PRESETS.map((preset) => (
-                  <button
+                  <motion.button
                     key={preset.label}
                     type="button"
                     disabled={running}
                     onClick={() => applyPreset(preset)}
+                    {...(running ? {} : PRESS)}
                     className="group flex items-center gap-2.5 rounded-lg border border-hairline px-3 py-2 text-left text-[13px] text-ink-2 transition-colors hover:border-ink/35 hover:text-ink disabled:opacity-60"
                   >
                     <Play className="size-3.5 shrink-0 text-muted transition-colors group-hover:text-pass" aria-hidden />
                     {preset.label}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -409,14 +423,20 @@ export function Workbench({
                 </select>
               </Field>
 
-              <Field label="Zoning district">
+              <Field label="Zoning district" className="sm:col-span-2">
                 <Segmented
                   name={`${ids}-zone`}
                   value={params.zone}
                   options={ZONES.map((z) => ({ value: z, label: z }))}
                   onChange={(v) => set("zone", v)}
                   mono
+                  grid
                 />
+                <p className="mt-1.5 font-mono text-[11.5px] leading-snug text-muted tabular" aria-live="polite">
+                  {params.zone}: min lot {geometry.minLot.toLocaleString("en-US")} sq ft · coverage {geometry.maxCoverage}% · ADU
+                  setbacks {geometry.side}′ side / {geometry.rear}′ rear · height {geometry.maxHeight}′
+                  {geometry.estate ? " · well & septic check" : ""}
+                </p>
               </Field>
 
               <Field label="Proposed ADU floor area" htmlFor={`${ids}-sqft`}>
@@ -439,27 +459,31 @@ export function Workbench({
                 <NumberInput id={`${ids}-lot`} value={params.lotSqFt} onChange={(v) => set("lotSqFt", v)} unit="sq ft" />
               </Field>
 
-              <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:gap-5">
+              <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2 sm:gap-5">
                 <Toggle
                   checked={params.nearTransit}
                   onChange={(v) => set("nearTransit", v)}
                   label="Within 0.5 mi of Metrorail or Purple Line"
+                  badge={costHints.transit}
                 />
                 <Toggle
                   checked={params.sprinklersPlanned}
                   onChange={(v) => set("sprinklersPlanned", v)}
                   label="NFPA 13D sprinklers planned"
+                  badge={costHints.sprinklers}
+                  badgeTone="cost"
                 />
               </div>
 
               <Field label="ADUs you already own in the county" htmlFor={`${ids}-owned`}>
                 <NumberInput id={`${ids}-owned`} value={params.existingAdus} onChange={(v) => set("existingAdus", v)} unit="units" />
               </Field>
-              <div className="flex items-end pb-2.5">
+              <div className="flex items-end pb-1">
                 <Toggle
                   checked={params.affordable}
                   onChange={(v) => set("affordable", v)}
                   label="Affordable ADU (≤65% AMI for 10 yrs — waives DHCA/DPS fees)"
+                  badge={costHints.affordable}
                 />
               </div>
 
@@ -481,15 +505,16 @@ export function Workbench({
           <p className="text-[12.5px] text-muted">
             Rules run locally against the open dataset first. Gemini only rewrites the explanation when a key is configured.
           </p>
-          <button
+          <motion.button
             type="button"
             disabled={running}
             onClick={() => void run(params, doc)}
+            {...(running ? {} : PRESS)}
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-70 sm:ml-auto"
           >
             {running ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
             {running ? "Running diagnostic" : "Run Regulatory Diagnostic"}
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -575,46 +600,128 @@ function Segmented<T extends string>({
   options,
   onChange,
   mono = false,
+  grid = false,
 }: {
   name: string;
   value: T;
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
   mono?: boolean;
+  /** Equal-width cells on one row from sm up (used for the 7 zoning districts). */
+  grid?: boolean;
 }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (i + step + options.length) % options.length;
+    onChange(options[next]!.value);
+    refs.current[next]?.focus();
+  };
+
   return (
-    <div role="radiogroup" className="flex flex-wrap gap-1 rounded-lg border border-hairline bg-canvas/70 p-1">
-      {options.map((o) => {
-        const active = o.value === value;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            name={name}
-            onClick={() => onChange(o.value)}
-            className={`min-h-8 flex-1 whitespace-nowrap rounded-md px-2.5 text-[12.5px] font-medium transition-colors ${mono ? "font-mono" : ""} ${
-              active ? "bg-white text-ink shadow-[0_0_0_1px_#E2E8F0,0_1px_2px_rgba(15,23,42,0.06)]" : "text-muted hover:text-ink"
-            }`}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
+    <LayoutGroup id={name}>
+      <div
+        role="radiogroup"
+        className={`gap-1 rounded-lg border border-hairline bg-canvas/70 p-1 ${
+          grid ? "grid grid-cols-4 sm:grid-cols-7" : "flex flex-wrap"
+        }`}
+      >
+        {options.map((o, i) => {
+          const active = o.value === value;
+          return (
+            <button
+              key={o.value}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              tabIndex={active ? 0 : -1}
+              onClick={() => onChange(o.value)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={`relative isolate min-h-8 flex-1 whitespace-nowrap rounded-md px-2 text-[12.5px] font-medium transition-colors duration-150 ${
+                mono ? "font-mono" : ""
+              } ${active ? "text-ink" : "text-muted hover:text-ink"}`}
+            >
+              {active ? (
+                <motion.span
+                  layoutId="segmentedThumb"
+                  aria-hidden
+                  className="absolute inset-0 -z-10 rounded-md bg-white shadow-[0_0_0_1px_#E2E8F0,0_1px_2px_rgba(15,23,42,0.06)]"
+                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                />
+              ) : null}
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+    </LayoutGroup>
   );
 }
 
-function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({
+  checked,
+  onChange,
+  label,
+  badge,
+  badgeTone = "save",
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+  /** Fee or cost impact shown while the toggle is on. */
+  badge?: string;
+  badgeTone?: "save" | "cost";
+}) {
+  const id = useId();
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 text-[13px] text-ink-2">
-      <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span
-        aria-hidden
-        className="relative h-5 w-9 shrink-0 rounded-full bg-[#CBD5E1] transition-colors peer-checked:bg-pass peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-4"
-      />
-      {label}
-    </label>
+    <div className="grid gap-1.5">
+      <div className="flex items-center gap-2.5">
+        <motion.button
+          type="button"
+          role="switch"
+          id={id}
+          aria-checked={checked}
+          onClick={() => onChange(!checked)}
+          whileTap={PRESS.whileTap}
+          initial={false}
+          animate={{ backgroundColor: checked ? "#059669" : "#CBD5E1" }}
+          transition={{ duration: 0.18, ease: EASE_OUT }}
+          className="relative flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
+        >
+          <motion.span
+            aria-hidden
+            className="block size-4 rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.25)]"
+            initial={false}
+            animate={{ x: checked ? 16 : 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 32 }}
+          />
+        </motion.button>
+        <label htmlFor={id} className="cursor-pointer text-[13px] leading-snug text-ink-2">
+          {label}
+        </label>
+      </div>
+      <AnimatePresence initial={false}>
+        {checked && badge ? (
+          <motion.span
+            key="badge"
+            role="status"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className={`ml-[46px] w-fit origin-left rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular ${
+              badgeTone === "save" ? "bg-pass/10 text-[#047857]" : "bg-warn/10 text-[#B45309]"
+            }`}
+          >
+            {badge}
+          </motion.span>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }

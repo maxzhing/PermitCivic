@@ -1,7 +1,8 @@
 import { Database, Download, ExternalLink, MessageSquareWarning } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroIntro } from "@/components/HeroIntro";
-import { Workbench, type SampleDocMeta, type ZoneGeometry } from "@/components/Workbench";
+import { Workbench, type CostHints, type SampleDocMeta, type ZoneGeometry } from "@/components/Workbench";
+import { ModeProvider } from "@/components/ModeContext";
 import { Reveal, RevealGrid, RevealItem } from "@/components/Reveal";
 import { BrandMark } from "@/components/BrandMark";
 import { RULES } from "@/lib/rules";
@@ -22,9 +23,23 @@ const sampleDocs: SampleDocMeta[] = SAMPLE_DOCS.map((d) => ({
 const zoneGeometry = Object.fromEntries(
   ZONES.map((z) => [
     z,
-    { side: RULES.zones[z].detachedAdu.sideSetbackFt, rear: RULES.zones[z].detachedAdu.rearSetbackFt, minLot: RULES.zones[z].minLotSizeSqFt },
+    {
+      side: RULES.zones[z].detachedAdu.sideSetbackFt,
+      rear: RULES.zones[z].detachedAdu.rearSetbackFt,
+      minLot: RULES.zones[z].minLotSizeSqFt,
+      maxCoverage: RULES.zones[z].maxLotCoveragePct,
+      maxHeight: RULES.zones[z].detachedAdu.maxHeightFt,
+      estate: RULES.zones[z].estateZone,
+    },
   ]),
 ) as ZoneGeometry;
+
+const usd = (n: number) => "$" + n.toLocaleString("en-US");
+const costHints: CostHints = {
+  affordable: `-${usd(RULES.licensing.dhcaClass3.feeUsd)} DHCA + DPS fees waived`,
+  sprinklers: `+${usd(RULES.fireSuppression.estimatedCostUsd.low)}–${usd(RULES.fireSuppression.estimatedCostUsd.high)} est. install`,
+  transit: `-${RULES.parking.requiredSpacesOutsideTransitArea} required parking space (PARK-01)`,
+};
 
 // "Verify or Report a Zoning Rule": set NEXT_PUBLIC_FEEDBACK_EMAIL in Vercel to route reports to a maintainer inbox.
 // Without it, the link still opens a pre-filled email with the recipient left blank.
@@ -73,17 +88,20 @@ const PIPELINE = [
 
 const SCHEMA_KEYS = [
   ["floorArea", "75% of the main house, legacy 1,200 sq ft cap marked removed"],
-  ["zones", "R-60, R-90, R-200 lot size, coverage, 5/5 ft and 12/7 ft setbacks"],
+  ["zones", "7 districts, R-40 to RE-2C: lot size, coverage, setbacks, height"],
+  ["wellSeptic", "WELL-SEPTIC-01: DPS reserve field check in RE-1, RE-2, RE-2C"],
   ["fireSuppression", "NFPA 13D triggers for detached ADUs and garage conversions"],
   ["licensing", "DHCA Class 3 license fee, 30-day sign notice, DPS prerequisites"],
   ["ownershipCap", "Bill 41-26: owner occupancy removed, 2 ADUs per owner"],
   ["affordabilityFeeWaiver", "DHCA and DPS fees waived at ≤65% AMI for 10 years"],
   ["parking", "0.5 mi Metrorail / Purple Line exemption, garage replacement rule"],
   ["municipalCarveOuts", "Rockville, Gaithersburg (full), Takoma Park (licensing only)"],
+  ["confidenceModel", "Base 58, evidence adjustments, statutory overrides, clamp 52–98"],
 ] as const;
 
 export default function Home() {
   return (
+    <ModeProvider>
     <div id="top" className="relative">
       <div aria-hidden className="blueprint blueprint-fade pointer-events-none absolute inset-x-0 top-0 h-[1100px]" />
       <SiteHeader ordinancePill="ZTA 26-06 • Oct 2026" />
@@ -96,6 +114,7 @@ export default function Home() {
                 sampleDocs={sampleDocs}
                 zoneGeometry={zoneGeometry}
                 legacyGarageSetbackFt={RULES.setbacks.garageConversion.typicalLegacySetbackFt}
+                costHints={costHints}
               />
             }
           />
@@ -251,5 +270,6 @@ export default function Home() {
         </div>
       </footer>
     </div>
+    </ModeProvider>
   );
 }

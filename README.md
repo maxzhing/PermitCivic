@@ -9,20 +9,23 @@ A homeowner describes a project (jurisdiction, zone, structure type, floor area)
 - hidden bureaucratic traps with estimated dollar impacts
 - an agency-by-agency checklist (DHCA, DPS, WSSC, Municipality) in filing order
 - three specific questions to ask the inspector
+- a confidence score with the reason it landed there (see [Confidence model](#confidence-model))
+
+A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabulary (setbacks, lot coverage, NFPA 13D, DHCA vs DPS, WSSC, Board of Appeals and more) in 12 searchable cards and a 3-step "how a permit happens" timeline, for homeowners who have never read a zoning code.
 
 ## How the deterministic + Gemini hybrid works
 
 1. **The rule engine decides.** `runDeterministicChecks()` in `src/lib/deterministicEngine.ts` evaluates the project against `data/moco-adu-rules.json` and produces a complete `AnalysisReport`: verdict, flags, traps, fees, checklist and questions. Same inputs, same output, every time, and every number traces to a line of JSON.
-2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-2.5-flash` (JSON mode, schema-constrained) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never lets Gemini raise the confidence score.
+2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-2.5-flash` (JSON mode, schema-constrained) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never touches the confidence score, which the engine computes.
 3. **Anything else falls back.** Each model in `GEMINI_MODELS` is tried in turn within a shared 24 s budget, and every failure is logged with `console.error` including the HTTP status and Google's exact error message (visible in Vercel's function logs). An invalid API key stops the chain immediately. If no model succeeds, the API returns the deterministic report with `analysisMode: "DETERMINISTIC_ENGINE"` and a `modeReason`. The UI never shows an error for this.
 
 Why not let the model answer directly? General chatbots learned the pre-2026 rules (the 1,200 sq ft cap, owner occupancy), answer without citations, and get the filing order wrong. A versioned ruleset can be audited, corrected and diffed.
 
-## Legislative status (dataset v2026.12.01-r4, reviewed 2026-12-04)
+## Legislative status (dataset v2026.12.04-r5, reviewed 2026-12-04)
 
 | Measure | Status | What the engine applies |
 | --- | --- | --- |
-| **Ordinance 20-36 (ZTA 26-06)** | Enacted Sept 15, 2026; in effect Oct 5, 2026 | ADU floor area up to 75% of the main house (1,200 sq ft cap removed); detached accessory structure setbacks of 5 ft side / 5 ft rear in R-90 and R-60, 12 ft side / 7 ft rear in R-200 |
+| **Ordinance 20-36 (ZTA 26-06)** | Enacted Sept 15, 2026; in effect Oct 5, 2026 | ADU floor area up to 75% of the main house (1,200 sq ft cap removed); detached accessory structure setbacks of 5 ft side / 5 ft rear in R-40, R-60 and R-90, 12 ft side / 7 ft rear in R-200, 17 ft side / 35 ft rear in RE-1, RE-2 and RE-2C |
 | **Bill 41-26** | Vetoed Nov 27, 2026; veto overridden 10–0 on Dec 1, 2026 | Owner occupancy no longer required; cap of 2 ADUs per owner; DHCA license and DPS permit fees waived when the ADU is kept affordable at or below 65% of AMI for 10 years |
 | **Municipal carve-outs** | Unchanged | Rockville and Gaithersburg run their own zoning and permits (county rules do not apply). Takoma Park is split: county zoning and DPS permits apply, the city issues rental licenses and tree permits, so only DPS fees can be waived there |
 
@@ -62,6 +65,51 @@ Import this repository in Vercel and deploy; the app is at the repository root, 
 
 There is no database. The ruleset is a JSON file bundled at build time; uploaded PDFs are parsed in memory and not stored. Uploads are limited to 4 MB to stay under Vercel's 4.5 MB request-body limit.
 
+## Zoning districts covered
+
+All seven Montgomery County residential detached zones where ADUs are most often built:
+
+| Zone | Min lot (sq ft) | Max coverage | ADU setbacks (side / rear) | ADU height | Notes |
+| --- | ---: | ---: | --- | ---: | --- |
+| R-40 | 4,000 | 35% | 5 / 5 ft | 20 ft | |
+| R-60 | 6,000 | 35% | 5 / 5 ft | 20 ft | |
+| R-90 | 9,000 | 30% | 5 / 5 ft | 20 ft | |
+| R-200 | 20,000 | 25% | 12 / 7 ft | 20 ft | |
+| RE-1 | 40,000 | 15% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
+| RE-2 | 87,120 | 10% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
+| RE-2C | 87,120 | 10% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
+
+R-40 and the RE values are maintainer-supplied dataset values (recorded in `verification.notes`); confirm them against the current Zoning Ordinance before filing.
+
+**`WELL-SEPTIC-01` (WARNING, RE-1 / RE-2 / RE-2C).** Estate zones typically rely on a private well and septic system. The DPS Well and Septic Section must verify reserve drain field capacity before the building permit is approved. The engine adds the warning, a cost trap (percolation testing and possible drain field expansion), a checklist step and an inspector question.
+
+## Confidence model
+
+The confidence score is computed by the engine from what it actually knows, not guessed by a model. Values live in `confidenceModel` in the JSON.
+
+| Signal | Effect |
+| --- | --- |
+| Base | 58 |
+| Document has a text layer (≥ 100 characters) | +12 |
+| Scanned PDF (< 100 characters) | −10, "scanned PDF lacks text layer" |
+| Lot size and main house size both provided | +9 |
+| ADU floor area provided | +6 |
+| Zone is one of the 7 verified districts | +7 |
+| Unincorporated county (no municipal overlay) | +4 |
+| RE-1 / RE-2 / RE-2C | −6, "on-site well & septic capacity requires DPS field test" |
+| **Override:** Rockville or Gaithersburg | 97, "Statutory municipal carve-out verified in MoCo Code § 59.3.3.3.A" |
+| **Override:** owner already holds 2 or more ADUs | 96, "Statutory 2-ADU ownership cap verified in Bill 41-26" |
+
+The result is clamped to 52–98, and `confidenceReason` lists each adjustment that applied (for the R-60 cottage preset, 96: "Base 58: text-layer document verified (+12), lot and main house size provided (+9), ADU size provided (+6), zone is a verified district (+7), county jurisdiction confirmed (+4)."). Overrides exist because a statutory carve-out or cap is a certain answer regardless of document quality.
+
+## Interface and motion
+
+- Two view tabs (in the sticky header from `md` up and directly above the workbench) share a sliding pill and cross-fade the views; the workbench keeps its inputs and results while the guide is open. The guide is code-split and loads on first open or tab hover.
+- The schematic site plan springs between zones, draws the setback envelope in on zone change and turns rose with a pulsing **COVERAGE LIMIT EXCEEDED** badge when a detached ADU pushes the lot over its coverage limit.
+- Toggles show their fee or cost impact (for example `-$615 DHCA + DPS fees waived`).
+- Results cascade in: verdict card, a confidence count-up, staggered rule pills and trap cards, and a spring completion bar on the checklist.
+- Everything runs through `<MotionConfig reducedMotion="user">`; with *prefers-reduced-motion* the page skips transforms, count-ups and pulses.
+
 ## Architecture
 
 ```
@@ -78,9 +126,13 @@ src/
     rules.ts                   Typed import of the dataset (schema checked at build time)
     gemini.ts                  @google/genai call in JSON mode, merge + validation
     sampleDocs.ts              3 built-in Montgomery County document excerpts
+    motion.ts                  Shared easing curves, springs and press feedback
     report.ts                  Markdown export for the report and checklist
     types.ts                   AnalysisReport and input types
   components/                  Client components (framer-motion lives only here)
+    Workbench.tsx              Document picker, project form, site plan, results
+    SimpleGuide.tsx            The Simple Guide tab (loaded on demand)
+    ModeTabs.tsx, ModeViews.tsx, ModeContext.tsx   Tab state and view switching
 ```
 
 ### API
@@ -114,14 +166,15 @@ Returns `{ text, pageCount, charCount, needsLocalOCR, title, source }`. `charCou
 }
 ```
 
-`municipality` is one of `UNINCORPORATED`, `ROCKVILLE`, `GAITHERSBURG`, `TAKOMA_PARK`. `aduType` is one of `DETACHED`, `ATTACHED`, `GARAGE_CONVERSION`. The last six inputs are optional; defaults are a 2,000 sq ft house, the zone's minimum lot size, not near transit, no sprinklers, no other ADUs owned, no affordability commitment.
+`municipality` is one of `UNINCORPORATED`, `ROCKVILLE`, `GAITHERSBURG`, `TAKOMA_PARK`. `zone` is one of `R-40`, `R-60`, `R-90`, `R-200`, `RE-1`, `RE-2`, `RE-2C`. `aduType` is one of `DETACHED`, `ATTACHED`, `GARAGE_CONVERSION`. The last six inputs are optional; defaults are a 2,000 sq ft house, the zone's minimum lot size, not near transit, no sprinklers, no other ADUs owned, no affordability commitment.
 
 Returns an `AnalysisReport` plus `analysisMode` (`GEMINI_ENRICHED` or `DETERMINISTIC_ENGINE`), `modeReason`, the dataset version and the normalized inputs.
 
 ```ts
 export interface AnalysisReport {
   verdict: "LIKELY ALLOWED" | "CONDITIONAL / NEEDS VARIANCE" | "RESTRICTED" | "INSUFFICIENT INFO";
-  confidenceScore: number; // 0-100
+  confidenceScore: number; // 52-98, see Confidence model
+  confidenceReason: string;
   plainEnglishSummary: string;
   estimatedTimeline: string;
   deterministicFlags: Array<{ ruleId: string; status: "PASS" | "WARNING" | "BLOCKER"; label: string; citation: string }>;
@@ -141,7 +194,9 @@ export interface AnalysisReport {
 | `legislativeHistory` | Dates, votes and status for Ordinance 20-36 and Bill 41-26 |
 | `verification` | Review status, date, notes on what is confirmed, source URLs, disclaimer |
 | `floorArea` (`FA-01`) | ADU limited to 75% of the principal dwelling; legacy 1,200 sq ft cap recorded as removed |
-| `zones` | `R-200`, `R-90`, `R-60`: minimum lot size, lot coverage, detached accessory structure setbacks (5/5 ft in R-60 and R-90, 12/7 ft in R-200) and height, with citations |
+| `zones` | `R-40`, `R-60`, `R-90`, `R-200`, `RE-1`, `RE-2`, `RE-2C`: minimum lot size, lot coverage, detached accessory structure setbacks, height, `estateZone`, with citations |
+| `wellSeptic` (`WELL-SEPTIC-01`) | DPS Well and Septic reserve field verification in the estate zones; test and expansion cost ranges |
+| `confidenceModel` | Base, adjustments, overrides and clamp range for the confidence score |
 | `lotCoverage` (`COV-01`) | Coverage method and the warning margin |
 | `setbacks` (`SB-01`, `SB-02`) | Tight-lot threshold; nonconforming garage conversion and Board of Appeals variance cost/timeline |
 | `fireSuppression` (`FIRE-01`) | NFPA 13D required for detached ADUs and garage conversions; cost range; WSSC meter impact |

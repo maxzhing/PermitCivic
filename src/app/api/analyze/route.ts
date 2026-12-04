@@ -28,7 +28,9 @@ export async function POST(request: Request) {
   const inputs = normalizeInputs(body.structuredInputs);
 
   // 1. Deterministic baseline: always computed, always returned if anything below fails.
-  const baseline = runDeterministicChecks(inputs);
+  // Selectable characters decide the text-layer (+12) or scanned-PDF (-10) confidence adjustment.
+  const charCount = documentText.replace(/\s+/g, "").length;
+  const baseline = runDeterministicChecks(body.structuredInputs ?? {}, { charCount });
 
   const base = {
     dataset: { datasetVersion: RULES.datasetVersion, ordinance: RULES.ordinance, effectiveDate: RULES.effectiveDate },

@@ -1,5 +1,5 @@
 export type Municipality = "UNINCORPORATED" | "ROCKVILLE" | "GAITHERSBURG" | "TAKOMA_PARK";
-export type ZoneId = "R-60" | "R-90" | "R-200";
+export type ZoneId = "R-40" | "R-60" | "R-90" | "R-200" | "RE-1" | "RE-2" | "RE-2C";
 export type AduType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
 export type RuleStatus = "PASS" | "WARNING" | "BLOCKER";
 export type Agency = "DHCA" | "DPS" | "WSSC" | "Municipality";
@@ -55,12 +55,19 @@ export interface ChecklistStep {
 export interface AnalysisReport {
   verdict: Verdict;
   confidenceScore: number;
+  /** How the confidence score was reached, adjustment by adjustment. */
+  confidenceReason: string;
   plainEnglishSummary: string;
   estimatedTimeline: string;
   deterministicFlags: DeterministicFlag[];
   hiddenTraps: HiddenTrap[];
   actionChecklist: ChecklistStep[];
   questionsToAskInspector: string[];
+}
+
+/** What the engine knows about the source document, for the confidence score. */
+export interface DocumentContext {
+  charCount: number;
 }
 
 export type AnalysisMode = "GEMINI_ENRICHED" | "DETERMINISTIC_ENGINE";
@@ -106,5 +113,5 @@ export const ADU_TYPE_PHRASES: Record<AduType, string> = {
   GARAGE_CONVERSION: "garage conversion",
 };
 
-export const ZONES: readonly ZoneId[] = ["R-60", "R-90", "R-200"];
+export const ZONES: readonly ZoneId[] = ["R-40", "R-60", "R-90", "R-200", "RE-1", "RE-2", "RE-2C"];
 export const LOCAL_OCR_THRESHOLD = 100;

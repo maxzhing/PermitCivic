@@ -12,6 +12,7 @@ interface ZoneRules {
   minLotSizeForDetachedAduSqFt: number;
   maxLotCoveragePct: number;
   detachedAdu: { sideSetbackFt: number; rearSetbackFt: number; maxHeightFt: number; frontSetbackRule: string };
+  estateZone: boolean;
   citations: { lotSize: string; coverage: string; setbacks: string };
 }
 
@@ -124,6 +125,25 @@ export interface MocoAduRules {
     requiredSpacesOutsideTransitArea: number;
     transitExemption: { radiusMiles: number; qualifyingStations: string; result: string; citation: string };
     garageConversionReplacement: { ruleId: string; issue: string; estimatedCostUsd: UsdRange };
+  };
+  wellSeptic: {
+    ruleId: string;
+    appliesToZones: string[];
+    status: string;
+    label: string;
+    agency: string;
+    citation: string;
+    estimatedCostUsd: UsdRange;
+    expansionCostUsd: UsdRange;
+    costNote: string;
+  };
+  confidenceModel: {
+    description: string;
+    base: number;
+    min: number;
+    max: number;
+    adjustments: { id: string; points: number; when: string; reason: string }[];
+    overrides: { id: string; score: number; when: string; reason: string }[];
   };
   utilities: { ruleId: string; agency: string; detachedServiceReview: string; estimatedCostUsd: UsdRange; citation: string };
   municipalCarveOuts: { ruleId: string } & Record<Municipality, CarveOut>;
