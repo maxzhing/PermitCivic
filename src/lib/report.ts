@@ -12,7 +12,7 @@ export function reportToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> 
     `**Owner:** ${i.existingAdusOwned} ADU(s) already owned; affordable commitment (≤65% AMI, 10 yrs): ${i.affordableCommitment ? "yes" : "no"}`,
     `**Dataset:** ${r.dataset.ordinance}, effective ${r.dataset.effectiveDate} (v${r.dataset.datasetVersion})`,
     `**Source document:** ${r.documentTitle}`,
-    `**Analysis mode:** ${r.analysisMode === "GEMINI_ENRICHED" ? "Deterministic engine + Gemini enrichment" : "Deterministic engine"}`,
+    `**Analysis mode:** ${r.analysisMode === "GEMINI_ENRICHED" ? `Deterministic engine + Gemini enrichment (${r.geminiModel ?? "Gemini"})` : "Deterministic engine"}`,
     `**Confidence:** ${r.confidenceScore}/100`,
     "",
     "## Summary",

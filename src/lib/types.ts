@@ -69,6 +69,8 @@ export interface AnalysisResponse extends AnalysisReport {
   analysisMode: AnalysisMode;
   /** Why the response is deterministic-only, when it is. */
   modeReason?: string;
+  /** The Gemini model that produced the enrichment, when one did. */
+  geminiModel?: string;
   dataset: { datasetVersion: string; ordinance: string; effectiveDate: string };
   inputs: Required<StructuredInputs>;
   documentTitle: string;

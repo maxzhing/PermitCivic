@@ -127,7 +127,7 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
               <div className="flex justify-between gap-3">
                 <dt className="text-muted">Mode</dt>
                 <dd className="text-right font-medium text-ink">
-                  {report.analysisMode === "GEMINI_ENRICHED" ? "Rules + Gemini" : "Rule engine only"}
+                  {report.analysisMode === "GEMINI_ENRICHED" ? `Rules + ${report.geminiModel ?? "Gemini"}` : "Rule engine only"}
                 </dd>
               </div>
             </dl>
