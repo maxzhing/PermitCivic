@@ -25,7 +25,7 @@ A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabu
 
 Why not let the model answer directly? General chatbots learned the pre-2026 rules (the 1,200 sq ft cap, owner occupancy), answer without citations, and get the filing order wrong. A versioned ruleset can be audited, corrected and diffed.
 
-## Legislative status (dataset v2026.12.05-r6, reviewed 2026-12-05)
+## Legislative status (dataset v2026.12.05-r7, reviewed 2026-12-05)
 
 | Measure | Status | What the engine applies |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ The confidence score is computed by the engine from what it actually knows, not 
 | Base | 58 |
 | Document has a text layer (≥ 100 characters) | +12 |
 | Scanned PDF (< 100 characters) | −10, "scanned PDF lacks text layer" |
-| Lot size and main house size both provided | +9 |
+| Lot size and main house size both provided, and the estimated footprint is smaller than the lot | +9 |
 | ADU floor area provided | +6 |
 | Zone is one of the 7 verified districts | +7 |
 | Unincorporated county (no municipal overlay) | +4 |
@@ -142,7 +142,7 @@ The DHCA fee is the dataset's statutory figure. The DPS, WSSC and savings figure
 ## Interface and motion
 
 - Two view tabs (in the sticky header from `md` up and directly above the workbench) share a sliding pill and cross-fade the views; the workbench keeps its inputs and results while the guide is open. The guide is code-split and loads on first open or tab hover.
-- The schematic site plan springs between zones, draws the setback envelope in on zone change and turns rose with a pulsing **COVERAGE LIMIT EXCEEDED** badge when a detached ADU pushes the lot over its coverage limit.
+- The schematic site plan springs between zones, draws the setback envelope in on zone change and turns rose with a pulsing **COVERAGE LIMIT EXCEEDED** badge when the estimated footprint goes over the zone's coverage limit, or **FOOTPRINT EXCEEDS LOT AREA** (house drawn rose, filling the lot) when it is as large as the lot itself. It uses the same estimate as the engine (`src/lib/coverage.ts`).
 - Toggles show their fee or cost impact (for example `-$615 DHCA + DPS fees waived`).
 - Results cascade in: verdict card, a confidence count-up, staggered rule pills and trap cards, and a spring completion bar on the checklist.
 - Everything runs through `<MotionConfig reducedMotion="user">`; with *prefers-reduced-motion* the page skips transforms, count-ups and pulses.
@@ -242,7 +242,7 @@ export interface AnalysisReport {
 | `zones` | `R-40`, `R-60`, `R-90`, `R-200`, `RE-1`, `RE-2`, `RE-2C`: minimum lot size, lot coverage, detached accessory structure setbacks, height, `estateZone`, with citations |
 | `wellSeptic` (`WELL-SEPTIC-01`) | DPS Well and Septic reserve field verification in the estate zones; test and expansion cost ranges |
 | `confidenceModel` | Base, adjustments, overrides and clamp range for the confidence score |
-| `lotCoverage` (`COV-01`) | Coverage method and the warning margin |
+| `lotCoverage` (`COV-01`) | Coverage method and the warning margin. Checked for every structure type: ground footprint = main house / 2, plus the ADU's floor area for a detached ADU or garage conversion (an attached or basement ADU adds none). Over the zone cap is a curable `BLOCKER` (`CONDITIONAL / NEEDS VARIANCE`); a footprint at or above the lot area is a non-curable `BLOCKER`, "House footprint exceeds total lot area", listed first, verdict `RESTRICTED` |
 | `setbacks` (`SB-01`, `SB-02`) | Tight-lot threshold; nonconforming garage conversion and Board of Appeals variance cost/timeline |
 | `fireSuppression` (`FIRE-01`) | NFPA 13D required for detached ADUs and garage conversions; cost range; WSSC meter impact |
 | `licensing` (`LIC-01`) | Strict sequence: $615 DHCA Class 3 license and 30-day yard sign notice before DPS issues the building permit |
