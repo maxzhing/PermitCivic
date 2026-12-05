@@ -1,7 +1,7 @@
 {
   "datasetId": "permitclear/moco-adu",
   "schemaVersion": "1.2.0",
-  "datasetVersion": "2026.12.04-r5",
+  "datasetVersion": "2026.12.05-r6",
   "title": "Montgomery County, Maryland: Accessory Dwelling Unit rules after the October 2026 overhaul",
   "jurisdiction": "Montgomery County, Maryland (Maryland-Washington Regional District, unincorporated areas and municipalities without zoning authority)",
   "ordinance": "Ordinance 20-36 / ZTA 26-06",
@@ -10,14 +10,15 @@
   "supersedes": "ZTA 19-01 accessory dwelling unit standards (detached ADU capped at 50% of the principal dwelling or 1,200 sq ft, whichever is less)",
   "verification": {
     "status": "ENACTED",
-    "lastReviewed": "2026-12-04",
+    "lastReviewed": "2026-12-05",
     "notes": [
       "Ordinance 20-36 (ZTA 26-06) was enacted on September 15, 2026 and took effect on October 5, 2026. It aligns attached and detached ADU use standards with the 2025 Maryland ADU law. Enactment date and setbacks confirmed by the dataset maintainer.",
       "Detached accessory structure setbacks as enacted: 5 ft side / 5 ft rear in R-90 and R-60; 12 ft side / 7 ft rear in R-200.",
       "The 75% of primary dwelling size limit matches the Planning Board ADU comparison matrix (May 2026).",
       "Bill 41-26 (ADU licensing) was vetoed by the County Executive on November 27, 2026. The County Council overrode the veto 10-0 on December 1, 2026. It removes the owner-occupancy requirement, caps each owner at 2 ADUs, and waives DHCA and DPS fees for ADUs kept affordable at or below 65% of AMI for 10 years. The override and the owner-occupancy and fee-waiver provisions are corroborated by press reports; the vote count, 2-ADU cap and 65% AMI threshold are confirmed by the dataset maintainer.",
       "The dataset covers 7 residential zones: R-40, R-60, R-90, R-200, RE-1, RE-2 and RE-2C. Lot size, coverage, setback and height values for R-40 and the RE estate zones are confirmed by the dataset maintainer.",
-      "Lot coverage, minimum lot size and fee values are dataset values; confirm against current DPS and DHCA fee schedules."
+      "Lot coverage, minimum lot size and fee values are dataset values; confirm against current DPS and DHCA fee schedules.",
+      "softCostSummary figures (typical DPS permit and WSSC review fees, design revision cost avoided) are maintainer-supplied planning estimates for the upfront cost strip, not published fee schedules."
     ],
     "sources": [
       { "label": "Planning Board staff report, ZTA 26-06 (May 2026)", "url": "https://montgomeryplanningboard.org/wp-content/uploads/2026/05/SR-ZTA-26-06-ADUs.pdf" },
@@ -336,5 +337,16 @@
     "waivedFees": ["DHCA Class 3 Accessory Dwelling Unit license fee", "DPS building permit fees"],
     "notWaived": ["WSSC charges", "Municipal fees (Rockville, Gaithersburg, Takoma Park)"],
     "citation": "Bill 41-26 (enacted over veto Dec 1, 2026) / Montgomery County Code Ch. 29 and Ch. 8"
+  },
+
+  "softCostSummary": {
+    "estimate": true,
+    "basis": "Typical single-figure estimates for the upfront cost strip in the results. The DPS fee range in licensing.dpsBuildingPermit and the WSSC charges in utilities remain the detailed values.",
+    "dpsPermitTypicalUsd": 1200,
+    "wsscReviewTypicalUsd": 350,
+    "wsscReviewLabel": "WSSC plumbing and service connection review",
+    "designRevisionAvoidedUsd": { "low": 3500, "high": 8000 },
+    "designRevisionNote": "Typical architect fees to redraw a permit set when a filing-sequence, setback, coverage, lot-size, ownership-cap or jurisdiction problem surfaces at plan review instead of before design.",
+    "designRuleIds": ["JUR-01", "FA-01", "LOT-01", "COV-01", "SB-01", "SB-02", "OWN-02", "WELL-SEPTIC-01"]
   }
 }

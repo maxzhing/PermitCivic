@@ -63,6 +63,42 @@ export interface AnalysisReport {
   hiddenTraps: HiddenTrap[];
   actionChecklist: ChecklistStep[];
   questionsToAskInspector: string[];
+  /** Upfront money picture: filing fees, code-mandated hardware, design rework avoided. */
+  softCostSummary: SoftCostSummary;
+}
+
+export interface FeeLine {
+  agency: "DHCA" | "DPS" | "WSSC" | "Municipality";
+  label: string;
+  /** null when another body sets the fee and the dataset has no figure for it. */
+  usd: number | null;
+  /** Typical figure rather than a published fee. */
+  approximate: boolean;
+  waived: boolean;
+}
+
+export interface SoftCostSummary {
+  filingFees: {
+    lines: FeeLine[];
+    /** Sum of the known, non-waived lines; null when no county figure applies (full carve-out). */
+    totalUsd: number | null;
+    approximate: boolean;
+    note: string;
+  };
+  hardware: {
+    /** null when city code, not the county, decides (full carve-out). */
+    lowUsd: number | null;
+    highUsd: number | null;
+    label: string;
+    note: string;
+  };
+  savings: {
+    lowUsd: number;
+    highUsd: number;
+    /** Design-stage rules this run flagged (WARNING or BLOCKER). */
+    caughtRuleIds: string[];
+    note: string;
+  };
 }
 
 /** What the engine knows about the source document, for the confidence score. */

@@ -9,8 +9,10 @@ import {
   type ChecklistStep,
   type DeterministicFlag,
   type DocumentContext,
+  type FeeLine,
   type HiddenTrap,
   type Municipality,
+  type SoftCostSummary,
   type StructuredInputs,
   type Verdict,
   type ZoneId,
@@ -467,6 +469,7 @@ function insufficientInfo(input: Required<StructuredInputs>, confidence: Confide
     questionsToAskInspector: [
       "How do you measure gross floor area for an ADU on my lot: outside face of walls, and is my basement a cellar?",
     ],
+    softCostSummary: buildSoftCosts(input, []),
   };
 }
 
@@ -496,6 +499,73 @@ function finalize(
     hiddenTraps: traps,
     actionChecklist: checklist,
     questionsToAskInspector: inspectorQuestions(input, findings),
+    softCostSummary: buildSoftCosts(input, findings),
+  };
+}
+
+/**
+ * The upfront money picture shown under the verdict: what the county and WSSC charge to file,
+ * what the code makes you buy, and the design rework this check helps avoid. Uses the same
+ * waiver and jurisdiction logic as LIC-01 / FEE-01 / JUR-01.
+ */
+export function buildSoftCosts(input: Required<StructuredInputs>, findings: DeterministicFlag[]): SoftCostSummary {
+  const sc = RULES.softCostSummary;
+  const carve = RULES.municipalCarveOuts[input.municipality];
+  const full = carve.carveOut === "FULL";
+  const takoma = input.municipality === "TAKOMA_PARK";
+  const affordable = input.affordableCommitment && !full;
+  const waiver = `Bill 41-26 affordable ADU (≤${RULES.affordabilityFeeWaiver.maxAmiPct}% AMI, ${RULES.affordabilityFeeWaiver.termYears} yrs)`;
+
+  // Filing fees ---------------------------------------------------------------
+  let lines: FeeLine[];
+  let note: string;
+  if (full) {
+    lines = [{ agency: "Municipality", label: `${carve.label} permit and rental license fees`, usd: null, approximate: false, waived: false }];
+    note = `${carve.label} sets its own permit and license fees; county DHCA and DPS fees do not apply, and the county affordable-ADU waiver cannot reduce them.`;
+  } else {
+    lines = [];
+    if (!takoma) {
+      lines.push({ agency: "DHCA", label: "DHCA Class 3 ADU license", usd: RULES.licensing.dhcaClass3.feeUsd, approximate: false, waived: affordable });
+    }
+    lines.push({ agency: "DPS", label: "DPS building permit (typical)", usd: sc.dpsPermitTypicalUsd, approximate: true, waived: affordable });
+    lines.push({ agency: "WSSC", label: sc.wsscReviewLabel, usd: sc.wsscReviewTypicalUsd, approximate: true, waived: false });
+    if (takoma) {
+      lines.push({ agency: "Municipality", label: "City of Takoma Park rental license", usd: null, approximate: false, waived: false });
+    }
+    note = affordable
+      ? `${waiver}: ${takoma ? "the DPS permit fee is" : "DHCA and DPS fees are"} waived; WSSC charges are not.`
+      : takoma
+        ? "Takoma Park issues its own rental license, so there is no county DHCA fee; DPS and WSSC still apply."
+        : "Typical totals; the DPS fee scales with construction value and the WSSC figure excludes any System Development Charge.";
+  }
+  const payable = lines.filter((l) => !l.waived && l.usd !== null);
+  const totalUsd = full ? null : payable.reduce((sum, l) => sum + (l.usd ?? 0), 0);
+
+  // Code-mandated hardware ------------------------------------------------------
+  const fire = RULES.fireSuppression;
+  const sprinklered = fire.requiredFor.includes(input.aduType);
+  const nfpa = fire.standard.split(" ").slice(0, 2).join(" "); // "NFPA 13D"
+  const hardware = full
+    ? { lowUsd: null, highUsd: null, label: "Set by city building code", note: `${carve.label} applies its own building code; ask the city whether sprinklers are required.` }
+    : sprinklered
+      ? {
+          lowUsd: fire.estimatedCostUsd.low,
+          highUsd: fire.estimatedCostUsd.high,
+          label: `${nfpa} residential sprinklers`,
+          note: `Required for ${input.aduType === "DETACHED" ? "detached ADUs" : "garage conversions"} (${fire.ruleId}). ${fire.relatedWsscImpact.split(".")[0]}.`,
+        }
+      : { lowUsd: 0, highUsd: 0, label: "No sprinkler mandate", note: `Attached and basement ADUs are not covered by the ${nfpa} requirement (${fire.ruleId}).` };
+
+  // Design rework avoided -----------------------------------------------------
+  const caughtRuleIds = [...new Set(findings.filter((f) => f.status !== "PASS" && sc.designRuleIds.includes(f.ruleId)).map((f) => f.ruleId))];
+  const savingsNote = caughtRuleIds.length
+    ? `Flagged before design: ${caughtRuleIds.join(", ")}. Found at plan review instead, each typically means a redrawn permit set.`
+    : "No design-stage blockers in this run; this is what one typically costs when it surfaces at plan review instead.";
+
+  return {
+    filingFees: { lines, totalUsd, approximate: lines.some((l) => l.approximate && !l.waived), note },
+    hardware,
+    savings: { lowUsd: sc.designRevisionAvoidedUsd.low, highUsd: sc.designRevisionAvoidedUsd.high, caughtRuleIds, note: savingsNote },
   };
 }
 
