@@ -158,6 +158,16 @@ export interface MocoAduRules {
     notWaived: string[];
     citation: string;
   };
+  softCostSummary: {
+    estimate: boolean;
+    basis: string;
+    dpsPermitTypicalUsd: number;
+    wsscReviewTypicalUsd: number;
+    wsscReviewLabel: string;
+    designRevisionAvoidedUsd: UsdRange;
+    designRevisionNote: string;
+    designRuleIds: string[];
+  };
 }
 
 // `satisfies` checks the JSON against the schema at build time without widening it.

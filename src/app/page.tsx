@@ -1,10 +1,12 @@
-import { Database, Download, ExternalLink, MessageSquareWarning } from "lucide-react";
+import { Cloud, Cpu, Database, Download, ExternalLink, Laptop, MessageSquareWarning } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroIntro } from "@/components/HeroIntro";
 import { Workbench, type CostHints, type SampleDocMeta, type ZoneGeometry } from "@/components/Workbench";
 import { ModeProvider } from "@/components/ModeContext";
 import { Reveal, RevealGrid, RevealItem } from "@/components/Reveal";
 import { BrandMark } from "@/components/BrandMark";
+import { VariancePrecedents } from "@/components/VariancePrecedents";
+import { PRECEDENTS, PRECEDENTS_META } from "@/lib/precedents";
 import { RULES } from "@/lib/rules";
 import { SAMPLE_DOCS } from "@/lib/sampleDocs";
 import { ZONES } from "@/lib/types";
@@ -96,8 +98,56 @@ const SCHEMA_KEYS = [
   ["affordabilityFeeWaiver", "DHCA and DPS fees waived at ≤65% AMI for 10 years"],
   ["parking", "0.5 mi Metrorail / Purple Line exemption, garage replacement rule"],
   ["municipalCarveOuts", "Rockville, Gaithersburg (full), Takoma Park (licensing only)"],
+  ["softCostSummary", "Typical DPS and WSSC fees, revision savings range (planning estimates)"],
   ["confidenceModel", "Base 58, evidence adjustments, statutory overrides, clamp 52–98"],
 ] as const;
+
+type Tone = "bad" | "warn" | "good";
+const COMPUTE_TIERS = [
+  { name: "Free Serverless Cloud", host: "Vercel function", Icon: Cloud },
+  { name: "8 GB Unified Memory Laptop", host: "Consumer notebook", Icon: Laptop },
+  { name: "Dedicated Local OCR Node", host: "64 GB RAM + high-VRAM GPU", Icon: Cpu },
+] as const;
+const COMPUTE_ROWS: { label: string; cells: [string, Tone][] }[] = [
+  {
+    label: "Text-layer PDFs",
+    cells: [
+      ["~0.5 s extraction, 0 MB local VRAM", "good"],
+      ["Fast; a few seconds per file", "good"],
+      ["Fast; same text-layer path", "good"],
+    ],
+  },
+  {
+    label: "Scanned image PDFs (charCount < 100)",
+    cells: [
+      ["Fails: no text layer to read, no GPU to OCR it. Flagged needsLocalOCR.", "bad"],
+      ["Runs small files, slowly", "warn"],
+      ["Runs: the step this node exists for", "good"],
+    ],
+  },
+  {
+    label: "Marker / Surya + table extraction on 50+ page rulings",
+    cells: [
+      ["Not possible within function memory and time limits", "bad"],
+      ["Swaps to disk and stalls once model weights and page images outgrow memory", "bad"],
+      ["Batch-processes thousands of scanned variance PDFs and plat tables offline", "good"],
+    ],
+  },
+  {
+    label: "Output & cost",
+    cells: [
+      ["Live checks for typed PDFs; free tier", "warn"],
+      ["Spot checks only; not a pipeline", "warn"],
+      ["Open JSON for the dataset, at zero recurring API cost", "good"],
+    ],
+  },
+];
+const TONE_CLS: Record<Tone, string> = {
+  bad: "bg-block",
+  warn: "bg-warn",
+  good: "bg-pass",
+};
+const TONE_LABEL: Record<Tone, string> = { bad: "Fails", warn: "Limited", good: "Works" };
 
 export default function Home() {
   return (
@@ -118,6 +168,32 @@ export default function Home() {
               />
             }
           />
+        </section>
+
+        {/* Variance precedents ---------------------------------------------------- */}
+        <section className="border-t border-hairline" aria-labelledby="precedents-h">
+          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+            <Reveal className="max-w-[760px]">
+              <p className="inline-flex items-center rounded-full border border-warn/40 bg-[#FFFBEB] px-2.5 py-1 text-[11.5px] font-semibold text-[#B45309]">
+                Illustrative composites, not case records
+              </p>
+              <h2 id="precedents-h" className="mt-3 text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
+                Board of Appeals Variance Precedents (Sample Archive)
+              </h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-ink-2">
+                Six common ways ADU plans end up in front of the Board of Appeals, and how the variance standard treats each one.
+                Open a case to see the bottleneck and the ruling, then load a similar project into the workbench to see which
+                rules it trips.
+              </p>
+            </Reveal>
+            <Reveal className="mt-8">
+              <VariancePrecedents
+                precedents={PRECEDENTS}
+                disclaimer={PRECEDENTS_META.disclaimer}
+                varianceStandard={PRECEDENTS_META.varianceStandard}
+              />
+            </Reveal>
+          </div>
         </section>
 
         {/* Why chatbots fail ---------------------------------------------------- */}
@@ -227,6 +303,68 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
+
+            <Reveal className="mt-14">
+              <h3 id="compute-h" className="text-[18px] font-semibold tracking-[-0.01em]">
+                Where the OCR bottleneck can run
+              </h3>
+              <p className="mt-1 max-w-[720px] text-[14px] leading-relaxed text-ink-2">
+                The same Board of Appeals archive on three kinds of hardware. Only the dedicated node can turn the scanned backlog
+                into open data.
+              </p>
+              <div className="relative mt-5 overflow-x-auto rounded-2xl border border-hairline bg-card">
+                <table aria-labelledby="compute-h" className="w-full min-w-[760px] border-collapse text-left text-[13.5px]">
+                  <thead>
+                    <tr className="border-b border-hairline">
+                      <th scope="col" className="w-[22%] px-5 py-4 align-bottom text-[12px] font-medium uppercase tracking-[0.04em] text-muted">
+                        Workload
+                      </th>
+                      {COMPUTE_TIERS.map(({ name, host, Icon }, i) => (
+                        <th
+                          key={name}
+                          scope="col"
+                          className={`w-[26%] px-5 py-4 align-bottom ${i === 2 ? "bg-[#ECFDF5]/70" : ""}`}
+                        >
+                          <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
+                            <Icon className="size-4 shrink-0 text-muted" aria-hidden />
+                            {name}
+                          </span>
+                          <span className="mt-0.5 block font-mono text-[11.5px] font-normal text-muted">{host}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-hairline">
+                    {COMPUTE_ROWS.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row" className="px-5 py-3.5 align-top text-[13px] font-medium text-ink">
+                          {row.label.split(/(\(charCount < 100\))/).map((part, i) =>
+                            i % 2 ? (
+                              <span key={i} className="whitespace-nowrap font-mono text-[12px] font-normal text-ink-2">
+                                {part}
+                              </span>
+                            ) : (
+                              part
+                            ),
+                          )}
+                        </th>
+                        {row.cells.map(([text, tone], i) => (
+                          <td key={i} className={`px-5 py-3.5 align-top leading-snug text-ink-2 ${i === 2 ? "bg-[#ECFDF5]/70" : ""}`}>
+                            <span className="flex items-start gap-2">
+                              <span aria-hidden className={`mt-[7px] size-1.5 shrink-0 rounded-full ${TONE_CLS[tone]}`} />
+                              <span>
+                                <span className="sr-only">{TONE_LABEL[tone]}: </span>
+                                {text}
+                              </span>
+                            </span>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>

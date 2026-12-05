@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion, type Variants } from "framer-motion";
-import { Check, ClipboardCopy, Download, HelpCircle } from "lucide-react";
+import { Check, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, PiggyBank, Receipt } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
-import type { AnalysisResponse, RuleStatus, Verdict } from "@/lib/types";
+import { feeBreakdown, feeTotal, feeWaived, hardwareRange, savingsRange } from "@/lib/softCosts";
+import type { AnalysisResponse, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
 
 const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
   "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "Fits the county rules as proposed" },
@@ -91,9 +92,137 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   );
 }
 
-export function ResultsReport({ report }: { report: AnalysisResponse }) {
+/** Clipboard write with a fallback for browsers or frames where the async API is blocked. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+}
+
+/** A button whose label morphs to a confirmation for 1.8 s. */
+function MorphButton({
+  done,
+  onClick,
+  icon,
+  label,
+  doneLabel,
+}: {
+  done: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+  doneLabel: string;
+}) {
+  const swap = { initial: { opacity: 0, y: 4 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -4 }, transition: { duration: 0.16 } };
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      {...PRESS}
+      className="inline-flex h-10 min-w-[200px] items-center justify-center gap-2 rounded-lg border border-hairline px-4 text-[13.5px] font-medium transition-colors hover:border-ink/40"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {done ? (
+          <motion.span key="done" {...swap} className="inline-flex items-center gap-2 text-pass">
+            <Check className="size-4" strokeWidth={2.5} aria-hidden /> {doneLabel}
+          </motion.span>
+        ) : (
+          <motion.span key="idle" {...swap} className="inline-flex items-center gap-2">
+            {icon} {label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <span className="sr-only" role="status">
+        {done ? doneLabel : ""}
+      </span>
+    </motion.button>
+  );
+}
+
+/** Three-up money strip under the verdict: filing fees, mandated hardware, rework avoided. */
+function SoftCostStrip({ s }: { s: SoftCostSummary }) {
+  const total = feeTotal(s);
+  const waived = feeWaived(s);
+  const hardware = hardwareRange(s);
+  const cells = [
+    {
+      Icon: Receipt,
+      label: "County & utility filing fees",
+      value: total ?? "Set by the city",
+      tone: "text-ink",
+      detail: feeBreakdown(s),
+      extra: waived,
+      note: s.filingFees.note,
+    },
+    {
+      Icon: FireExtinguisher,
+      label: "Code-mandated hardware",
+      value: hardware ?? "Set by city code",
+      tone: hardware === "$0" ? "text-[#047857]" : "text-ink",
+      detail: s.hardware.label,
+      extra: "",
+      note: s.hardware.note,
+    },
+    {
+      Icon: PiggyBank,
+      label: "Est. pre-construction savings",
+      value: savingsRange(s),
+      tone: "text-[#047857]",
+      detail: "Architectural revision fees avoided",
+      extra: "",
+      note: s.savings.note,
+    },
+  ];
+  return (
+    <motion.section
+      aria-labelledby="costs-h"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.36, delay: 0.1, ease: EASE_OUT }}
+      className="overflow-hidden rounded-2xl border border-hairline bg-card"
+    >
+      <header className="flex flex-wrap items-baseline gap-x-3 border-b border-hairline px-5 py-3 sm:px-6">
+        <h3 id="costs-h" className="text-[15px] font-semibold">
+          Upfront regulatory &amp; soft costs
+        </h3>
+        <p className="text-[12.5px] text-muted">Planning estimates from the open dataset; confirm with each agency.</p>
+      </header>
+      <dl className="grid divide-y divide-hairline md:grid-cols-3 md:divide-x md:divide-y-0">
+        {cells.map(({ Icon, label, value, tone, detail, extra, note }) => (
+          <div key={label} className="flex flex-col gap-1 px-5 py-4 sm:px-6">
+            <dt className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.04em] text-muted">
+              <Icon className="size-3.5" aria-hidden />
+              {label}
+            </dt>
+            <dd className="grid gap-1">
+              <span className={`font-mono text-[24px] font-semibold leading-tight tabular ${tone}`}>{value}</span>
+              <span className="text-[13px] leading-snug text-ink-2">{detail}</span>
+              {extra ? <span className="text-[12.5px] font-medium leading-snug text-[#047857]">{extra}</span> : null}
+              <span className="text-[12px] leading-snug text-muted">{note}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </motion.section>
+  );
+}
+
+export function ResultsReport({ report, getShareUrl }: { report: AnalysisResponse; getShareUrl: () => string }) {
   const [done, setDone] = useState<ReadonlySet<number>>(() => new Set());
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const tone = VERDICT_TONE[report.verdict];
   const counts = report.deterministicFlags.reduce(
     (acc, f) => ({ ...acc, [f.status]: acc[f.status] + 1 }),
@@ -110,12 +239,16 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
     });
 
   const copyReport = async () => {
-    try {
-      await navigator.clipboard.writeText(reportToMarkdown(report, done));
+    if (await copyText(reportToMarkdown(report, done))) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* Clipboard unavailable; the download button still works. */
+    }
+  };
+
+  const copyLink = async () => {
+    if (await copyText(getShareUrl())) {
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 1800);
     }
   };
 
@@ -197,6 +330,8 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
           </aside>
         </div>
       </motion.article>
+
+      <SoftCostStrip s={report.softCostSummary} />
 
       <motion.div variants={cascade} initial="hidden" animate="show" className="grid gap-5">
         {/* 1. Deterministic rule audit ------------------------------------------- */}
@@ -341,38 +476,8 @@ export function ResultsReport({ report }: { report: AnalysisResponse }) {
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
-            <motion.button
-              type="button"
-              onClick={copyReport}
-              {...PRESS}
-              className="inline-flex h-10 min-w-[200px] items-center justify-center gap-2 rounded-lg border border-hairline px-4 text-[13.5px] font-medium transition-colors hover:border-ink/40"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {copied ? (
-                  <motion.span
-                    key="copied"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.16 }}
-                    className="inline-flex items-center gap-2 text-pass"
-                  >
-                    <Check className="size-4" strokeWidth={2.5} aria-hidden /> Copied!
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="copy"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.16 }}
-                    className="inline-flex items-center gap-2"
-                  >
-                    <ClipboardCopy className="size-4" aria-hidden /> Copy Markdown Report
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+            <MorphButton done={copied} onClick={copyReport} icon={<ClipboardCopy className="size-4" aria-hidden />} label="Copy Markdown Report" doneLabel="Copied!" />
+            <MorphButton done={linkCopied} onClick={copyLink} icon={<Link2 className="size-4" aria-hidden />} label="Copy Shareable Link" doneLabel="Link Copied!" />
             <motion.button
               type="button"
               onClick={downloadChecklist}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FileText, FileUp, Loader2, Play, ScanLine } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
+import { scenarioFromSearch, shareUrlFor, writeScenario, type Scenario, type ScenarioRequest } from "@/lib/scenario";
 import {
   ADU_TYPE_LABELS,
   MUNICIPALITY_LABELS,
@@ -18,6 +19,7 @@ import { SitePlan } from "./SitePlan";
 import { AnalysisStepper } from "./AnalysisStepper";
 import { OcrBanner } from "./OcrBanner";
 import { ResultsReport } from "./ResultsReport";
+import { useMode } from "./ModeContext";
 
 export interface SampleDocMeta {
   id: string;
@@ -123,6 +125,43 @@ const toNum = (s: string) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
+const DEFAULT_PARAMS: Params = { ...PRESETS[0]!.params, goal: "" };
+/** Debounce for URL writes: typing in a number field should not push a history entry per key. */
+const URL_SYNC_MS = 250;
+
+const toScenario = (p: Params): Scenario => ({
+  municipality: p.municipality,
+  zone: p.zone,
+  aduType: p.aduType,
+  sqft: toNum(p.sqft),
+  primarySqFt: toNum(p.primarySqFt),
+  lotSqFt: toNum(p.lotSqFt),
+  nearTransit: p.nearTransit,
+  sprinklersPlanned: p.sprinklersPlanned,
+  existingAdus: toNum(p.existingAdus),
+  affordable: p.affordable,
+});
+
+/** Apply the scenario fields that are present; 0 areas become blank fields. */
+const withScenario = (p: Params, s: Partial<Scenario>): Params => {
+  const area = (n: number | undefined, fallback: string) => (n === undefined ? fallback : n > 0 ? String(n) : "");
+  return {
+    ...p,
+    municipality: s.municipality ?? p.municipality,
+    zone: s.zone ?? p.zone,
+    aduType: s.aduType ?? p.aduType,
+    sqft: area(s.sqft, p.sqft),
+    primarySqFt: area(s.primarySqFt, p.primarySqFt),
+    lotSqFt: area(s.lotSqFt, p.lotSqFt),
+    nearTransit: s.nearTransit ?? p.nearTransit,
+    sprinklersPlanned: s.sprinklersPlanned ?? p.sprinklersPlanned,
+    existingAdus: s.existingAdus === undefined ? p.existingAdus : String(s.existingAdus),
+    affordable: s.affordable ?? p.affordable,
+  };
+};
+
+const sameScenario = (a: Params, b: Params) => JSON.stringify(toScenario(a)) === JSON.stringify(toScenario(b));
+
 export function Workbench({
   sampleDocs,
   zoneGeometry,
@@ -137,7 +176,12 @@ export function Workbench({
   const [doc, setDoc] = useState<DocSource>({ kind: "sample", id: sampleDocs[0]?.id ?? "zta-26-06" });
   const [upload, setUpload] = useState<{ status: "idle" | "reading" | "error"; message?: string }>({ status: "idle" });
   const [dragOver, setDragOver] = useState(false);
-  const [params, setParams] = useState<Params>(() => ({ ...PRESETS[0]!.params, goal: "" }));
+  const [params, setParams] = useState<Params>(DEFAULT_PARAMS);
+  // The inputs of the run on screen, so "Copy Shareable Link" reproduces that report even if the
+  // form has been edited since.
+  const [runParams, setRunParams] = useState<Params | null>(null);
+  const [fromLink, setFromLink] = useState(false);
+  const { subscribeScenario } = useMode();
   const [phase, setPhase] = useState<"idle" | "running" | "done" | "error">("idle");
   const [step, setStep] = useState(0);
   const [report, setReport] = useState<AnalysisResponse | null>(null);
@@ -178,6 +222,7 @@ export function Workbench({
 
   const run = async (p: Params, source: DocSource) => {
     const id = ++runId.current;
+    setRunParams(p);
     setPhase("running");
     setRunError(null);
     setReport(null);
@@ -238,14 +283,50 @@ export function Workbench({
     }
   };
 
-  const applyPreset = (preset: Preset) => {
-    const source: DocSource = { kind: "sample", id: preset.docId };
-    setParams(preset.params);
-    setPresetGoal(preset.params.goal);
+  /** Fill the whole form (goal text included), switch to a sample document and run. */
+  const applyScenario = (next: Params, docId: string) => {
+    const source: DocSource = { kind: "sample", id: docId };
+    setParams(next);
+    setPresetGoal(next.goal);
     setDoc(source);
     setUpload({ status: "idle" });
-    void run(preset.params, source);
+    void run(next, source);
   };
+  const applyPreset = (preset: Preset) => applyScenario(preset.params, preset.docId);
+
+  // Scenarios handed over from elsewhere on the page (the precedents archive). The handler lives
+  // in a ref so the subscription is made once and always sees the current render's functions.
+  const onScenario = useRef<(req: ScenarioRequest) => void>(() => {});
+  useEffect(() => {
+    onScenario.current = (req) => applyScenario(withScenario({ ...DEFAULT_PARAMS, goal: req.goal }, req.scenario), req.docId);
+  });
+  useEffect(() => subscribeScenario((req) => onScenario.current(req)), [subscribeScenario]);
+
+  // Shareable links: read ?zone=R-60&sqft=750… once on load, then keep the URL in step with the
+  // form. The URL is left alone until the form differs from the defaults, so a plain visit keeps
+  // a clean address.
+  const urlRead = useRef(false);
+  useEffect(() => {
+    const fromUrl = scenarioFromSearch(window.location.search);
+    if (Object.keys(fromUrl).length) {
+      setParams((p) => withScenario(p, fromUrl));
+      setFromLink(true);
+    }
+    urlRead.current = true;
+  }, []);
+  useEffect(() => {
+    if (!urlRead.current) return;
+    const url = new URL(window.location.href);
+    const hasKeys = url.searchParams.has("zone");
+    if (!hasKeys && sameScenario(params, DEFAULT_PARAMS)) return;
+    const t = window.setTimeout(() => {
+      writeScenario(url.searchParams, toScenario(params));
+      window.history.replaceState(window.history.state, "", url);
+    }, URL_SYNC_MS);
+    return () => window.clearTimeout(t);
+  }, [params]);
+
+  const getShareUrl = () => shareUrlFor(toScenario(runParams ?? params), window.location.href);
 
   const geometry = zoneGeometry[params.zone];
   const activeSample = doc.kind === "sample" ? sampleDocs.find((d) => d.id === doc.id) : undefined;
@@ -540,11 +621,20 @@ export function Workbench({
             {runError}
           </div>
         ) : null}
-        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={report} /> : null}
+        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={report} getShareUrl={getShareUrl} /> : null}
         {phase === "idle" ? (
           <div className="rounded-2xl border border-dashed border-[#CBD5E1] px-6 py-10 text-center">
-            <p className="text-[15px] font-medium">Your verdict, rule audit and permit checklist will appear here.</p>
-            <p className="mt-1 text-[13.5px] text-muted">Run the diagnostic above, or start with one of the three scenarios.</p>
+            {fromLink ? (
+              <>
+                <p className="text-[15px] font-medium">Project loaded from a shared link.</p>
+                <p className="mt-1 text-[13.5px] text-muted">Check the parameters above, then press Run Regulatory Diagnostic to see the verdict.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-[15px] font-medium">Your verdict, rule audit and permit checklist will appear here.</p>
+                <p className="mt-1 text-[13.5px] text-muted">Run the diagnostic above, or start with one of the three scenarios.</p>
+              </>
+            )}
           </div>
         ) : null}
       </section>

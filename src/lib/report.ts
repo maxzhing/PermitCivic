@@ -1,3 +1,4 @@
+import { softCostsToMarkdown } from "./softCosts";
 import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse } from "./types";
 
 const STATUS_MARK = { PASS: "PASS", WARNING: "WARNING", BLOCKER: "BLOCKER" } as const;
@@ -20,6 +21,7 @@ export function reportToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> 
     "",
     `**Estimated timeline:** ${r.estimatedTimeline}`,
     "",
+    ...softCostsToMarkdown(r.softCostSummary),
     "## Rule audit",
     "| Rule | Status | Finding | Citation |",
     "| --- | --- | --- | --- |",
