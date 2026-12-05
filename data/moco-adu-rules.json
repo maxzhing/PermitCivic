@@ -1,7 +1,7 @@
 {
   "datasetId": "permitclear/moco-adu",
   "schemaVersion": "1.2.0",
-  "datasetVersion": "2026.12.05-r6",
+  "datasetVersion": "2026.12.05-r7",
   "title": "Montgomery County, Maryland: Accessory Dwelling Unit rules after the October 2026 overhaul",
   "jurisdiction": "Montgomery County, Maryland (Maryland-Washington Regional District, unincorporated areas and municipalities without zoning authority)",
   "ordinance": "Ordinance 20-36 / ZTA 26-06",
@@ -302,7 +302,7 @@
     "adjustments": [
       { "id": "TEXT_LAYER", "points": 12, "when": "The selected document has a text layer (charCount >= 100)", "reason": "text-layer document verified" },
       { "id": "SCANNED_PDF", "points": -10, "when": "The selected document is a flat scan (charCount < 100)", "reason": "scanned PDF lacks text layer" },
-      { "id": "SITE_GEOMETRY", "points": 9, "when": "Both lot size and main house floor area are provided", "reason": "lot and main house size provided" },
+      { "id": "SITE_GEOMETRY", "points": 9, "when": "Both lot size and main house floor area are provided and the estimated ground footprint (COV-01) is smaller than the lot", "reason": "lot and main house size provided" },
       { "id": "ADU_SIZE", "points": 6, "when": "Proposed ADU floor area is provided", "reason": "ADU size provided" },
       { "id": "VERIFIED_ZONE", "points": 7, "when": "Zone is one of the 7 districts in this dataset", "reason": "zone is a verified district" },
       { "id": "UNINCORPORATED", "points": 4, "when": "Project is in unincorporated Montgomery County", "reason": "county jurisdiction confirmed" },

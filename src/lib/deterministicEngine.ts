@@ -1,3 +1,4 @@
+import { COVERAGE_EXCEEDS_LOT, estimateCoverage, formatCoveragePct, type CoverageEstimate } from "./coverage";
 import { RULES } from "./rules";
 import {
   ADU_TYPE_LABELS,
@@ -114,7 +115,11 @@ export function computeConfidence(raw: Partial<StructuredInputs> | null | undefi
   };
 
   apply((doc?.charCount ?? 0) >= LOCAL_OCR_CHARS ? "TEXT_LAYER" : "SCANNED_PDF");
-  if (positive(src.lotSizeSqFt) && positive(src.primaryDwellingSqFt)) apply("SITE_GEOMETRY");
+  // Lot and house sizes earn the geometry bonus only when they are physically possible together.
+  if (positive(src.lotSizeSqFt) && positive(src.primaryDwellingSqFt)) {
+    const footprint = Number(src.primaryDwellingSqFt) / 2 + (src.aduType !== "ATTACHED" && positive(src.sqft) ? Number(src.sqft) : 0);
+    if (footprint < Number(src.lotSizeSqFt)) apply("SITE_GEOMETRY");
+  }
   if (positive(src.sqft)) apply("ADU_SIZE");
   const zoneKnown = ZONES.includes(src.zone as ZoneId);
   if (zoneKnown) apply("VERIFIED_ZONE");
@@ -177,6 +182,15 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>, doc?: Doc
     });
   }
 
+  // COV-01 runs for every structure type. A footprint that is as large as the lot itself is not a
+  // variance question but impossible geometry (usually a typo in the house or lot area), so it is
+  // flagged first and makes the verdict RESTRICTED.
+  const coverageCheck = checkCoverage(input);
+  if (coverageCheck.estimate.state === "EXCEEDS_LOT") {
+    flags.push(coverageCheck.flag);
+    if (coverageCheck.trap) traps.push(coverageCheck.trap);
+  }
+
   // FA-01: floor area -----------------------------------------------------------
   const fa = RULES.floorArea;
   const maxAdu = (primaryDwellingSqFt * fa.maxPercentOfPrimaryDwelling) / 100;
@@ -223,27 +237,10 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>, doc?: Doc
     });
   }
 
-  // COV-01: lot coverage --------------------------------------------------------
-  if (aduType === "DETACHED") {
-    const primaryFootprint = primaryDwellingSqFt / 2;
-    const coverage = ((primaryFootprint + input.sqft) / lotSizeSqFt) * 100;
-    const limit = zoneRules.maxLotCoveragePct;
-    const status = coverage > limit ? "BLOCKER" : coverage > limit - RULES.lotCoverage.warningMarginPctPoints ? "WARNING" : "PASS";
-    flags.push({
-      ruleId: RULES.lotCoverage.ruleId,
-      status,
-      label: `Estimated lot coverage ${coverage.toFixed(1)}% against the ${zone} limit of ${limit}% (assumes a two-story home and a one-story ADU).`,
-      citation: zoneRules.citations.coverage,
-      curable: true,
-    });
-    if (status !== "PASS") {
-      traps.push({
-        title: "Decks, sheds and patios count toward coverage",
-        explanation: `You are within ${Math.max(0, limit - coverage).toFixed(1)} percentage points of the ${limit}% cap. Existing sheds and covered porches count, so a surveyor's coverage table often comes in higher than a back-of-envelope estimate. A two-story ADU uses less footprint for the same floor area.`,
-        ruleCitation: zoneRules.citations.coverage,
-        estimatedCostImpact: "$900–$1,800 for a boundary and coverage survey; shed removal $500–$2,500",
-      });
-    }
+  // COV-01: lot coverage (evaluated earlier, pushed here unless the footprint exceeds the lot) --
+  if (coverageCheck.estimate.state !== "EXCEEDS_LOT") {
+    flags.push(coverageCheck.flag);
+    if (coverageCheck.trap) traps.push(coverageCheck.trap);
   }
 
   // SB-01 / SB-02: setbacks -----------------------------------------------------
@@ -473,6 +470,81 @@ function insufficientInfo(input: Required<StructuredInputs>, confidence: Confide
   };
 }
 
+/** COV-01 for any structure type, via the same estimate the site plan draws. */
+export function checkCoverage(input: Required<StructuredInputs>): { estimate: CoverageEstimate; flag: Finding; trap: HiddenTrap | null } {
+  const zoneRules = RULES.zones[input.zone];
+  const estimate = estimateCoverage({
+    aduType: input.aduType,
+    aduSqFt: input.sqft,
+    primarySqFt: input.primaryDwellingSqFt,
+    lotSqFt: input.lotSizeSqFt,
+    maxCoveragePct: zoneRules.maxLotCoveragePct,
+    warningMarginPctPoints: RULES.lotCoverage.warningMarginPctPoints,
+  });
+  const { footprintSqFt, houseFootprintSqFt, aduFootprintSqFt, coveragePct, state } = estimate;
+  const limit = zoneRules.maxLotCoveragePct;
+  const citation = zoneRules.citations.coverage;
+  const ruleId = RULES.lotCoverage.ruleId;
+  const pct = formatCoveragePct(coveragePct);
+  const parts = aduFootprintSqFt > 0
+    ? `${sqft(houseFootprintSqFt)} house + ${sqft(aduFootprintSqFt)} ADU`
+    : `${sqft(houseFootprintSqFt)} house; the ${input.aduType === "ATTACHED" ? "attached or basement ADU" : "ADU"} adds no ground footprint`;
+  const assumption = aduFootprintSqFt > 0 ? "assumes a two-story home and a one-story ADU" : "assumes a two-story home";
+
+  if (state === "EXCEEDS_LOT") {
+    return {
+      estimate,
+      flag: {
+        ruleId,
+        status: "BLOCKER",
+        label: `${COVERAGE_EXCEEDS_LOT}: estimated ground footprint of ${sqft(footprintSqFt)} (${parts}) on a ${sqft(input.lotSizeSqFt)} lot, ${pct} coverage against the ${input.zone} limit of ${limit}%.`,
+        citation,
+        curable: false,
+      },
+      trap: {
+        title: "Check the house and lot areas before anything else",
+        explanation: `No building can cover more than its whole lot, so one of the numbers is probably off: a lot entered in acres instead of square feet (1 acre is 43,560 sq ft), or a house area that includes the basement and every floor. Take the lot area from the SDAT record or plat and the finished area from the tax record, then run the check again.`,
+        ruleCitation: citation,
+        estimatedCostImpact: "No permit can issue on these figures; $900–$1,800 for a boundary survey if the records disagree",
+      },
+    };
+  }
+
+  const over = state === "OVER_ZONE_CAP";
+  const existing = aduFootprintSqFt === 0;
+  return {
+    estimate,
+    flag: {
+      ruleId,
+      status: over ? "BLOCKER" : state === "NEAR_LIMIT" ? "WARNING" : "PASS",
+      label: over
+        ? `Estimated lot coverage ${pct} exceeds the ${input.zone} limit of ${limit}% (${parts}; ${assumption}).`
+        : `Estimated lot coverage ${pct} against the ${input.zone} limit of ${limit}% (${parts}; ${assumption}).`,
+      citation,
+      curable: true,
+    },
+    trap: over
+      ? {
+          title: existing ? "The existing house is already over the coverage limit" : "Over the coverage cap means a variance or a smaller footprint",
+          explanation: existing
+            ? `At ${pct} against ${limit}%, the house footprint alone is over the ${input.zone} cap. If it was built legally it may be nonconforming, which lets an interior or basement ADU proceed, but DPS will ask for a surveyed coverage table; any addition needs a Board of Appeals variance.`
+            : `At ${pct} against ${limit}%, the plan needs a Board of Appeals variance, which is rarely granted for coverage on a standard lot. Building up instead of out (a two-story ADU) roughly halves the added footprint for the same floor area.`,
+          ruleCitation: citation,
+          estimatedCostImpact: existing
+            ? "$900–$1,800 for a boundary and coverage survey"
+            : "$1,500–$4,000 in redesign fees, or a variance petition and 3–5 months",
+        }
+      : state === "NEAR_LIMIT"
+        ? {
+            title: "Decks, sheds and patios count toward coverage",
+            explanation: `You are within ${Math.max(0, limit - coveragePct).toFixed(1)} percentage points of the ${limit}% cap. Existing sheds and covered porches count, so a surveyor's coverage table often comes in higher than a back-of-envelope estimate. A two-story ADU uses less footprint for the same floor area.`,
+            ruleCitation: citation,
+            estimatedCostImpact: "$900–$1,800 for a boundary and coverage survey; shed removal $500–$2,500",
+          }
+        : null,
+  };
+}
+
 function finalize(
   input: Required<StructuredInputs>,
   findings: Finding[],
@@ -494,7 +566,9 @@ function finalize(
     confidenceScore: confidence.score,
     confidenceReason: confidence.reason,
     plainEnglishSummary: summarize(input, verdict, blockers, warnings),
-    estimatedTimeline: estimateTimeline(input, blockers.length > 0),
+    estimatedTimeline: blockers.some((b) => b.ruleId === RULES.lotCoverage.ruleId && !b.curable)
+      ? "Not estimated: no permit can issue on the house and lot areas as entered."
+      : estimateTimeline(input, blockers.length > 0),
     deterministicFlags: findings.map((f): DeterministicFlag => ({ ruleId: f.ruleId, status: f.status, label: f.label, citation: f.citation })),
     hiddenTraps: traps,
     actionChecklist: checklist,
@@ -581,6 +655,12 @@ function summarize(
 
   if (carve.carveOut === "FULL") {
     return `This is not a "no"; it is "not here." ${carve.label} runs its own zoning, building permits and rental licensing, so the county's ZTA 26-06 rules, DPS and DHCA have no say over a ${what} there. Start with the city's planning staff and do not pay county fees.`;
+  }
+  const impossible = blockers.find((b) => b.ruleId === RULES.lotCoverage.ruleId && !b.curable);
+  if (impossible) {
+    return `${COVERAGE_EXCEEDS_LOT}. The ${sqft(input.primaryDwellingSqFt)} house${input.aduType === "ATTACHED" ? "" : ` plus the ${sqft(input.sqft)} ADU`} would need at least ${sqft(
+      input.primaryDwellingSqFt / 2 + (input.aduType === "ATTACHED" ? 0 : input.sqft),
+    )} of ground on a ${sqft(input.lotSizeSqFt)} lot, so no permit can issue as entered. Check the house and lot areas against the tax record and plat, then run the diagnostic again.`;
   }
   const blockerText = blockers.length
     ? ` ${blockers.length} item${blockers.length > 1 ? "s" : ""} must be fixed before a permit can issue: ${blockers.map((b) => b.ruleId).join(", ")}.`

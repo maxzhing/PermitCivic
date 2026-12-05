@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { COVERAGE_EXCEEDS_LOT, estimateCoverage, formatCoveragePct } from "@/lib/coverage";
 import { EASE_OUT, SPRING_FOLLOW } from "@/lib/motion";
 import type { AduType, ZoneId } from "@/lib/types";
 
@@ -77,10 +78,25 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   const y0 = PAD + (maxH - ld) / 2;
   const ft = (n: number) => n * scale;
 
-  // Principal dwelling: two-story assumption, footprint = area / 2, 1:0.8 proportion.
+  // COV-01, same estimate as the engine. The warning margin only matters for the audit text, so the
+  // drawing reacts to the two over-limit states alone.
+  const cov = estimateCoverage({
+    aduType: p.aduType,
+    aduSqFt: p.aduSqFt,
+    primarySqFt: p.primarySqFt,
+    lotSqFt: p.lotSqFt,
+    maxCoveragePct: p.maxCoveragePct,
+    warningMarginPctPoints: 0,
+  });
+  const exceedsLot = cov.state === "EXCEEDS_LOT";
+  const overCoverage = exceedsLot || cov.state === "OVER_ZONE_CAP";
+
+  // Principal dwelling: two-story assumption, footprint = area / 2, 1:0.8 proportion. Width stops
+  // short of the side lot lines and depth at the front setback, so an oversized house fills the
+  // lot instead of spilling out of the drawing.
   const houseFoot = Math.max(p.primarySqFt / 2, 400);
   const hw = Math.min(Math.sqrt(houseFoot / 0.8), frontage - 16);
-  const hd = houseFoot / hw;
+  const hd = Math.min(houseFoot / hw, Math.max(depth - FRONT_SETBACK[p.zone] - 4, 8));
   const house = box(x0 + (lw - ft(hw)) / 2, y0 + ld - ft(FRONT_SETBACK[p.zone]) - ft(hd), ft(hw), ft(hd));
 
   // ADU envelope: inside side and rear setbacks, behind the house.
@@ -91,6 +107,9 @@ export const SitePlan = memo(function SitePlan(p: Props) {
     house.y - 6 - (y0 + ft(p.rearSetbackFt)),
   );
 
+  // When the house fills the lot there is no buildable area left to outline. Dropping the envelope
+  // also keeps its spring from overshooting a zero height (negative <rect> heights are invalid).
+  const showEnvelope = p.aduType !== "ATTACHED" && envelope.height >= 4 && envelope.width >= 4;
   const isGarage = p.aduType === "GARAGE_CONVERSION";
   const isAttached = p.aduType === "ATTACHED";
   const aduW = Math.min(Math.sqrt(Math.max(p.aduSqFt, 0)) * 1.25, frontage);
@@ -101,17 +120,22 @@ export const SitePlan = memo(function SitePlan(p: Props) {
       ? box(x0 + ft(p.legacyGarageSetbackFt), house.y - ft(aduD) - 10, ft(aduW), ft(aduD))
       : box(envelope.x + envelope.width - ft(aduW), envelope.y, ft(aduW), ft(aduD));
 
-  // Same coverage method as the engine (COV-01): two-story house footprint + one-story detached ADU.
-  const coveragePct = ((p.primarySqFt / 2 + (p.aduType === "DETACHED" ? p.aduSqFt : 0)) / lot) * 100;
-  const overCoverage = p.aduType === "DETACHED" && p.aduSqFt > 0 && coveragePct > p.maxCoveragePct;
   const fitsEnvelope = isGarage
     ? p.legacyGarageSetbackFt >= p.sideSetbackFt
     : adu.width <= envelope.width + 0.5 && adu.height <= envelope.height + 0.5;
-  const bad = !isAttached && (overCoverage || !fitsEnvelope);
+  const bad = overCoverage || (!isAttached && !fitsEnvelope);
 
-  const aduStroke = isAttached ? SLATE : bad ? ROSE : EMERALD;
-  const aduFill = isAttached ? "rgba(51,65,85,0.16)" : bad ? "rgba(225,29,72,0.14)" : "rgba(5,150,105,0.12)";
+  const aduStroke = bad ? ROSE : isAttached ? SLATE : EMERALD;
+  const aduFill = bad ? "rgba(225,29,72,0.14)" : isAttached ? "rgba(51,65,85,0.16)" : "rgba(5,150,105,0.12)";
   const envelopeStroke = overCoverage ? ROSE : "#64748B";
+  // The house itself turns rose when it is the problem: it covers the lot, or (attached ADU) its
+  // footprint alone is over the zone cap.
+  const houseBad = exceedsLot || (isAttached && overCoverage);
+  const houseStroke = houseBad ? ROSE : SLATE;
+  const houseFill = houseBad ? "rgba(225,29,72,0.18)" : "#E2E8F0";
+  const badge = exceedsLot ? "FOOTPRINT EXCEEDS LOT AREA" : overCoverage ? "COVERAGE LIMIT EXCEEDED" : null;
+  const pctText = formatCoveragePct(cov.coveragePct);
+  const sq = (n: number) => `${Math.round(n).toLocaleString("en-US")} sq ft`;
 
   // On a zone change the envelope "draws in": a mask stroke runs from 0 to full length (420ms)
   // while the geometry springs from where it was. Lot, house and ADU changes only spring.
@@ -127,9 +151,9 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   return (
     <figure className="relative select-none">
       <AnimatePresence>
-        {overCoverage ? (
+        {badge ? (
           <motion.span
-            key="coverage"
+            key={badge}
             role="status"
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: reduce ? 1 : [1, 0.6, 1], scale: 1 }}
@@ -140,7 +164,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
             }}
             className="absolute left-1/2 top-1 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-block px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-wide text-white shadow-[0_6px_16px_-6px_rgba(225,29,72,0.6)]"
           >
-            COVERAGE LIMIT EXCEEDED
+            {badge}
           </motion.span>
         ) : null}
       </AnimatePresence>
@@ -149,19 +173,21 @@ export const SitePlan = memo(function SitePlan(p: Props) {
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full overflow-visible"
         role="img"
-        aria-label={`Schematic site plan, ${p.zone} lot of ${Math.round(lot).toLocaleString()} square feet, estimated coverage ${coveragePct.toFixed(1)} percent of a ${p.maxCoveragePct} percent limit`}
+        aria-label={`Schematic site plan, ${p.zone} lot of ${Math.round(p.lotSqFt).toLocaleString()} square feet, estimated coverage ${pctText.replace("%", " percent")} of a ${p.maxCoveragePct} percent limit${exceedsLot ? `. ${COVERAGE_EXCEEDS_LOT}` : ""}`}
       >
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-            <motion.rect
-              key={p.zone}
-              fill="none"
-              stroke="#fff"
-              strokeWidth={6}
-              initial={drawFrom && !reduce ? { ...attrs(drawFrom), pathLength: 0 } : { ...attrs(envelope), pathLength: 1 }}
-              animate={{ ...attrs(envelope), pathLength: 1 }}
-              transition={{ default: spring, pathLength: { duration: reduce ? 0 : 0.42, ease: EASE_OUT } }}
-            />
+            {showEnvelope ? (
+              <motion.rect
+                key={p.zone}
+                fill="none"
+                stroke="#fff"
+                strokeWidth={6}
+                initial={drawFrom && !reduce ? { ...attrs(drawFrom), pathLength: 0 } : { ...attrs(envelope), pathLength: 1 }}
+                animate={{ ...attrs(envelope), pathLength: 1 }}
+                transition={{ default: spring, pathLength: { duration: reduce ? 0 : 0.42, ease: EASE_OUT } }}
+              />
+            ) : null}
           </mask>
         </defs>
 
@@ -176,7 +202,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
         />
 
         {/* ADU setback envelope */}
-        {!isAttached ? (
+        {showEnvelope ? (
           <motion.rect
             fill="none"
             strokeWidth="1"
@@ -189,7 +215,12 @@ export const SitePlan = memo(function SitePlan(p: Props) {
         ) : null}
 
         {/* Principal dwelling */}
-        <motion.rect fill="#E2E8F0" stroke={SLATE} strokeWidth="1" initial={false} animate={attrs(house)} transition={spring} />
+        <motion.rect
+          strokeWidth={houseBad ? 1.25 : 1}
+          initial={false}
+          animate={{ ...attrs(house), fill: houseFill, stroke: houseStroke }}
+          transition={{ default: spring, fill: color, stroke: color }}
+        />
         {/* Label inside the house when it fits, just below it when the lot is drawn small. */}
         <motion.text
           textAnchor="middle"
@@ -244,9 +275,14 @@ export const SitePlan = memo(function SitePlan(p: Props) {
       </svg>
 
       <figcaption className="mt-2 grid gap-1 text-[11.5px] leading-snug text-muted">
-        <span className="font-mono tabular">
-          Coverage {p.aduType === "DETACHED" ? coveragePct.toFixed(1) : "n/a"}% of {p.maxCoveragePct}% allowed
+        <span className={`font-mono tabular ${overCoverage ? "font-semibold text-[#BE123C]" : ""}`}>
+          Coverage {pctText} of {p.maxCoveragePct}% allowed
         </span>
+        {exceedsLot ? (
+          <span className="font-mono tabular font-semibold text-[#BE123C]">
+            Footprint {sq(cov.footprintSqFt)} on a {sq(cov.lotSqFt)} lot
+          </span>
+        ) : null}
         <span>Schematic only. Assumes a 1:2 lot and a two-story house; dashed line is the {p.zone} ADU setback envelope.</span>
       </figcaption>
     </figure>
