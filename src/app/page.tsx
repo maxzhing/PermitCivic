@@ -5,8 +5,11 @@ import { Workbench, type CostHints, type SampleDocMeta, type ZoneGeometry } from
 import { ModeProvider } from "@/components/ModeContext";
 import { Reveal, RevealGrid, RevealItem } from "@/components/Reveal";
 import { BrandMark } from "@/components/BrandMark";
-import { VariancePrecedents } from "@/components/VariancePrecedents";
-import { PRECEDENTS, PRECEDENTS_META } from "@/lib/precedents";
+import { VariancePrecedents, type PrecedentView } from "@/components/VariancePrecedents";
+import { PRECEDENT_FILE, PRECEDENT_RECORDS, ocrTelemetry, templateScenario } from "@/lib/precedents";
+import { RULESETS, rulesetTelemetry } from "@/lib/rulesets";
+import { GENERIC_VIEWS } from "@/lib/genericView";
+import { SchemaValidator } from "@/components/SchemaValidator";
 import { RULES } from "@/lib/rules";
 import { SAMPLE_DOCS } from "@/lib/sampleDocs";
 import { ZONES } from "@/lib/types";
@@ -35,6 +38,17 @@ const zoneGeometry = Object.fromEntries(
     },
   ]),
 ) as ZoneGeometry;
+
+const precedentViews: PrecedentView[] = PRECEDENT_RECORDS.map((record) => ({ record, load: templateScenario(record) }));
+const OCR = ocrTelemetry();
+const RULESET_STATS = rulesetTelemetry();
+const nf = (n: number) => n.toLocaleString("en-US");
+const TELEMETRY = [
+  { value: nf(RULESET_STATS.citedRules), label: "cited rules codified", detail: `${RULESET_STATS.jurisdictions} jurisdictions · ${RULESET_STATS.zones} zones · ${RULESET_STATS.unverified} values flagged unverified` },
+  { value: nf(OCR.rulings), label: "Board rulings compiled", detail: `${OCR.rejected} rejected by the extractor · ${OCR.humanVerified} human-verified so far` },
+  { value: nf(OCR.scannedPagesOcrd), label: "scanned pages OCR'd", detail: `of ${nf(OCR.pagesProcessed)} pages processed in total` },
+  { value: `${OCR.belowGate} / ${OCR.aboveGate}`, label: `files below / above the ${OCR.gateChars}-char gate`, detail: "below the gate: image-only PDFs sent to OCR; above: read from the text layer" },
+] as const;
 
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 const costHints: CostHints = {
@@ -83,23 +97,27 @@ const COMPARISONS = [
 const PIPELINE = [
   { name: "Text-layer extraction", tool: "pdf-parse on a serverless function", detail: "Reads the PDF's embedded text and page count in under a second." },
   { name: "Character gate", tool: "charCount < 100", detail: "Fewer than 100 selectable characters means the pages are images: the file is flagged needsLocalOCR." },
-  { name: "Local OCR", tool: "Marker / Surya on a 64 GB, high-VRAM workstation", detail: "Layout-aware OCR turns scanned Board of Appeals filings into text. This is the step serverless cannot run." },
-  { name: "Deterministic audit", tool: "moco-adu-rules.json", detail: "The engine evaluates size, lot, coverage, setbacks, sprinklers, parking, utilities and filing order." },
+  {
+    name: "Offline OCR",
+    tool: "Marker (GPU) or Tesseract (CPU) → scripts/ingest_ocr_rulings.py",
+    detail: "Image-only filings are OCR'd off the serverless host. The current archive was read with Tesseract 5 at 300 dpi; the ingest script validates every record and logs rejects.",
+  },
+  { name: "Deterministic audit", tool: "src/data/rulesets/<jurisdiction>.json", detail: "One schema-validated ruleset per jurisdiction. The engine evaluates size, lot, coverage, setbacks, access, parking, occupancy and filing order." },
   { name: "Optional enrichment", tool: "gemini-3.5-flash-lite, JSON mode", detail: "Rewrites the summary and finds extra traps in the document. It cannot change a flag, fee or verdict." },
 ] as const;
 
 const SCHEMA_KEYS = [
-  ["floorArea", "75% of the main house, legacy 1,200 sq ft cap marked removed"],
-  ["zones", "7 districts, R-40 to RE-2C: lot size, coverage, setbacks, height"],
-  ["wellSeptic", "WELL-SEPTIC-01: DPS reserve field check in RE-1, RE-2, RE-2C"],
-  ["fireSuppression", "NFPA 13D triggers for detached ADUs and garage conversions"],
-  ["licensing", "DHCA Class 3 license fee, 30-day sign notice, DPS prerequisites"],
-  ["ownershipCap", "Bill 41-26: owner occupancy removed, 2 ADUs per owner"],
-  ["affordabilityFeeWaiver", "DHCA and DPS fees waived at ≤65% AMI for 10 years"],
-  ["parking", "0.5 mi Metrorail / Purple Line exemption, garage replacement rule"],
-  ["municipalCarveOuts", "Rockville, Gaithersburg (full), Takoma Park (licensing only)"],
-  ["softCostSummary", "Typical DPS and WSSC fees, revision savings range (planning estimates)"],
-  ["confidenceModel", "Base 58, evidence adjustments, statutory overrides, clamp 52–98"],
+  ["ordinance", "Code, enacted, effective and last-reviewed dates, source URLs"],
+  ["verification", "Status, notes, and the path of every value not yet read in the primary text"],
+  ["zones", "Per zone: minimum lot, coverage, setbacks, height, permission, citation"],
+  ["floorAreaRules", "Size cap as % of the house, optional hard cap, which unit types it binds"],
+  ["accessoryBuilding", "Footprint, stories and access rules for a separate building"],
+  ["fireSuppression", "Sprinkler triggers and cost range, or null"],
+  ["parking", "Spaces required and transit exemption radius"],
+  ["licensingAndSequence", "Ordered agency steps with waits and fees; owner occupancy; per-owner cap"],
+  ["affordabilityWaiver", "Fee waiver for income-restricted units, or null"],
+  ["municipalCarveOuts", "Towns that run their own rules"],
+  ["extensions", "Jurisdiction-only data, e.g. the Montgomery County benchmark block"],
 ] as const;
 
 type Tone = "bad" | "warn" | "good";
@@ -161,6 +179,7 @@ export default function Home() {
           <HeroIntro
             workbench={
               <Workbench
+                rulesets={GENERIC_VIEWS}
                 sampleDocs={sampleDocs}
                 zoneGeometry={zoneGeometry}
                 legacyGarageSetbackFt={RULES.setbacks.garageConversion.typicalLegacySetbackFt}
@@ -174,23 +193,24 @@ export default function Home() {
         <section className="border-t border-hairline" aria-labelledby="precedents-h">
           <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
             <Reveal className="max-w-[760px]">
-              <p className="inline-flex items-center rounded-full border border-warn/40 bg-[#FFFBEB] px-2.5 py-1 text-[11.5px] font-semibold text-[#B45309]">
-                Illustrative composites, not case records
+              <p className="inline-flex items-center rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 text-[11.5px] font-semibold text-[#3730A3]">
+                {OCR.rulings} machine-extracted rulings · {OCR.templates} labeled templates · {OCR.humanVerified} human-verified
               </p>
               <h2 id="precedents-h" className="mt-3 text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
-                Board of Appeals Variance Precedents (Sample Archive)
+                Montgomery County Board of Appeals Variance Rulings
               </h2>
               <p className="mt-3 text-[16px] leading-relaxed text-ink-2">
-                Six common ways ADU plans end up in front of the Board of Appeals, and how the variance standard treats each one.
-                Open a case to see the bottleneck and the ruling, then load a similar project into the workbench to see which
-                rules it trips.
+                {OCR.rulings} variance decisions from the Board&apos;s published opinions, {OCR.belowGate} of them scanned images run
+                through OCR. Each holding is quoted verbatim from the extracted text and links back to the Board&apos;s PDF, which
+                remains the authority. Templates are marked as such and exist only to load a typical project into the workbench.
               </p>
             </Reveal>
             <Reveal className="mt-8">
               <VariancePrecedents
-                precedents={PRECEDENTS}
-                disclaimer={PRECEDENTS_META.disclaimer}
-                varianceStandard={PRECEDENTS_META.varianceStandard}
+                precedents={precedentViews}
+                disclaimer={PRECEDENT_FILE.disclaimer}
+                varianceStandard={PRECEDENT_FILE.varianceStandard}
+                sourceUrl={PRECEDENT_FILE.source.url}
               />
             </Reveal>
           </div>
@@ -235,9 +255,9 @@ export default function Home() {
                 Open dataset & local OCR bottleneck architecture
               </h2>
               <p className="mt-3 text-[16px] leading-relaxed text-ink-2">
-                Most of the county&apos;s variance history lives in scanned PDFs with no text layer. Reading them takes GPU compute
-                that a free serverless host does not have, so PermitClear splits the work: fast checks in the cloud, heavy OCR on a
-                local machine, and one open JSON file both sides agree on.
+                Most of the county&apos;s variance history lives in scanned PDFs with no text layer. Reading them takes OCR compute
+                that a free serverless host does not have, so the compiler splits the work: fast checks in the cloud, OCR offline,
+                and one schema-validated JSON file per jurisdiction that both sides agree on.
               </p>
             </Reveal>
 
@@ -255,9 +275,9 @@ export default function Home() {
                     >
                       {i + 1}
                     </span>
-                    <div className="pt-1">
+                    <div className="min-w-0 pt-1">
                       <h3 className="text-[15px] font-semibold">{p.name}</h3>
-                      <p className="mt-0.5 font-mono text-[12px] text-muted">{p.tool}</p>
+                      <p className="mt-0.5 font-mono text-[12px] text-muted [overflow-wrap:anywhere]">{p.tool}</p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">{p.detail}</p>
                     </div>
                   </RevealItem>
@@ -268,41 +288,88 @@ export default function Home() {
                 <div className="rounded-2xl border border-hairline bg-card">
                   <div className="flex items-center gap-2.5 border-b border-hairline px-5 py-3.5">
                     <Database className="size-4 text-muted" aria-hidden />
-                    <h3 className="text-[15px] font-semibold">moco-adu-rules.json</h3>
-                    <span className="ml-auto font-mono text-[11.5px] text-muted">v{RULES.datasetVersion}</span>
+                    <h3 className="text-[15px] font-semibold">Unified ruleset schema v1</h3>
+                    <a href="/schemas/ruleset.schema.json" target="_blank" rel="noreferrer" className="ml-auto font-mono text-[11.5px] text-muted underline decoration-hairline underline-offset-[3px] hover:text-ink">
+                      ruleset.schema.json
+                    </a>
                   </div>
                   <dl className="divide-y divide-hairline">
                     {SCHEMA_KEYS.map(([k, v]) => (
-                      <div key={k} className="grid gap-1 px-5 py-3 sm:grid-cols-[150px_1fr]">
+                      <div key={k} className="grid gap-1 px-5 py-2.5 sm:grid-cols-[170px_1fr]">
                         <dt className="font-mono text-[12.5px] font-medium text-ink">{k}</dt>
                         <dd className="text-[13px] leading-snug text-ink-2">{v}</dd>
                       </div>
                     ))}
                   </dl>
-                  <div className="flex flex-wrap gap-2 border-t border-hairline px-5 py-4">
-                    <a
-                      href="/data/moco-adu-rules.json"
-                      download="moco-adu-rules.json"
-                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-3.5 text-[13px] font-medium text-white hover:bg-ink-2"
-                    >
-                      <Download className="size-4" aria-hidden /> Download dataset
-                    </a>
-                    <a
-                      href="/data/moco-adu-rules.json"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-2 rounded-lg border border-hairline px-3.5 text-[13px] font-medium hover:border-ink/40"
-                    >
-                      <ExternalLink className="size-4" aria-hidden /> Open raw JSON
-                    </a>
-                  </div>
-                  <p className="border-t border-hairline px-5 py-3 text-[12px] leading-relaxed text-muted">
-                    {RULES.ordinance}, enacted {RULES.enactedDate}, effective {RULES.effectiveDate}. Bill 41-26 enacted over veto{" "}
-                    {RULES.legislativeHistory.bill41_26.vetoOverridden}. Last reviewed {RULES.verification.lastReviewed}.
-                  </p>
+                  <ul className="divide-y divide-hairline border-t border-hairline">
+                    {Object.values(RULESETS).map((r) => (
+                      <li key={r.jurisdictionId} className="flex flex-wrap items-center gap-2 px-5 py-3">
+                        <span className="min-w-0">
+                          <span className="block font-mono text-[12.5px] font-medium text-ink">{r.jurisdictionId}.json</span>
+                          <span className="block text-[12px] text-muted">
+                            v{r.rulesetVersion} · {Object.keys(r.zones).length} zones · {r.verification.status.replace(/_/g, " ").toLowerCase()}
+                          </span>
+                        </span>
+                        <span className="ml-auto flex gap-1.5">
+                          <a
+                            href={`/data/rulesets/${r.jurisdictionId}.json`}
+                            download={`${r.jurisdictionId}.json`}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink px-2.5 text-[12.5px] font-medium text-white hover:bg-ink-2"
+                          >
+                            <Download className="size-3.5" aria-hidden /> Download
+                          </a>
+                          <a
+                            href={`/data/rulesets/${r.jurisdictionId}.json`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-hairline px-2.5 text-[12.5px] font-medium hover:border-ink/40"
+                          >
+                            <ExternalLink className="size-3.5" aria-hidden /> Raw
+                          </a>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             </div>
+
+            <Reveal className="mt-14">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 id="telemetry-h" className="text-[18px] font-semibold tracking-[-0.01em]">
+                  Live compiler telemetry
+                </h3>
+                <p className="text-[12.5px] text-muted">Counted from the bundled ruleset and precedent files at build time.</p>
+              </div>
+              <dl aria-labelledby="telemetry-h" className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4" data-testid="telemetry">
+                {TELEMETRY.map((t) => (
+                  <div key={t.label} className="bg-card px-5 py-4">
+                    <dt className="text-[12.5px] font-medium text-ink-2">{t.label}</dt>
+                    <dd className="mt-1 font-mono text-[26px] font-semibold leading-none tabular text-ink">{t.value}</dd>
+                    <dd className="mt-2 text-[12px] leading-snug text-muted">{t.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                OCR engines recorded in the archive: {OCR.engines.join("; ")}.
+              </p>
+            </Reveal>
+
+            <Reveal className="mt-10">
+              <div className="grid gap-6 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:grid-cols-[1fr_1.6fr]">
+                <div>
+                  <h3 id="validator-h" className="text-[18px] font-semibold tracking-[-0.01em]">
+                    Validate a ruleset in your browser
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-ink-2">
+                    Adding a city means writing one JSON file. Paste it here to check it against schema v1, the same check that
+                    fails the build when a bundled ruleset is malformed. Load an example to see a passing file, then break a field to
+                    see the error path.
+                  </p>
+                </div>
+                <SchemaValidator />
+              </div>
+            </Reveal>
 
             <Reveal className="mt-14">
               <h3 id="compute-h" className="text-[18px] font-semibold tracking-[-0.01em]">
@@ -369,7 +436,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-hairline bg-card/60">
+      <footer data-print="hide" className="border-t border-hairline bg-card/60">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 text-[13px] text-ink-2 sm:px-8 md:grid-cols-[1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5 text-ink">

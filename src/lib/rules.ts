@@ -1,4 +1,4 @@
-import rulesJson from "@data/moco-adu-rules.json";
+import mocoRuleset from "@/data/rulesets/md-montgomery-county.json";
 import type { Municipality, ZoneId } from "./types";
 
 interface UsdRange {
@@ -27,7 +27,7 @@ interface CarveOut {
   note?: string;
 }
 
-/** The shape of data/moco-adu-rules.json. Kept explicit so a dataset edit that breaks the schema fails the build. */
+/** The shape of the `extensions.mocoBenchmark` block of src/data/rulesets/md-montgomery-county.json. Kept explicit so a dataset edit that breaks the schema fails the build. */
 export interface MocoAduRules {
   datasetId: string;
   schemaVersion: string;
@@ -170,5 +170,40 @@ export interface MocoAduRules {
   };
 }
 
-// `satisfies` checks the JSON against the schema at build time without widening it.
-export const RULES: MocoAduRules = rulesJson satisfies MocoAduRules;
+// `satisfies` checks the JSON against the schema at build time without widening it. The detailed
+// benchmark data lives in the unified ruleset file's `extensions.mocoBenchmark`, so the county
+// rules have one source; the unified top-level fields restate the values the generic schema needs.
+export const RULES: MocoAduRules = mocoRuleset.extensions.mocoBenchmark satisfies MocoAduRules;
+
+// The unified fields must agree with the benchmark block. A disagreement fails the build.
+(function assertUnifiedMatchesBenchmark() {
+  const u = mocoRuleset;
+  const fail = (what: string) => {
+    throw new Error(`md-montgomery-county.json: unified ${what} disagrees with extensions.mocoBenchmark`);
+  };
+  if (u.rulesetVersion !== RULES.datasetVersion) fail("rulesetVersion");
+  if (u.ordinance.effectiveDate !== RULES.effectiveDate || u.ordinance.enactedDate !== RULES.enactedDate) fail("ordinance dates");
+  if (u.floorAreaRules.maxPctOfPrimary !== RULES.floorArea.maxPercentOfPrimaryDwelling) fail("floorAreaRules.maxPctOfPrimary");
+  if (u.floorAreaRules.hardCapSqFt !== RULES.floorArea.absoluteCapSqFt) fail("floorAreaRules.hardCapSqFt");
+  for (const [id, z] of Object.entries(RULES.zones)) {
+    const uz = (u.zones as Record<string, (typeof u.zones)["R-60"]>)[id];
+    if (
+      !uz ||
+      uz.minLotSqFt !== z.minLotSizeSqFt ||
+      uz.maxLotCoveragePct !== z.maxLotCoveragePct ||
+      uz.sideSetbackFt !== z.detachedAdu.sideSetbackFt ||
+      uz.rearSetbackFt !== z.detachedAdu.rearSetbackFt ||
+      uz.maxHeightFt !== z.detachedAdu.maxHeightFt
+    )
+      fail(`zones.${id}`);
+  }
+  const [low, high] = u.fireSuppression.estimatedCostRange;
+  if (low !== RULES.fireSuppression.estimatedCostUsd.low || high !== RULES.fireSuppression.estimatedCostUsd.high) fail("fireSuppression");
+  if (u.parking.transitExemptRadiusMiles !== RULES.parking.transitExemption.radiusMiles) fail("parking");
+  if (u.licensingAndSequence.ownerOccupancyRequired !== RULES.ownerOccupancy.required) fail("ownerOccupancyRequired");
+  if (u.licensingAndSequence.maxAdusPerOwner !== RULES.ownershipCap.maxAdusPerOwner) fail("maxAdusPerOwner");
+  if (u.licensingAndSequence.steps[0]?.feeUsd !== RULES.licensing.dhcaClass3.feeUsd) fail("DHCA fee");
+  if (u.licensingAndSequence.steps[1]?.waitDays !== RULES.licensing.yardSignNotice.days) fail("sign notice days");
+  if (u.affordabilityWaiver.maxAmiPct !== RULES.affordabilityFeeWaiver.maxAmiPct || u.affordabilityWaiver.termYears !== RULES.affordabilityFeeWaiver.termYears)
+    fail("affordabilityWaiver");
+})();

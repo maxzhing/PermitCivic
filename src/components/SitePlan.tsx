@@ -18,7 +18,10 @@ const FRONT_SETBACK: Record<ZoneId, number> = {
 };
 
 interface Props {
-  zone: ZoneId;
+  /** Zone name; Montgomery County zones also set the front setback used to place the house. */
+  zone: string;
+  /** Front setback in feet for zones outside the table above (drawing only). */
+  frontSetbackFt?: number;
   aduType: AduType;
   aduSqFt: number;
   primarySqFt: number;
@@ -96,8 +99,9 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   // lot instead of spilling out of the drawing.
   const houseFoot = Math.max(p.primarySqFt / 2, 400);
   const hw = Math.min(Math.sqrt(houseFoot / 0.8), frontage - 16);
-  const hd = Math.min(houseFoot / hw, Math.max(depth - FRONT_SETBACK[p.zone] - 4, 8));
-  const house = box(x0 + (lw - ft(hw)) / 2, y0 + ld - ft(FRONT_SETBACK[p.zone]) - ft(hd), ft(hw), ft(hd));
+  const front = p.frontSetbackFt ?? FRONT_SETBACK[p.zone as ZoneId] ?? 20;
+  const hd = Math.min(houseFoot / hw, Math.max(depth - front - 4, 8));
+  const house = box(x0 + (lw - ft(hw)) / 2, y0 + ld - ft(front) - ft(hd), ft(hw), ft(hd));
 
   // ADU envelope: inside side and rear setbacks, behind the house.
   const envelope = box(
@@ -139,7 +143,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
 
   // On a zone change the envelope "draws in": a mask stroke runs from 0 to full length (420ms)
   // while the geometry springs from where it was. Lot, house and ADU changes only spring.
-  const prev = useRef<{ zone: ZoneId; envelope: Box }>({ zone: p.zone, envelope });
+  const prev = useRef<{ zone: string; envelope: Box }>({ zone: p.zone, envelope });
   const drawFrom = prev.current.zone !== p.zone ? prev.current.envelope : null;
   useEffect(() => {
     prev.current = { zone: p.zone, envelope };

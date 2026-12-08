@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion, type Variants } from "framer-motion";
 import { Check, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, PiggyBank, Receipt } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
+import type { AuditData } from "@/lib/audit";
+import { ExportAuditButton } from "./AuditSheet";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
 import { feeBreakdown, feeTotal, feeWaived, hardwareRange, savingsRange } from "@/lib/softCosts";
 import type { AnalysisResponse, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
@@ -264,6 +266,7 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
 
   return (
     <div className="grid gap-5">
+      <AuditBar audit={report.audit} />
       {/* Verdict ------------------------------------------------------------------ */}
       <motion.article
         initial={{ opacity: 0, scale: 0.97 }}
@@ -489,6 +492,24 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
           </div>
         </motion.section>
       </motion.div>
+    </div>
+  );
+}
+
+/** Top-of-results bar: the ruleset the run used and the printable audit. Shared with the generic results. */
+export function AuditBar({ audit }: { audit: AuditData }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-card px-5 py-4 sm:flex-row sm:items-center">
+      <div className="min-w-0 text-[13px] leading-snug">
+        <p className="font-semibold text-ink">Pre-Filing Zoning &amp; Sequence Audit Sheet</p>
+        <p className="mt-0.5 font-mono text-[11.5px] text-muted">
+          {audit.jurisdictionId} v{audit.rulesetVersion} · {audit.rows.length} rule{audit.rows.length === 1 ? "" : "s"} · {audit.sequence.length} filing steps ·{" "}
+          {audit.precedents.length} matching ruling{audit.precedents.length === 1 ? "" : "s"}
+        </p>
+      </div>
+      <div className="sm:ml-auto">
+        <ExportAuditButton audit={audit} />
+      </div>
     </div>
   );
 }

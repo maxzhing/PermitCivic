@@ -1,0 +1,3076 @@
+{
+  "schemaVersion": "1.0.0",
+  "jurisdictionId": "md-montgomery-county",
+  "title": "Montgomery County Board of Appeals rulings",
+  "source": {
+    "label": "Montgomery County Board of Appeals opinions",
+    "url": "https://www.montgomerycountymd.gov/board-appeals/opinions"
+  },
+  "disclaimer": "Records marked machine-extracted were read from the Board's published opinion PDFs by the OCR pipeline and have not been checked by a person; the PDF linked on each record is the authority. Entries marked template-awaiting-ocr are illustrative composites from the starter sample: they are not Board cases, their rulings are paraphrases, and their SAMPLE IDs are not case numbers. None of this is legal advice.",
+  "varianceStandard": {
+    "citation": "MoCo Zoning Code § 59.7.3.2 (Variance)",
+    "summary": "The Board may grant a variance from a development standard such as a setback, height or coverage limit when an exceptional condition peculiar to the property causes a practical difficulty, the condition was not created by the owner, the relief is the minimum needed, and neighbors are not harmed. It cannot vary use rules, health code requirements or licensing."
+  },
+  "generatedAt": "2026-12-08T00:41:15+00:00",
+  "pipeline": {
+    "script": "scripts/ingest_ocr_rulings.py",
+    "documentsParsed": 75,
+    "documentsRejected": 3,
+    "ocrGateChars": 100
+  },
+  "records": [
+    {
+      "id": "A-6985",
+      "caseNumber": "A-6985",
+      "caseType": "Variance",
+      "decisionDate": "2026-12-02",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6985 is an application for a variance needed for the proposed renovation of an existing deck. The proposed construction requires a variance of fifteen (15) feet as it is within six (6) feet of the rear lot line. The required setback is twenty-one (21) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the rear lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(i).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-12/A-6985+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6985_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6983",
+      "caseNumber": "A-6983",
+      "caseType": "Variance",
+      "decisionDate": "2026-11-10",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6983 is an application for a variance necessary for the proposed construction of an open covered porch. The proposed construction requires a variance of 554 square feet, or 10.7%, from the maximum permitted lot coverage. The proposed lot coverage is 2,353 square feet, or 45.77% of the total lot area. In accordance with Section 59.4.4.9.B.1 of the Zoning Ordinance, the maximum permitted lot coverage is thirty-five percent (35%).",
+      "verbatimHolding": "Accordingly, the requested variance from the lot coverage limitation, needed to allow the proposed construction of an open covered porch, is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction of the proposed open covered porch shall be in accordance with Exhibits 4 and 5(a)-(k).",
+      "citations": [
+        "§ 59.4.4.9.B.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-11/A-6983.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6983.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6982",
+      "caseNumber": "A-6982",
+      "caseType": "Variance",
+      "decisionDate": "2026-10-28",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6982 is an application for a variance needed for the proposed construction of a room addition (second floor addition). The proposed construction requires a variance of five (5) feet as it is within twenty (20) feet of the side street lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. The side street setback is a minimum of twenty-five (25) feet when the abutting lot fronts on the side street and is in a Residential Detached Zone.",
+      "verbatimHolding": "Accordingly, the requested variance from the side street lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(c) (exterior only).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-11/A-6982+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6982_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6981",
+      "caseNumber": "A-6981",
+      "caseType": "Variance",
+      "decisionDate": "2026-10-21",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6981 is an application for a variance needed for the proposed construction of an accessory structure (replacement shed) in the side yard. Accessory structures are required to be located behind the rear building line of the principal building (house), in accordance with Section 59.4.4.7.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance needed to allow the construction of an accessory structure (replacement shed) forward of the rear building line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a).",
+      "citations": [
+        "§ 59.4.4.7.B",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-10/A-6981+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6981_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6980",
+      "caseNumber": "A-6980",
+      "caseType": "Variance",
+      "decisionDate": "2026-10-21",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6980 is an application for a variance needed for the proposed construction of a detached garage/carport. The proposed construction requires a 4.5 foot variance as it is within 0.5 feet of the property's left side lot line. The required setback is five (5) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the side lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a) and 5(a)-(e).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.6",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-10/A-6980+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6980_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6979",
+      "caseNumber": "A-6979",
+      "caseType": "Variance",
+      "decisionDate": "2026-10-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6979 is an application for variances needed for the proposed construction of a rear addition (sunroom) and rear steps. The proposed construction of a rear addition (sunroom) requires a variance of nine (9) feet as is it within sixteen (16) feet of the rear lot line. The required setback is twenty-five (25) feet, in accordance with Section 59-C-1.624 of the 2004 Zoning Ordinance and with the Montgomery County Planning Board (Site Plan No. 819950300). In addition, the proposed construction of rear steps requires a 0.33 foot variance as it is within 15.66 feet of the rear lot line. The required setback is twenty-five (25) feet in accordance with Section 59-C-1.624 of the 2004 Zoning Ordinance and with the Montgomery County Planning Board (Site Plan No. 819950300), but Section 59.4.1.7.B.5.a.i of the current Zoning Ordinance provides that steps may project a maximum of nine (9) fe",
+      "verbatimHolding": "Accordingly, the requested variances, needed for the construction of the proposed sunroom and steps, are granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(b) and 5(a).",
+      "citations": [
+        "§ 59.C",
+        "§ 59.4.1.7.B.5.a.i",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-10/A-6979+BOA+Decision.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6979_BOA_Decision.pdf",
+        "pageCount": 10,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6977",
+      "caseNumber": "A-6977",
+      "caseType": "Variance",
+      "decisionDate": "2026-10-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6977 is an application for a variance needed for the proposed construction of an accessory structure (swimming pool) in the side yard. Accessory structures such as swimming pools are required to be located behind the rear building line of the principal building, in accordance with Section 59.4.4.4.B.2.c of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance to allow construction of a swimming pool forward of the rear building line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(b)-(c) and 5(a).",
+      "citations": [
+        "§ 59.4.4.4.B.2.c",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.iii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-10/A-6977+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6977_Opinion.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6971",
+      "caseNumber": "A-6971",
+      "caseType": "Variance",
+      "decisionDate": "2026-09-16",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6971 is an application for a variance needed for the proposed construction of a new house. The proposed construction requires a variance of 43.08 feet as it is within twenty-five (25) feet of the front lot line. The required setback is 68.08 feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in the location shown on Exhibit 15 and generally in accordance with the conceptual plans at Exhibits 5(a)-(e).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.4.4.1.A",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.iii",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-09/A-6971+Boards+Decision.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6971_Boards_Decision.pdf",
+        "pageCount": 14,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6975",
+      "caseNumber": "A-6975",
+      "caseType": "Variance",
+      "decisionDate": "2026-08-05",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6975 is an application for variances needed for the proposed construction of a rear addition (sunroom) and unenclosed deck. The proposed construction requires the following variances:",
+      "verbatimHolding": "Accordingly, the requested variances from the rear lot line are granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a)-(b) and 5(a)-(b).",
+      "citations": [
+        "§ 59.4.4.9.B",
+        "§ 59.4.1.7.B.5.a.i",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-08/A-6975+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6975_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6974",
+      "caseNumber": "A-6974",
+      "caseType": "Variance",
+      "decisionDate": "2026-08-05",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6974 is an application for a variance necessary for the proposed construction of an addition. The proposed construction requires a variance of 0.33 feet as it is within 6.67 feet right side lot line. The required setback is seven (7) feet, in accordance with Sections 59.7.7.1.D.5.d and 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the right side lot line, needed for the proposed construction of an addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a) and 5(b)-(e) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.7.7.1.D.5.d",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-08/A-6974+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6974_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6970",
+      "caseNumber": "A-6970",
+      "caseType": "Variance",
+      "decisionDate": "2026-07-23",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6970 is an application for a variance necessary for the proposed construction of a deck and steps. The proposed construction requires a variance of 2.833 feet as it is within 1.167 feet of the side lot line. The required setback is four (4) feet, in accordance with Sections 59.4.4.9.B.2 and 59.4.1.7.B.5.a.i of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the Statement asks that the requested variance be granted. See Exhibit 3.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-07/A-6970+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6970_Opinion.pdf",
+        "pageCount": 9,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6968",
+      "caseNumber": "A-6968",
+      "caseType": "Variance",
+      "decisionDate": "2026-07-15",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6968 is an application for two variances needed for the proposed construction of a shed. The proposed construction requires a variance of four (4) feet as it is within three (3) feet of the rear lot line. The required setback is seven (7) feet, in accordance with Section 59.4.4.7.B of the Zoning Ordinance. In addition, the proposed construction requires a variance of nine (9) feet as itis within three (3) feet of the left side lot line. The required setback is twelve (12) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances, needed for the construction of the proposed shed, are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(b) and 5.",
+      "citations": [
+        "§ 59.4.4.7.B",
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-07/A-6968+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6968_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6967",
+      "caseNumber": "A-6967",
+      "caseType": "Variance",
+      "decisionDate": "2026-07-08",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6967 is an application for a variance needed for the construction of an addition. The proposed construction requires a variance of 2.66 feet as it is within 27.33 feet of the rear lot line. The required setback is thirty (30) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and Case No, A-6967 Page 6 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(I) (exterior dimensions/elevations only).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-07/A-6967+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6967_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6958",
+      "caseNumber": "A-6958",
+      "caseType": "Variance",
+      "decisionDate": "2026-06-26",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2",
+      "outcome": "Denied",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6958 is an application, for a variance needed for the proposed construction of an accessory structure (sport netting fence). The proposed construction requires a variance to be located in front of the principal building. Section 59.4.4.4.B.2.c of the Zoning Ordinance requires that accessory structures be located behind the rear building line of the principal building.",
+      "verbatimHolding": "Based on the binding testimony and the evidence of record, the Board finds that the requested variance from the requirement that accessory structures be located behind the rear building line of the principal building must be denied. Section 59.7.3.2.E of the Montgomery County Zoning Ordinance, “Necessary Findings,” provides that in order to grant a variance, the Board must find that:",
+      "citations": [
+        "§ 59.4.4.4.B.2.c",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.1.1",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.a.iii",
+        "§ 59.7.3.2.E.2.a.ii"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6958+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6958_Opinion.pdf",
+        "pageCount": 30,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6957",
+      "caseNumber": "A-6957",
+      "caseType": "Administrative Appeal",
+      "decisionDate": "2026-06-26",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "CR",
+      "outcome": "Denied",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6957 is an appeal of a denial for Commercial Building Permit No. 1125494 The Appellant charges error on the part of Montgomery County's Department of Permitting Services (“DPS”) in their December 11, 2025, denial of Commercial Building Permit No. 1125494. The commercial building permit was needed by the Appellant to build a telecommunications tower at 13101 Columbia Pike, Silver Spring, Maryland, also known as Parcel A Fairland Data Center Subdivision, in the CR- 2.0 C-1.5 R-1.5 H-120 Zone (the “Property”).",
+      "verbatimHolding": "The appeal in Case A-6957 is DENIED and the decision of DPS is AFFIRMED.",
+      "citations": [
+        "§ 59.7.6.1.C.3",
+        "§ 59.3.1.6",
+        "§ 59.3.5.2.C.2.b"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-08/A-6957+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6957_Opinion.pdf",
+        "pageCount": 10,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6965",
+      "caseNumber": "A-6965",
+      "caseType": "Variance",
+      "decisionDate": "2026-05-13",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6965 is an application for a variance needed for the proposed construction of a room addition. The proposed construction requires a variance of 0.50 feet as it is within 6.50 feet of the left side lot line. The required setback is seven (7) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested 0.50 foot variance, needed for the construction of the proposed addition, is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(n) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6965+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6965_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6961",
+      "caseNumber": "A-6961",
+      "caseType": "Variance",
+      "decisionDate": "2026-05-13",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6961 is an application for variances needed in connection with the proposed construction of an accessory structure (detached garage). The proposed construction requires a variance of 56 feet as it is within four (4) feet of the front lot line. The required setback is sixty (60) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. In addition, the proposed accessory structure requires a variance to be located forward of the rear building line of the principal building. Section 59.4.4.9.B.2.a of the Zoning Ordinance requires that accessory structures be located behind the rear building line of the principal building.",
+      "verbatimHolding": "Accordingly, the requested variances, needed to allow the proposed construction of an accessory structure (detached garage), are granted subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record, except insofar as the Petitioners have stated that they will modify their proposed garage to reduce the peak height of its roof to nine (9) feet; and 2. The proposed garage shall be located as shown on Exhibit 4, and shall have eight (8) foot walls and a peak roof height of nine (9) feet.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.4.4.9.B.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6961+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6961_Opinion.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6963",
+      "caseNumber": "A-6963",
+      "caseType": "Variance",
+      "decisionDate": "2026-05-06",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6963 is an application for a variance needed for the proposed construction of an addition. The proposed construction requires a variance of 0.60 feet as it is within 7.40 feet of the right side lot line. The required setback is eight (8) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested 0.60 foot variance from the right side setback is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shail be in accordance with Exhibits 4 and 5(a)-(j) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6963+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6963_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6964",
+      "caseNumber": "A-6964",
+      "caseType": "Variance",
+      "decisionDate": "2026-05-01",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Height"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6964 is an application for a variance needed for the proposed construction of an addition to an existing School building. The proposed construction requires an eleven (11) foot variance as it is forty-six (46) feet in height, as measured from the average grade to the highest point of roof surface. The maximum building height is thirty-five (35) feet, in accordance with Section 59.4.4.9.B.3 of the Zoning Ordinance.",
+      "verbatimHolding": "Based on the binding testimony of Ms. Karrels and Ms. Bell, and on the evidence of record, the Board finds that the requested eleven (11) foot variance from the applicable height limitation can be granted. The requested variance complies with the applicable standards and requirements set forth in Section 59.7.3.2.E of the Montgomery County Zoning Ordinance, as follows:",
+      "citations": [
+        "§ 59.4.4.9.B.3",
+        "§ 59.4.1.7.C.3.a",
+        "§ 59.4.1.7.C.3",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6964+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6964_Opinion.pdf",
+        "pageCount": 14,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6962",
+      "caseNumber": "A-6962",
+      "caseType": "Variance",
+      "decisionDate": "2026-04-22",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6962 is an application for variance relief needed in connection with the proposed construction of a room addition. The proposed construction requires a variance of three (3) feet as it is within 11.10 feet of the side lot line. The proposed construction reduces the sum of both sides to 22.10 feet, creating a violation of 2.90 feet. The required sum of both side yards is 25.00 feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance relief from the side and sum of both sides setbacks is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(b)-(c) and 5(b), (c), and (g) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6962sabrinalusvarghi.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6962sabrinalusvarghi.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6951",
+      "caseNumber": "A-6951",
+      "caseType": "Variance",
+      "decisionDate": "2026-04-10",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Denied",
+      "bottleneckTags": [],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6951 is an application for a variance needed in connection with the proposed construction of an accessory structure (detached garage). The proposed construction requires a variance from Section 59.4.4.7.B.2.b of the Zoning Ordinance, which limits the cumulative footprint of all accessory structures on a property to 50% of the footprint of the principal building (detached house) or 600 square feet, whichever is greater. The footprint of the existing house is 1,368 square feet, so without a variance, the maximum allowable footprint of all accessory buildings on the property is 684 square feet. The property already contains an accessory building that has a footprint of 1,506 square feet. The detached garage being proposed by the Petitioners has a footprint of 2,560 square feet (64 feet by 40 feet).",
+      "verbatimHolding": "Based on the binding testimony and the evidence of record, the Board finds that the requested variance must be denied. Section 59.7.3.2.E of the Montgomery County Zoning Ordinance, “Necessary Findings,” provides that in order to grant a variance, the Board must find that:",
+      "citations": [
+        "§ 59.4.4.7.B.2.b",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.1.1",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.EF",
+        "§ 59.7.3.2.E.2.b"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-09/A-6951+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6951_Opinion.pdf",
+        "pageCount": 24,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6952",
+      "caseNumber": "A-6952",
+      "caseType": "Variance",
+      "decisionDate": "2026-04-08",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6952 is an application for variance relief needed for three different accessory structures. The existing pool house requires a 5.30 foot variance as it is within 1.70 feet of the rear lot line. The required setback is seven (7.0) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the existing pavilion building requires a 2.6 foot variance as it is within 9.4 feet of the side lot line. The required setback is 12.0 feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. The existing pavilion building also requires a variance to be located forward of the rear building line. Section 59.4.4.7.B.2 of the Zoning Ordinance requires that accessory structures be located behind the rear building line of the principal building. Finally, the Petitioner's proposed shed requires a variance to be located forward of the rear building line. As pre",
+      "verbatimHolding": "Accordingly, the requested variances for the Petitioner's existing and proposed structures are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 13 and 20(a)-(e).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6952HernanBaron.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6952HernanBaron.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6960",
+      "caseNumber": "A-6960",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-25",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6960 is an application for a variance needed for the proposed construction of an addition. The proposed construction requires a variance of 1.67 feet as it is within 5.33 feet of the side lot line. The required setback is seven (7) feet, in accordance with Section 59.4.7.7.1.D.3.a of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the construction of the proposed addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(g) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.7.7.1.D.3.a",
+        "§ 59.7.3.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6960.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6960.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6950",
+      "caseNumber": "A-6950",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-24",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6950 is an application for two variances necessary for the construction of a rear addition. The construction requires a variance of 7.90 feet as it is within 12.10 feet of the rear lot line. The required setback is twenty (20) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. In addition, the construction requires a variance of 0.40 feet as it is within 6.60 feet of the side lot line. The required setback is seven (7) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested side and rear lot line variances, needed for the Petitioner's sunroom addition, are granted, subject to the following conditions: 1. The Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a-(l) (interior plans/layouts excluded).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6950.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6950.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6933",
+      "caseNumber": "A-6933",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-13",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6933 is an application for variance relief needed in connection with the proposed construction of an eight (8) foot tall retaining wall. The proposed construction requires a variance of three (3) feet as it is within two (2) feet of the rear lot line. The required setback is five (5) feet, in accordance with Section 59.4.4.9.B.2.a of the Zoning Ordinance, because an eight (8) foot retaining wall is classified as an accessory structure. In addition to the five (5) foot minimum setback for accessory structures, the proposed retaining wall requires an additional setback because of its length. The minimum setback for an accessory structure with a length longer than 24 feet must be increased at a ratio of two (2) feet for every two (2) feet that the length of the proposed structure exceeds the 24 linear feet. Because the proposed retaining wall is 240 feet long, an additional setba",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 5 and 17.",
+      "citations": [
+        "§ 59.4.4.9.B.2.a",
+        "§ 59.6.4.3.C.3.c",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6933.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6933.pdf",
+        "pageCount": 30,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6956",
+      "caseNumber": "A-6956",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-11",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-1",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6956 is an application for a variance needed for the proposed construction of a room addition. The proposed construction results in a total lot coverage of 23.1%, and thus requires an 8.1% variance from the 15% maximum lot coverage set forth in Section 59.4.4.6.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the Board finds that this variance can be granted without substantial impairment to the intent and integrity of the applicable Cloverly Master Plan, in satisfaction of this element of the variance test.",
+      "citations": [
+        "§ 59.4.4.6.B",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6956.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6956.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6955",
+      "caseNumber": "A-6955",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-11",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2C",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback",
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6955 is an application for variances needed for the proposed construction of a one-story right side addition and a rear addition. The proposed construction of a right side addition requires a variance of seven (7) feet in order to be located eight (8) feet from the property's right side lot line. The required setback is fifteen (15) feet, on account of the home’s ten (10) foot setback from the left side lot line and the twenty-five (25) foot sum of both sides setback required by Section 59.4.4.8.B.2 of the Zoning Ordinance. In addition, the proposed construction of the right side and rear additions requires a variance of 5.31% from the infill lot coverage maximum, in accordance with Section 59.4.4.8.B.1 of the Zoning Ordinance. The proposed construction will increase the total lot coverage to 31.23%, exceeding the infill lot coverage maximum of 25.92% by 5.31%.",
+      "verbatimHolding": "Accordingly, the requested variances from the right side setback/sum of both sides setback and from the infill lot coverage limitation are granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(c) (interior floorplans/layouts excluded).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.4.4.8.B.1",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6955.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6955.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6954",
+      "caseNumber": "A-6954",
+      "caseType": "Variance",
+      "decisionDate": "2026-03-04",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2C",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6954 is an application for a variance from the requirement in Section 59.4.4.5.B.2 of the Zoning Ordinance that accessory structures be located behind the rear building line of the principal building. The Petitioners are proposing to construct an accessory structure (barn) in their front yard, forward of the rear building line.",
+      "verbatimHolding": "Accordingly, the requested variance to allow the construction of an accessory structure (barn) forward of the rear building line is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a) and 5(a)-(b).",
+      "citations": [
+        "§ 59.4.4.5.B.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.iii",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.iii",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6954.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6954.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6953",
+      "caseNumber": "A-6953",
+      "caseType": "Variance",
+      "decisionDate": "2026-02-18",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6953 is an application for a variance needed for the proposed construction of a two-story addition with basement. The proposed construction requires a variance of 21.19 feet as it is within 18.81 feet of the front property line along Lescot Street (northern front lot line). The required setback is forty (40) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the construction of the proposed addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5 (excluding internal layouts).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.iii",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6953.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6953.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6949",
+      "caseNumber": "A-6949",
+      "caseType": "Variance",
+      "decisionDate": "2026-01-28",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6949 is an application for a variance needed for the proposed construction of an addition. The proposed construction requires a variance of 2.25 feet as it is within 17.75 feet of the rear lot line. The required setback is twenty (20) feet, in accordance with Section 59.4.4.9.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested 2.25 foot variance from the rear setback, needed to allow the proposed addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4.and 5(a)-(b) (interior layouts excluded).",
+      "citations": [
+        "§ 59.4.4.9.B",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6949.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6949.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6941",
+      "caseNumber": "A-6941",
+      "caseType": "Administrative Appeal",
+      "decisionDate": "2026-01-21",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Denied",
+      "bottleneckTags": [
+        "Septic",
+        "Well"
+      ],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6941 is an administrative appeal filed September 15, 2025. The Appellant charges error on the part of Montgomery County’s Department of Permitting Services (“DPS”) in the September 9, 2025 Informal Appeal Decision denying well and septic approval at the Appellant’s property (the “Property”). See Exhibit 3. The Appellant asserts that he should have been awarded well and septic approval after receiving a variance from the Board issued on March 26, 2025 for the accessory building he had constructed on the Property. See Exhibit 4. In support of this assertion, the Appellant alleges that his application meets all of the requirements for well and septic. See Exhibit 4. Pursuant to section 59-7.6.1.C of the Zoning Ordinance,1 the Board held a public hearing on November 19, 2025, and issued their decision, pursuant to Board Rule 8.0, at a Worksession on December 3, 2025. The Appellant",
+      "verbatimHolding": "The appeal in Case A-6941 is DENIED.",
+      "citations": [],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/A-6941.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6941.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 27551,
+        "ocrEngine": "text-layer (pdftotext 24.02)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6944",
+      "caseNumber": "A-6944",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-24",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6944 is an application for two variances needed for the construction of a detached accessory dwelling unit (“ADU”). The Petitioners seek to convert an existing garage into an ADU. The proposed construction requires a variance of 20.92 feet as it is within 19.08 feet of the front lot line. The required setback is 40 feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the proposed construction requires a variance from the maximum gross floor area. Per Section 59.3.3.3.C.2.¢ of the Zoning Ordinance, the maximum gross floor area for a detached ADU is the least of (i) 50% of the footprint of the principal dwelling; (ii) 10% of the lot area; or (iii) 1,200 square feet of gross floor area. The footprint of the main building on the subject property is 1,020.3 square feet; the gross floor area of the proposed ADU is 738 square feet. Accordingly, the prop",
+      "verbatimHolding": "Accordingly, the variances needed for the conversion of the Petitioners’ existing garage to an ADU are granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a)-(b) and 5(a)-(c).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.3.3.3.C.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6944+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6944_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6946",
+      "caseNumber": "A-6946",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-17",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6946 is an application for a variance needed for the proposed construction of an accessory structure (shed). The proposed construction requires a variance of 18.50 feet as it is within 21.50 feet of the front lot line. The required setback is 40 feet in accordance with Section 59.4.4.7.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the construction of the proposed accessory structure (shed), is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a)-(b) and 5(a)-(f).",
+      "citations": [
+        "§ 59.4.4.7.B",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.iii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6946+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6946_Opinion.pdf",
+        "pageCount": 10,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6945",
+      "caseNumber": "A-6945",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-17",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6945 is an application for a variance needed for the proposed construction of a rear addition. The proposed construction requires a variance of 5.90 feet as it is within 14.10 feet of the rear lot line. The required setback is twenty (20) feet in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the Board finds that the requested variance can be granted without substantial impairment to the intent and integrity of the Bethesda-Chevy Chase Master Plan, which seeks to “[p]Jrotect the high quality residential communities throughout the Planning Area” and to “[rleconfirm the zoning for the extensive single-family detached residential areas,” in satisfaction of this element of the variance test.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6945+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6945_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6934",
+      "caseNumber": "A-6934",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-12",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Denied",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6934 is an application for three variances needed for the construction of a detached carport. The construction requires a variance of twenty-four (24) feet as it is within forty-one (41) feet of the front lot line. The required setback is sixty-five (65) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the construction requires a variance to be located forward of the rear building line. As an accessory structure, the proposed detached carport must be located behind the rear building line of the principal building, in ~",
+      "verbatimHolding": "Accordingly, petitioners’ application must be denied.",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.4.4.7.B.2.a",
+        "§ 59.7.3.2.F.1",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.G",
+        "§ 59.A",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E.2.d"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6934+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6934_Opinion.pdf",
+        "pageCount": 30,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6948",
+      "caseNumber": "A-6948",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-10",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6948 is an application, for a variance from the side setback requirement of the Zoning Ordinance, needed for the proposed construction of a three-story addition to an existing building. The proposed construction requires a variance of seven (7) feet as it is within five (5) feet of the side lot line. The required setback is twelve (12) feet, in accordance with Section 59.4.5.4.A.4, Section 59.4.1.8, and Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the side setback requirement, needed for the proposed construction of a three-story addition to an existing historic building, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be substantially in accordance with Exhibits 4 and 5(a)-(e) (exterior only).! Therefore, based upon the foregoing, on a motion by Richard Melnick, Vice Chair, seconded by Alan Sternstein, with Caryn L. Hines, Chair, and Donald Silverstein in agreement, the Board adopted the following Resolution:",
+      "citations": [
+        "§ 59.4.5.4.A.4",
+        "§ 59.4.1.8",
+        "§ 59.4.4.8.B.2",
+        "§ 59.4.1.8.A.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.ii",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.a.iv",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6948+Opinion_0.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6948_Opinion_0.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6942",
+      "caseNumber": "A-6942",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-03",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6942 is an application for variances needed to allow the construction/installation of a new mechanical (HVAC) unit. The proposed construction requires a variance of 2.33 feet as it is within 7.67 feet of the side lot line. The required setback is ten (10) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the required sum of both side yard setbacks is twenty (20) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance; the proposed construction reduces the sum of both sides to 17.67 feet, creating a violation of 2.33 feet.",
+      "verbatimHolding": "Accordingly, the requested variances from the side lot line and the sum of both side setback are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony of record; and 2. Construction/installation shall be in accordance with Exhibits 3(b) and (e).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6942+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6942_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6940",
+      "caseNumber": "A-6940",
+      "caseType": "Variance",
+      "decisionDate": "2025-12-03",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6940 is an application for a variance needed for the proposed construction of a second story addition. The proposed construction requires a variance of seven (7) feet as it is within eighteen (18) feet of the front lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5.",
+      "citations": [
+        "§ 59.4.4.9.B",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6940+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6940_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6943",
+      "caseNumber": "A-6943",
+      "caseType": "Variance",
+      "decisionDate": "2025-11-20",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6943 is an application for a variance needed for the construction of an accessory structure (shed). The construction requires a variance of ten (10) feet as it is within two (2) feet of the side lot line. The required setback is twelve (12) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the construction requires a variance to be located in the side yard. Accessory structures are required to be located behind the rear building line of the principal structure, in accordance with Section 59.4.4.7.B of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances, needed for the Petitioner's shed, are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(c).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.4.4.7.B",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6943+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6943_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6939",
+      "caseNumber": "A-6939",
+      "caseType": "Variance",
+      "decisionDate": "2025-10-29",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6939 is an application for a variance needed for the proposed construction of an addition. The proposed construction requires a variance of 0.47 feet as it is within 14.53 feet of the left lot line. The required setback is fifteen (15) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the construction of the proposed addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(d) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6939+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6939_Opinion.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6937",
+      "caseNumber": "A-6937",
+      "caseType": "Variance",
+      "decisionDate": "2025-10-29",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6937 is an application for a variance needed for the construction of a two-story addition. The proposed construction requires a variance of 3.64 feet as it is within 16.36 feet of the right side (eastern) lot line. The required setback is twenty (20) feet, in accordance with Section 59.4.3.4.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the right side lot line, needed for the Petitioner's proposed addition, is granted, subject to the following conditions: 1. The Petitioner shall be bound by the testimony and exhibits of record. 2. Construction shall be in accordance with Exhibits 4(a) and 5 (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.3.4.B.2",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6937+Opinion_1.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6937_Opinion_1.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6935",
+      "caseNumber": "A-6935",
+      "caseType": "Variance",
+      "decisionDate": "2025-10-22",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6935 is an application for a variance necessary for the proposed construction of a detached garage with bay window. The proposed construction results in a total lot coverage of 36.27%, necessitating a variance of 1.27% from the lot coverage limitation. The maximum lot coverage in the R-60 Zone is 35%, in accordance with Section 59.4.4.9.B.1 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested lot coverage variance, needed to allow construction of the Petitioner's proposed garage, is granted, subject to the following conditions: 1. The Petitioner shall be bound by the testimony and exhibits of record. 2. Construction shall be in accordance with Exhibits 3(h)-C(i).",
+      "citations": [
+        "§ 59.4.4.9.B.1",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6935.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6935.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6936",
+      "caseNumber": "A-6936",
+      "caseType": "Variance",
+      "decisionDate": "2025-10-15",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6936 is an application for variance relief needed for the proposed construction of a shed. The proposed construction requires a variance of two (2) feet as it is within three (3) feet of the left side lot line. The required setback from the side lot line is five (5) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. In addition, the proposed construction requires a variance of two (2) feet as it is within three (3) feet of the rear lot line. The required setback from the rear lot line is also five (5) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances, needed for the construction of the proposed shed, are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 1(d) and 1(h).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6936.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6936.pdf",
+        "pageCount": 7,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6932",
+      "caseNumber": "A-6932",
+      "caseType": "Variance",
+      "decisionDate": "2025-09-24",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "CRT-0.25",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6932 is an application, for a variance needed in connection with the proposed construction of a pylon sign. The proposed construction requires a variance of ten (10) feet as it is within two (2) feet of the side lot line. Because the adjoining side property is zoned R-60, the required setback from the side lot line is twelve (12) feet, in accordance with Section 59.4.1.8.A.2. of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions:",
+      "citations": [
+        "§ 59.4.1.8.A.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6932.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6932.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6927",
+      "caseNumber": "A-6927",
+      "caseType": "Variance",
+      "decisionDate": "2025-09-17",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6927 is an application for two variances needed in connection with the proposed construction of a shed. The proposed construction requires a variance of eight (8) feet as it is within fifty-two (52) feet of the front lot line. The required setback is sixty (60) feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance. In addition, the proposed construction requires a variance because it will be located on the side of the principal building. The proposed shed is required to be located behind the rear building line of the principal building, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances needed to allow the proposed construction of a shed are granted, subject to the following conditions: 1. The Petitioner shall be bound by the testimony and exhibits of record. 2. Construction shall be in accordance with Exhibits 3(f)-(h).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6927.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6927.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6920",
+      "caseNumber": "A-6920",
+      "caseType": "Variance",
+      "decisionDate": "2025-08-11",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6920 is an application for a variance needed for the proposed construction of an accessory structure (greenhouse). The proposed construction requires a variance to be located forward of the rear building line. Section 59.4.3.4.B.2.d of the Zoning Ordinance requires that accessory structures be located behind the rear building line of the principal building.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the construction of the proposed accessory structure (greenhouse), is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(d).",
+      "citations": [
+        "§ 59.4.3.4.B.2.d",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.iii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6920.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6920.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6928",
+      "caseNumber": "A-6928",
+      "caseType": "Variance",
+      "decisionDate": "2025-08-06",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6928 is an application for a variance needed for the proposed construction of an accessory structure (pergola). The proposed construction requires a variance of five (5) feet as it is within five (5) feet of the rear lot line. The required setback is ten (10) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. The Board of Appeals held a hearing on the application on July 30, 2025. Petitioners Jamie and Richard Harper appeared in support of the requested variances. They were assisted by Lynnette Brunson of Brunson Designs. Decision of the Board:",
+      "verbatimHolding": "Accordingly, the requested variance from the rear lot line, necessary to allow construction of the proposed accessory structure (pergola), is granted, subject to the following conditions: 1.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6928.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6928.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 13753,
+        "ocrEngine": "text-layer (pdftotext 24.02)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6926",
+      "caseNumber": "A-6926",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-30",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": null,
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6926 is an application for variance relief needed for an existing chicken coop. The existing structure requires a variance of seven (7) feet as it is within eighteen (18) feet of the rear lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.3.3.B.2.a of the Zoning Ordinance.'",
+      "verbatimHolding": "Accordingly, the requested variance from the rear lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5.",
+      "citations": [
+        "§ 59.4.3.3.B.2.a",
+        "§ 59.4.4.3.B.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-06/A-6926+Opinion.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6926_Opinion.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6925",
+      "caseNumber": "A-6925",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-30",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6925 is an application for a variance needed for the proposed construction of a covered deck. The proposed construction requires a variance of 18.70 feet as it is within 11.30 feet of the rear lot line. The required setback is thirty (30) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance needed to allow construction of the proposed covered deck is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(n).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6925.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6925.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6924",
+      "caseNumber": "A-6924",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-23",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6924 is an application for variance relief needed for the proposed construction of a room addition. The proposed construction requires a variance of 2.9 percent (2.9%) as it results in a total lot coverage of 32.9 percent (32.9%). The allowable lot coverage is thirty percent (30%), in accordance with Section 59.4.4.8.B.1 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the allowable lot coverage is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(e).",
+      "citations": [
+        "§ 59.4.4.8.B.1",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6924.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6924.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6919",
+      "caseNumber": "A-6919",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-23",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6919 is an application for two variances needed to allow the proposed construction of a connected carport. The proposed construction requires a variance of five (5) feet as it is within seven (7) feet of the left side (northern) lot line. The required setback is twelve (12) feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance. In addition, the proposed construction requires a variance of six (6) feet from the sum of both side setbacks requirement, since it reduces the sum of both side setbacks to nineteen (19) feet. The required sum of both side setbacks is twenty-five (25) feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances needed to allow construction of the proposed carport are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(d).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6919.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6919.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6923",
+      "caseNumber": "A-6923",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-16",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6923 is an application for six variances needed for the construction of a detached accessory dwelling unit (“ADU”). The Petitioner seeks to convert an agricultural barn into an ADU. As determined by the County's Department of Permitting Services and originally noticed by the Board of Appeals, the proposed construction required the following variances:",
+      "verbatimHolding": "Accordingly, the requested variances, as revised and set forth at the beginning of this Opinion, which are needed for the conversion of the Petitioner's barn to an ADU, are granted, subject to the following conditions:",
+      "citations": [
+        "§ 59.3.3.3.C.2.c",
+        "§ 59.3.3.3.C.2",
+        "§ 59.4.3.4.B.2.e",
+        "§ 59.3.3.3.C.2.e",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b6",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6923.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6923.pdf",
+        "pageCount": 10,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6922",
+      "caseNumber": "A-6922",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-16",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6922 is an application for a variance needed in connection with the proposed construction of an accessory structure. The proposed accessory structure, a 36 foot by 40 foot detached garage, requires a variance because of its footprint size. Section 59.4.4.7.B.2.b of the Zoning Ordinance provides that the cumulative footprint of all accessory buildings may not exceed 50% of the footprint of the principal building or 600 square feet, whichever is greater.",
+      "verbatimHolding": "Accordingly, the requested variance from the footprint limitation, needed to allow construction of the proposed garage structure, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(i).",
+      "citations": [
+        "§ 59.4.4.7.B.2.b",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6922.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6922.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6921",
+      "caseNumber": "A-6921",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-16",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6921 is an application for variances necessary for an existing accessory structure (detached garage). The existing structure requires a variance of six (6) feet as it is within fifty-nine (59) feet of the front lot line. The required setback is sixty-five (65) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance. In addition, the existing structure requires a variance of 388.65 square feet because it has a footprint size 988.65 square feet. The required footprint size is 600 square feet, in accordance with Section 59.4.4.7.B.2.b of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances, needed to allow the Petitioners to pursue permits for their existing garage, are granted, subject to the following condition: 1. Petitioners shall be bound by the testimony and exhibits of record.",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.4.4.7.B.2.b",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6921.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6921.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6900",
+      "caseNumber": "A-6900",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-11",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Denied",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6900 is an application for two variances necessary for the proposed construction of an accessory structure (garage). The proposed construction requires a variance of sixteen (16) feet as it is within eight (8) feet of the rear lot line. The required setback is twenty-four (24) feet, in accordance with Section 59.4.4.9.B.2.c of the Zoning Ordinance. In addition, the proposed construction requires a variance of 19.80 feet as it is within 5.2 feet of the front lot line along Matey Road. The required side street accessory structure setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Based on the binding testimony and the evidence of record, the Board finds that the requested variances must be denied. Section 59.7.3.2.E of the Montgomery County Zoning Ordinance, “Necessary Findings,” provides that in order to grant a variance, the Board must find that:",
+      "citations": [
+        "§ 59.4.4.9.B.2.c",
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E",
+        "§ 59.7.1.1",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6900.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6900.pdf",
+        "pageCount": 26,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6909",
+      "caseNumber": "A-6909",
+      "caseType": "Variance",
+      "decisionDate": "2025-07-09",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6909 is an application for four variances needed for the proposed construction of two accessory structures (carports/canopies with solar panel arrays). As originally advertised, the proposed construction required the following variances:",
+      "verbatimHolding": "Decision of the Board: Revised Variances GRANTED, as follows: 1. The Petitioner is granted a 13.2 foot variance from the required rear lot line setback, as originally requested. 2. The Petitioner is granted a three (3) foot variance from the required front lot line setback instead of the 15.8 foot variance that was originally requested. 3. The Petitioner is granted a fifteen (15) foot variance from the required left side setback instead of the fifty-one (51) foot variance that was originally requested. 4. The Petitioner is granted a variance to allow construction forward of the rear building line, as originally requested.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.4.4.9.B.2.c",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.1",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6909.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6909.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6916",
+      "caseNumber": "A-6916",
+      "caseType": "Variance",
+      "decisionDate": "2025-06-20",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6916 is an application for a variance necessary for the installation of a shed. The Petitioner's shed requires a variance of five (5) feet as it is within five (5) feet of the rear lot line. The required setback is ten (10) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the Board finds that the requested variance can be granted without substantial impairment to the North and West Silver Spring Master Plan (2000), which seeks to “preserve the existing residential character and to reinforce the many desirable features of the North and West Silver Spring neighborhoods,” in satisfaction of this element of the variance test.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6916.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6916.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6917",
+      "caseNumber": "A-6917",
+      "caseType": "Variance",
+      "decisionDate": "2025-06-18",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6917 is an application for variance relief needed for the proposed construction of a deck. The proposed construction requires a variance of four (4) feet as it is within five (5) feet of the right lot line. The required setback is nine (9) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the right side lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(b).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6917.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6917.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6915",
+      "caseNumber": "A-6915",
+      "caseType": "Variance",
+      "decisionDate": "2025-06-18",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6915 is an application for a variance needed for the proposed construction of an addition and deck. The proposed construction requires a variance of 18.9 feet as it is within 1.1 feet of the rear lot line. The required setback is twenty (20) feet, in accordance with Section 59.4.4.9.B.1 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the rear lot line is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(e).",
+      "citations": [
+        "§ 59.4.4.9.B.1",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6915.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6915.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6908",
+      "caseNumber": "A-6908",
+      "caseType": "Variance",
+      "decisionDate": "2025-05-21",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6908 is an application for a variance needed for the construction of a rear addition. The construction requires an eight (8) foot variance as it is within twelve (12) feet of the rear lot line. The required setback is twenty (20) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the rear lot line is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6908.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6908.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6914",
+      "caseNumber": "A-6914",
+      "caseType": "Variance",
+      "decisionDate": "2025-05-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Dismissed",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6914 is an application for a 0.91 foot variance from the established building line, needed for the construction of a new single-family dwelling. A hearing on the application was scheduled for April 23, 2025. The Board of Appeals mailed Notice of this hearing on March 21, 2025.",
+      "verbatimHolding": "BE IT RESOLVED by the Board of Appeals for Montgomery County, Maryland, that Case No. A-6914 is dismissed as withdrawn; and BE IT FURTHER RESOLVED by the Board of Appeals for Montgomery County, Maryland, that a refund of $220, which is 50% of the variance filing fee, shall be issued.",
+      "citations": [],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6914.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6914.pdf",
+        "pageCount": 2,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6911",
+      "caseNumber": "A-6911",
+      "caseType": "Variance",
+      "decisionDate": "2025-05-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-1",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6911 is an application for a variance needed for the proposed construction of a screened porch. The proposed construction requires a variance of 1.8% from the lot coverage limitation, as it creates a total lot coverage of 16.8%. The maximum lot coverage is 15%, in accordance with Section 59.4.4.6.B.1.a of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the lot coverage limitation is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(f).",
+      "citations": [
+        "§ 59.4.4.6.B.1.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6911.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6911.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6907",
+      "caseNumber": "A-6907",
+      "caseType": "Variance",
+      "decisionDate": "2025-05-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "NR",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6907 is an application for a variance needed for an addition to an existing fire department garage. The proposed addition requires a twenty (20) foot variance as it is within ten (10) feet of the rear lot line. The required setback is thirty (30) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance needed to allow the proposed addition to the existing Morton Building is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a) and 5(a)-(b).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.ii",
+        "§ 59.7.3.2.E.2.a.iv",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6907.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6907.pdf",
+        "pageCount": 10,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6910",
+      "caseNumber": "A-6910",
+      "caseType": "Variance",
+      "decisionDate": "2025-04-23",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6910 is an application for variances needed in connection with the proposed construction of an accessory structure (detached garage). The proposed construction requires a variance to be located forward of the rear building line. In accordance with Section 59.4.4.4.B.2.c of the Zoning Ordinance, any accessory structure must be located behind the rear building line of the principal building. In addition, the proposed construction requires a variance of thirty (30) feet as it is within fifty (50) feet of the front lot line. The required setback is eighty (80) feet, in accordance with Section 59.4.4.4.B.2 of the Zoning Ordinance. Finally, the proposed construction requires a 4% variance as the footprint of the proposed garage is 54% of the existing main building footprint size. In accordance with Section 59.4.4.4.B.2.d of the Zoning Ordinance, the maximum allowable footprint is 1,",
+      "verbatimHolding": "Accordingly, the requested variances, needed to allow construction of the proposed accessory structure (detached garage) are granted, subject to the following conditions: 1.",
+      "citations": [
+        "§ 59.4.4.4.B.2.c",
+        "§ 59.4.4.4.B.2",
+        "§ 59.4.4.4.B.2.d",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6910.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6910.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 16776,
+        "ocrEngine": "text-layer (pdftotext 24.02)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6905",
+      "caseNumber": "A-6905",
+      "caseType": "Variance",
+      "decisionDate": "2025-04-09",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-1C",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback",
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6905 is an application for two variances needed to allow construction of a rear addition. The proposed construction requires a seven (7) foot variance as it is within 43 feet of the rear lot line. The required setback is fifty (50) feet, in accordance with Section 59.4.4.6.D.3 of the Zoning Ordinance. In addition, the proposed construction requires a 4.98% variance from the lot coverage limitation. The proposed addition will cause the total lot coverage to be 19.98%; the allowable lot coverage is 15%, in accordance with Section 59.4.4.6.D.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variances from the rear lot line setback and lot coverage limitation are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(c) (exterior elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.6.D.3",
+        "§ 59.4.4.6.D.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.j",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6905.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6905.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6893",
+      "caseNumber": "A-6893",
+      "caseType": "Administrative Appeal",
+      "decisionDate": "2025-04-07",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": null,
+      "outcome": "Denied",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6893 is an administrative appeal filed October 7, 2024. The subject Property is owned by Arilton Santos. The Appellant resides at 904 Nora Drive, Silver Spring. The Appellant asserts that building permit No. 105889 was issued in error and should have been denied because the proposed structure is noncompliant with Montgomery County Code sections 59-3.3.3, 29-19, and 29-20. See Exhibit 1. Pursuant to section 59-7.6.1.C of the Zoning Ordinance1 , the Board held a public hearing on February 19, 2025. The Appellant appeared pro se. Assistant County Attorney Elana M. Robison represented Montgomery County. The owner of the Property, Mr. Santos, requested to intervene in this appeal; that request was granted on December 4, 2024, and Mr. Santos appeared as the Intervener. Decision of the Board:",
+      "verbatimHolding": "The appeal in Case A-6893 is DENIED. On a motion by Chair Caryn L. Hines, seconded by Vice Chair Richard Melnick, with Members Alan Sternstein, Amit K. Sharma, and Don Silverstein in agreement, the Board voted 5 to Oto deny the appeal, and adopt the following Resolution: BE IT RESOLVED by the Board of Appeals for Montgomery County, Maryland that the opinion stated above be adopted as the Resolution required by law as its decision on the above-entitled petition.",
+      "citations": [],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6893.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6893.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 2639,
+        "ocrEngine": "text-layer (pdftotext 24.02)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6903",
+      "caseNumber": "A-6903",
+      "caseType": "Variance",
+      "decisionDate": "2025-03-26",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback",
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6903 is an application for two variances needed for the construction of an addition. The proposed construction requires a 0.75 foot variance from the required 25.00 setback from the rear lot line that is established by Section 59.4.4.8.B.2 of the Zoning Ordinance. In addition, the proposed construction requires a variance of 15% from the lot coverage limitation because it results in a total lot coverage of 45%. The maximum lot coverage is 30%, in accordance with Section 59.4.4.8.B.1 of the Zoning Ordinance",
+      "verbatimHolding": "Accordingly, the requested variances, needed to allow the proposed addition, are granted, subject to the following conditions: 1. The Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(c) (external elevations/dimensions only).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.4.4.8.B.1",
+        "§ 59.7.3.2.E.2.A.i",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E.2",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6903.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6903.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6899",
+      "caseNumber": "A-6899",
+      "caseType": "Variance",
+      "decisionDate": "2025-03-26",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RC",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Lot Coverage"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6899 is an application for a variance necessary for the proposed construction of an accessory structure. The proposed construction requires a variance of 3.13% from the lot coverage limitation. The proposed new accessory structure (1,200 square feet) coupled with the existing principal structure (2,455 square feet) would result in 13.13% lot coverage. The maximum lot coverage is 10%, in accordance with Section 59.4.3.4.B.1 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance from the lot coverage limitation, needed to allow the proposed construction of an accessory structure, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(k) (external elevations only).",
+      "citations": [
+        "§ 59.4.3.4.B.1",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.4.3.4.D",
+        "§ 59.4.4.7.B",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6899.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6899.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6906",
+      "caseNumber": "A-6906",
+      "caseType": "Variance",
+      "decisionDate": "2025-02-26",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6906 is an application for multiple variances needed in connection with proposed improvements to their house, as follows: The proposed construction, a carport/canopy at the front of the house, requires a 5.20 foot variance as it is within 19.80 feet of the front lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. The proposed construction, a front enclosed addition, requires an 8.10 foot variance as it is within 16.90 feet of the front lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance. The proposed construction, a landing/front steps, requires a 3.20 foot variance as it is within 12.80 feet of the front lot line.",
+      "verbatimHolding": "Accordingly, the requested variances are granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and S(a)-(j) (interior layouts excluded). Therefore, based upon the foregoing, on a motion by Amit Sharma, seconded by Richard Melnick, Vice Chair, with Caryn L. Hines, Chair, Alan Sternstein, and Donald Silverstein in agreement, the Board adopted the following Resolution: BE IT RESOLVED by the Board of Appeals for Montgomery County, Maryland that the opinion stated above is adopted as the Resolution required by law as its decision on the above-entitled petition.",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.4.1.7.B.5",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6906.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6906.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 18324,
+        "ocrEngine": "text-layer (pdftotext 24.02)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6904",
+      "caseNumber": "A-6904",
+      "caseType": "Variance",
+      "decisionDate": "2025-02-14",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6904 is an application for two variances needed for the proposed construction of a new detached accessory dwelling unit (“ADU”). The proposed construction requires a one (1) foot variance as it is within seven (7) feet of the right side lot line. The required setback is eight (8) feet, in accordance with Sections 59.4.4.9.B.2 and 59.3.3.3.C.2.c of the Zoning Ordinance. In addition, the proposed construction requires a variance to be located on the side of the principal building. Section 59.4.4.9.B.2.a requires that accessory structures be located behind the rear building line of the principal building.",
+      "verbatimHolding": "Accordingly, the requested variances, needed for construction of the proposed ADU, are granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4 and 5(a)-(b) (exterior only).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.4.4.9.B.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6904.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6904.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6902",
+      "caseNumber": "A-6902",
+      "caseType": "Variance",
+      "decisionDate": "2025-01-29",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6902 is an application for a variance needed for the construction of an addition. The construction requires a variance of 1.70 feet as it is within 5.30 feet of the right side lot line. The required setback is seven (7) feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested 1.7 foot variance from the right side lot line is granted, subject to the following condition: 1. Petitioners shall be bound by the testimony and exhibits of record.",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.7.3.2.E.1",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6902.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6902.pdf",
+        "pageCount": 12,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6901",
+      "caseNumber": "A-6901",
+      "caseType": "Variance",
+      "decisionDate": "2025-01-29",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-200",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6901 is an application for a variance needed for the proposed construction of a shed. The proposed construction requires a variance of four (4) feet as it is within eight (8) feet of the left side lot line. The required setback is twelve (12) feet, in accordance with Section 59.4.4.7.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance needed to allow construction of the proposed shed is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4, 5(a), and 5(d).",
+      "citations": [
+        "§ 59.4.4.7.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6901.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6901.pdf",
+        "pageCount": 6,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6880",
+      "caseNumber": "A-6880",
+      "caseType": "Administrative Appeal",
+      "decisionDate": "2025-01-15",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Dismissed",
+      "bottleneckTags": [],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6880 is an administrative appeal, charging administrative error on the part of the Department of Permitting Services in its issuance of Building Permit No. 1070824.",
+      "verbatimHolding": "BE IT RESOLVED by the Board of Appeals for Montgomery County, Maryland that Case No. A-6880 is dismissed with prejudice.",
+      "citations": [],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6880.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6880.pdf",
+        "pageCount": 2,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6897",
+      "caseNumber": "A-6897",
+      "caseType": "Variance",
+      "decisionDate": "2025-01-08",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": false,
+      "summary": "Case No. A-6897 is an application for a variance needed to allow construction of a screened porch. The proposed construction requires a variance of eight (8) feet as it is within seventeen (17) feet of the rear lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.8.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance is granted, subject to the following conditions: 1. Petitioners shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(a) and 5(a)-(b).",
+      "citations": [
+        "§ 59.4.4.8.B.2",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2.E.2.c",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6897.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6897.pdf",
+        "pageCount": 8,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "A-6894",
+      "caseNumber": "A-6894",
+      "caseType": "Variance",
+      "decisionDate": "2025-01-08",
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "Case No. A-6894 is an application for a variance necessary for the proposed construction of a two-story addition to an existing house. The proposed construction requires a variance of seven (7) feet as it is within eighteen (18) feet of the side street lot line. The required setback is twenty-five (25) feet, in accordance with Section 59.4.4.9.B.2 of the Zoning Ordinance.",
+      "verbatimHolding": "Accordingly, the requested variance, needed for the proposed addition, is granted, subject to the following conditions: 1. Petitioner shall be bound by the testimony and exhibits of record; and 2. Construction shall be in accordance with Exhibits 4(c) and 5(b), (qd), (f), (h), (j), and (I) (internal layouts excluded).",
+      "citations": [
+        "§ 59.4.4.9.B.2",
+        "§ 59.7.3.2.E.2.a",
+        "§ 59.7.3.2.E",
+        "§ 59.7.3.2.E.2.a.i",
+        "§ 59.7.3.2.E.2.a.v",
+        "§ 59.7.3.2.E.2.b",
+        "§ 59.7.3.2",
+        "§ 59.7.3.2.E.2.d",
+        "§ 59.7.3.2.E.2.e",
+        "§ 59.7.3.2.G.1"
+      ],
+      "status": "machine-extracted",
+      "sourceUrl": "https://assets.montgomerycountymd.gov/files/A-6894.pdf",
+      "ocrMetadata": {
+        "sourcePdfName": "A-6894.pdf",
+        "pageCount": 7,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "tesseract 5.3.4 (eng, 300 dpi, --psm 1)",
+        "verifiedByHuman": false
+      },
+      "illustrative": null
+    },
+    {
+      "id": "SAMPLE-01",
+      "caseNumber": "SAMPLE-01",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "A 50 ft wide lot of record, with the house offset to one side, leaves 3 ft instead of the required 5 ft beside the only workable cottage location behind the house.",
+      "verbatimHolding": null,
+      "citations": [
+        "MoCo Zoning Code § 59.7.3.2 / § 59.3.3.3.A.2.d"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "Narrow R-60 lot: 3 ft side setback for a backyard cottage",
+        "municipality": "UNINCORPORATED",
+        "categories": [
+          "setback"
+        ],
+        "ruling": "Variance of 2 ft from the 5 ft side setback granted. The narrow lot of record is an exceptional condition the owner did not create, and 2 ft is the minimum relief. Conditions: no windows or doors on the reduced-setback wall, a 1-hour fire-rated wall, and gutters that drain onto the owner's lot.",
+        "takeaway": "Relief is most likely when the hardship comes from the lot itself and the request is the minimum needed. Bring a survey showing why no compliant location exists.",
+        "relatedRuleIds": [
+          "SB-01"
+        ],
+        "scenario": {
+          "municipality": "UNINCORPORATED",
+          "zone": "R-60",
+          "aduType": "DETACHED",
+          "sqft": 650,
+          "primarySqFt": 1800,
+          "lotSqFt": 6200,
+          "nearTransit": false,
+          "sprinklersPlanned": true,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "zta-26-06",
+        "goal": "Build a 650 sq ft backyard cottage on our narrow R-60 lot, where the only spot behind the house is about 3 ft from the side lot line."
+      }
+    },
+    {
+      "id": "SAMPLE-02",
+      "caseNumber": "SAMPLE-02",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "RE-2",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Septic",
+        "Well",
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "The only level ground outside the 17 ft side setback was the septic reserve drainfield, and DPS Well and Septic would not approve building on the reserve area.",
+      "verbatimHolding": null,
+      "citations": [
+        "MoCo Zoning Code § 59.7.3.2 / Montgomery County Code Ch. 27A"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "RE-2 estate lot: cottage moved off the septic reserve area",
+        "municipality": "UNINCORPORATED",
+        "categories": [
+          "septic-lot",
+          "setback"
+        ],
+        "ruling": "Variance granted to reduce the side setback from 17 ft to 12 ft so the cottage sits clear of the reserve area. Conditioned on DPS Well and Septic approval of the revised site plan and a recorded reserve-area easement.",
+        "takeaway": "The Board cannot waive septic reserve requirements, but it can move a setback line so the building avoids them. Get the percolation test and reserve-area map before drawing.",
+        "relatedRuleIds": [
+          "WELL-SEPTIC-01",
+          "SB-01"
+        ],
+        "scenario": {
+          "municipality": "UNINCORPORATED",
+          "zone": "RE-2",
+          "aduType": "DETACHED",
+          "sqft": 1100,
+          "primarySqFt": 3200,
+          "lotSqFt": 90000,
+          "nearTransit": false,
+          "sprinklersPlanned": true,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "zta-26-06",
+        "goal": "Build an 1,100 sq ft guest cottage on our 2-acre RE-2 property, which is on a private well and septic system."
+      }
+    },
+    {
+      "id": "SAMPLE-03",
+      "caseNumber": "SAMPLE-03",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Dismissed",
+      "bottleneckTags": [
+        "Licensing"
+      ],
+      "mentionsAdu": true,
+      "summary": "The owner paid the county DHCA Class 3 fee and posted the county sign notice, then petitioned for a variance when the rental license stalled. Inside Takoma Park the city, not DHCA, licenses rentals.",
+      "verbatimHolding": null,
+      "citations": [
+        "MoCo Zoning Code § 59.7.3.2 / City of Takoma Park Code (rental licensing)"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "Takoma Park: county license filed for a city-licensed ADU",
+        "municipality": "TAKOMA_PARK",
+        "categories": [
+          "jurisdiction"
+        ],
+        "ruling": "Petition dismissed: rental licensing is not a zoning variance matter, and the project already met county zoning standards. The owner was referred to the City of Takoma Park housing office; the county license fee is not credited by the city.",
+        "takeaway": "In Takoma Park, county zoning and DPS building permits apply, but rental licensing is the city's. Check JUR-01 before paying any license fee.",
+        "relatedRuleIds": [
+          "JUR-01",
+          "LIC-01"
+        ],
+        "scenario": {
+          "municipality": "TAKOMA_PARK",
+          "zone": "R-60",
+          "aduType": "ATTACHED",
+          "sqft": 600,
+          "primarySqFt": 2000,
+          "lotSqFt": 6000,
+          "nearTransit": false,
+          "sprinklersPlanned": false,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "dhca-class3",
+        "goal": "Rent out a 600 sq ft basement apartment in our Takoma Park house."
+      }
+    },
+    {
+      "id": "SAMPLE-04",
+      "caseNumber": "SAMPLE-04",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Approved with Conditions",
+      "bottleneckTags": [
+        "Setback"
+      ],
+      "mentionsAdu": true,
+      "summary": "In a locally designated historic district, the Historic Preservation Commission wanted the cottage kept low and out of the street view, which pushed it inside the rear setback.",
+      "verbatimHolding": null,
+      "citations": [
+        "Montgomery County Code Ch. 24A (Historic Resources Preservation) / MoCo Zoning Code § 59.7.3.2"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "Historic district: detached ADU behind a contributing house",
+        "municipality": "UNINCORPORATED",
+        "categories": [
+          "historic",
+          "setback"
+        ],
+        "ruling": "Rear setback variance of 2 ft granted, conditioned on an approved Historic Area Work Permit (HAWP) from the Historic Preservation Commission covering siding, roof pitch and window materials.",
+        "takeaway": "Historic review comes first: Commission conditions can force a location that then needs a setback variance. File the HAWP before the variance petition so the two approvals agree.",
+        "relatedRuleIds": [
+          "SB-01"
+        ],
+        "scenario": {
+          "municipality": "UNINCORPORATED",
+          "zone": "R-90",
+          "aduType": "DETACHED",
+          "sqft": 700,
+          "primarySqFt": 2600,
+          "lotSqFt": 9500,
+          "nearTransit": false,
+          "sprinklersPlanned": true,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "zta-26-06",
+        "goal": "Build a 700 sq ft cottage behind our house in a local historic district, kept low so it is not visible from the street."
+      }
+    },
+    {
+      "id": "SAMPLE-05",
+      "caseNumber": "SAMPLE-05",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-90",
+      "outcome": "Denied",
+      "bottleneckTags": [
+        "Septic",
+        "Well"
+      ],
+      "mentionsAdu": true,
+      "summary": "A one-story 1,000 sq ft cottage plus the existing house came to about 31% lot coverage against the 30% R-90 limit.",
+      "verbatimHolding": null,
+      "citations": [
+        "MoCo Zoning Code § 59.7.3.2 / § 59.4.4.8.B.2"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "R-90 lot coverage: 1,000 sq ft cottage over the 30% cap",
+        "municipality": "UNINCORPORATED",
+        "categories": [
+          "septic-lot"
+        ],
+        "ruling": "Variance denied. A standard-sized lot is not an exceptional condition, and preferring a one-story plan is a design choice rather than a practical difficulty. The owner redesigned the ADU as two stories with a smaller footprint and needed no variance.",
+        "takeaway": "Coverage overages rarely win. Build up instead of out: the same floor area on two stories roughly halves the footprint.",
+        "relatedRuleIds": [
+          "COV-01"
+        ],
+        "scenario": {
+          "municipality": "UNINCORPORATED",
+          "zone": "R-90",
+          "aduType": "DETACHED",
+          "sqft": 1000,
+          "primarySqFt": 3600,
+          "lotSqFt": 9000,
+          "nearTransit": false,
+          "sprinklersPlanned": true,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "zta-26-06",
+        "goal": "Build a one-story 1,000 sq ft cottage for my parents on our 9,000 sq ft R-90 lot."
+      }
+    },
+    {
+      "id": "SAMPLE-06",
+      "caseNumber": "SAMPLE-06",
+      "caseType": "Illustrative",
+      "decisionDate": null,
+      "jurisdictionId": "md-montgomery-county",
+      "zone": "R-60",
+      "outcome": "Denied",
+      "bottleneckTags": [
+        "Height"
+      ],
+      "mentionsAdu": true,
+      "summary": "To fit a sleeping loft, the owner proposed raising the roof of a 1950s detached garage to 24 ft, above the 20 ft limit for detached accessory structures, while keeping its nonconforming 2 ft side setback.",
+      "verbatimHolding": null,
+      "citations": [
+        "MoCo Zoning Code § 59.7.3.2 / § 59.3.3.3.A.2.d"
+      ],
+      "status": "template-awaiting-ocr",
+      "sourceUrl": null,
+      "ocrMetadata": {
+        "sourcePdfName": null,
+        "pageCount": 0,
+        "charCountBeforeOcr": 0,
+        "ocrEngine": "none (illustrative composite, no source document)",
+        "verifiedByHuman": false
+      },
+      "illustrative": {
+        "title": "Garage conversion: raising the roof past 20 ft",
+        "municipality": "UNINCORPORATED",
+        "categories": [
+          "height"
+        ],
+        "ruling": "Height variance denied: the added height serves extra space, not a hardship of the property. The conversion may proceed within the existing roof height and footprint, and NFPA 13D sprinklers are still required.",
+        "takeaway": "Convert within the existing envelope. A nonconforming garage can keep its footprint, but new height or new floor area has to meet today's limits.",
+        "relatedRuleIds": [
+          "SB-02",
+          "FIRE-01"
+        ],
+        "scenario": {
+          "municipality": "UNINCORPORATED",
+          "zone": "R-60",
+          "aduType": "GARAGE_CONVERSION",
+          "sqft": 480,
+          "primarySqFt": 1900,
+          "lotSqFt": 6500,
+          "nearTransit": false,
+          "sprinklersPlanned": false,
+          "existingAdus": 0,
+          "affordable": false
+        },
+        "docId": "scanned-variance",
+        "goal": "Convert our 1950s detached garage into a studio with a loft, raising the roof to fit it."
+      }
+    }
+  ]
+}
