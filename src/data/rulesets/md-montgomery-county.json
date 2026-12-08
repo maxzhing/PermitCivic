@@ -1,6 +1,6 @@
 {
   "$schema": "/schemas/ruleset.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "jurisdictionId": "md-montgomery-county",
   "jurisdictionName": "Montgomery County, Maryland",
   "state": "MD",
@@ -210,6 +210,7 @@
     }
   ],
   "disclaimer": "PermitClear is an open civic dataset and diagnostic tool, not legal advice and not a determination by any county agency. Confirm every value with DPS, DHCA, WSSC or your municipality before you file.",
+  "shortLabel": "ZTA 26-06 • Oct 2026",
   "extensions": {
     "mocoBenchmark": {
       "datasetId": "permitclear/moco-adu",

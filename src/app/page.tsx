@@ -8,7 +8,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { VariancePrecedents, type PrecedentView } from "@/components/VariancePrecedents";
 import { PRECEDENT_FILE, PRECEDENT_RECORDS, ocrTelemetry, templateScenario } from "@/lib/precedents";
 import { RULESETS, rulesetTelemetry } from "@/lib/rulesets";
-import { GENERIC_VIEWS } from "@/lib/genericView";
+import { GENERIC_VIEWS, JURISDICTION_OPTIONS } from "@/lib/genericView";
 import { SchemaValidator } from "@/components/SchemaValidator";
 import { RULES } from "@/lib/rules";
 import { SAMPLE_DOCS } from "@/lib/sampleDocs";
@@ -180,6 +180,7 @@ export default function Home() {
             workbench={
               <Workbench
                 rulesets={GENERIC_VIEWS}
+                jurisdictions={JURISDICTION_OPTIONS}
                 sampleDocs={sampleDocs}
                 zoneGeometry={zoneGeometry}
                 legacyGarageSetbackFt={RULES.setbacks.garageConversion.typicalLegacySetbackFt}

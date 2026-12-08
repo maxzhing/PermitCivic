@@ -29,6 +29,14 @@ const ISO_DATE = "^\\d{4}-\\d{2}-\\d{2}$";
 const STRUCTURE = { type: "string", enum: ["DETACHED", "ATTACHED", "GARAGE_CONVERSION"] } as const satisfies JsonSchema;
 const PERMISSION = { type: "string", enum: ["BY_RIGHT", "SPECIAL_EXCEPTION", "NOT_PERMITTED"] } as const satisfies JsonSchema;
 const text: JsonSchema = { type: "string", minLength: 1 };
+const CONDITION_LIST: JsonSchema = {
+  type: "array",
+  minItems: 1,
+  items: {
+    type: "string",
+    enum: ["ALWAYS", "ZONING_RELIEF", "RENTAL", "DETACHED", "ATTACHED", "ROW_HOUSE", "NOT_OWNER_OCCUPIED", "ACCESSORY_APARTMENT", "SECOND_PRINCIPAL_UNIT"],
+  },
+};
 const nonNeg: JsonSchema = { type: "number", minimum: 0 };
 const pct: JsonSchema = { type: "number", minimum: 0, maximum: 100 };
 
@@ -209,6 +217,8 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
               feeUsd: nonNeg,
               when: { type: "string", enum: ["ALWAYS", "ZONING_RELIEF", "RENTAL"] },
               citation: text,
+              agencyShort: text,
+              document: text,
               note: { type: "string" },
             },
           },
@@ -241,6 +251,107 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       },
     },
     disclaimer: text,
+    shortLabel: text,
+    reliefBody: text,
+    presets: {
+      type: "array",
+      items: {
+        type: "object",
+        required: [
+          "label",
+          "zone",
+          "aduType",
+          "houseForm",
+          "aduSqFt",
+          "houseSqFt",
+          "lotSqFt",
+          "lotWidthFt",
+          "accessoryStories",
+          "accessoryHeightFt",
+          "access",
+          "ownerOccupied",
+          "accessoryBuildingExisting",
+          "willRent",
+        ],
+        additionalProperties: false,
+        properties: {
+          label: text,
+          zone: text,
+          aduType: STRUCTURE,
+          houseForm: { type: "string", enum: ["DETACHED", "SEMI_DETACHED", "ROW"] },
+          aduSqFt: nonNeg,
+          houseSqFt: nonNeg,
+          lotSqFt: nonNeg,
+          lotWidthFt: nonNeg,
+          accessoryStories: { type: "integer", minimum: 1, maximum: 2 },
+          accessoryHeightFt: nonNeg,
+          access: text,
+          ownerOccupied: { type: "boolean" },
+          accessoryBuildingExisting: { type: "boolean" },
+          willRent: { type: "boolean" },
+        },
+      },
+    },
+    traps: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["title", "explanation", "citation", "costImpact", "when"],
+        additionalProperties: false,
+        properties: { title: text, explanation: text, citation: text, costImpact: text, when: CONDITION_LIST },
+      },
+    },
+    questions: {
+      type: "array",
+      items: { type: "object", required: ["text", "when"], additionalProperties: false, properties: { text: text, when: CONDITION_LIST } },
+    },
+    confidenceModel: {
+      type: "object",
+      required: ["base", "min", "max", "adjustments", "overrides"],
+      additionalProperties: false,
+      properties: {
+        base: { type: "number", minimum: 0, maximum: 100 },
+        min: { type: "number", minimum: 0, maximum: 100 },
+        max: { type: "number", minimum: 0, maximum: 100 },
+        adjustments: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["id", "points", "reason"],
+            additionalProperties: false,
+            properties: {
+              id: { type: "string", enum: ["SITE_GEOMETRY", "ADU_SIZE", "LOT_WIDTH", "PRIMARY_SOURCE", "UNVERIFIED_STEPS", "BUILDING_CODE_NOT_COMPILED"] },
+              points: { type: "number", minimum: -50, maximum: 50 },
+              reason: text,
+            },
+          },
+        },
+        overrides: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["id", "score", "reason"],
+            additionalProperties: false,
+            properties: { id: { type: "string", enum: ["STATUTORY_BAR"] }, score: { type: "number", minimum: 0, maximum: 100 }, reason: text },
+          },
+        },
+      },
+    },
+    softCosts: {
+      type: "object",
+      required: ["designRevisionAvoidedUsd", "note", "designRuleIds"],
+      additionalProperties: false,
+      properties: {
+        designRevisionAvoidedUsd: {
+          type: "object",
+          required: ["low", "high"],
+          additionalProperties: false,
+          properties: { low: nonNeg, high: nonNeg },
+        },
+        note: text,
+        designRuleIds: { type: "array", items: text },
+      },
+    },
     extensions: { type: "object" },
   },
 };

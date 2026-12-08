@@ -51,6 +51,9 @@ export interface AuditData {
   generatedAt: string;
   verdict: Verdict;
   summary: string;
+  /** Confidence score and how it was reached (completeness of inputs and rules, not odds of approval). */
+  confidence: { score: number; reason: string };
+  timeline: string;
   inputs: { label: string; value: string }[];
   rows: AuditRuleRow[];
   sequence: AuditStep[];

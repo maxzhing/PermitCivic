@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Download, X } from "lucide-react";
 import { EASE_DRAWER } from "@/lib/motion";
 
-const DATASET_URL = "/data/moco-adu-rules.json";
 
 // Matches JSON keys, strings, numbers, literals and punctuation, in source order.
 const TOKEN_RE = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b|([{}[\],])/g;
@@ -48,7 +47,9 @@ function highlight(json: string): React.ReactNode[] {
   return out;
 }
 
-export function DatasetDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function DatasetDrawer({ open, onClose, url }: { open: boolean; onClose: () => void; url: string }) {
+  const DATASET_URL = url;
+  const fileName = url.split("/").pop() ?? url;
   const [json, setJson] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -56,6 +57,8 @@ export function DatasetDrawer({ open, onClose }: { open: boolean; onClose: () =>
 
   useEffect(() => {
     let cancelled = false;
+    setJson(null);
+    setLoadError(false);
     fetch(DATASET_URL)
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
       .then((t) => !cancelled && setJson(t))
@@ -63,7 +66,7 @@ export function DatasetDrawer({ open, onClose }: { open: boolean; onClose: () =>
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [DATASET_URL]);
 
   useEffect(() => {
     if (!open) return;
@@ -116,7 +119,7 @@ export function DatasetDrawer({ open, onClose }: { open: boolean; onClose: () =>
             <div className="flex items-start gap-3 border-b border-hairline px-5 py-4">
               <div className="min-w-0">
                 <h2 id="dataset-title" className="text-[15px] font-semibold">
-                  moco-adu-rules.json
+                  {fileName}
                 </h2>
                 <p className="mt-0.5 text-[13px] text-muted">
                   The full ruleset the engine reads. Every verdict traces back to a line here.
@@ -145,7 +148,7 @@ export function DatasetDrawer({ open, onClose }: { open: boolean; onClose: () =>
               </button>
               <a
                 href={DATASET_URL}
-                download="moco-adu-rules.json"
+                download={fileName}
                 className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink px-2.5 text-[12.5px] font-medium text-white hover:bg-ink-2"
               >
                 <Download className="size-3.5" aria-hidden />

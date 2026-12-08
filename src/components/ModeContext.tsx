@@ -15,6 +15,17 @@ interface ModeState {
   loadScenario: (req: ScenarioRequest) => void;
   /** The workbench registers here; returns an unsubscribe function. */
   subscribeScenario: (fn: ScenarioListener) => () => void;
+  /** The jurisdiction on screen in the workbench, so the header pill and dataset viewer follow it. */
+  jurisdiction: ActiveJurisdiction | null;
+  setJurisdiction: (j: ActiveJurisdiction) => void;
+}
+
+export interface ActiveJurisdiction {
+  id: string;
+  label: string;
+  shortLabel: string;
+  /** The JSON the header's dataset viewer opens. */
+  datasetUrl: string;
 }
 
 const ModeCtx = createContext<ModeState | null>(null);
@@ -25,6 +36,7 @@ export const preloadGuide = () => void import("./SimpleGuide");
 export function ModeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>("workbench");
   const listeners = useRef(new Set<ScenarioListener>());
+  const [jurisdiction, setJurisdiction] = useState<ActiveJurisdiction | null>(null);
 
   const selectMode = useCallback((next: Mode, opts?: { scroll?: boolean }) => {
     setMode(next);
@@ -51,8 +63,8 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ mode, selectMode, loadScenario, subscribeScenario }),
-    [mode, selectMode, loadScenario, subscribeScenario],
+    () => ({ mode, selectMode, loadScenario, subscribeScenario, jurisdiction, setJurisdiction }),
+    [mode, selectMode, loadScenario, subscribeScenario, jurisdiction],
   );
   return <ModeCtx.Provider value={value}>{children}</ModeCtx.Provider>;
 }

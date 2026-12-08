@@ -146,7 +146,34 @@ The DHCA fee is the dataset's statutory figure. The DPS, WSSC and savings figure
 
 ## Multi-jurisdiction rulesets
 
-Each jurisdiction is one JSON file in `src/data/rulesets/`, typed by `src/types/ruleset.ts` and checked against the JSON Schema in `src/lib/rulesetSchema.ts` (served at `/schemas/ruleset.schema.json`). `src/lib/rulesets.ts` validates every bundled file, and the template offered in the schema drawer, when the page builds, so a malformed ruleset fails `npm run build`.
+Each jurisdiction is one JSON file in `src/data/rulesets/`, listed in the registry `src/data/rulesets/index.ts`, typed by `src/types/ruleset.ts` and checked against the JSON Schema in `src/lib/rulesetSchema.ts` (served at `/schemas/ruleset.schema.json`). `src/lib/rulesets.ts` validates every registered file and the template when the page builds, so a malformed ruleset, a preset that names a missing zone, or an id that does not match its file name fails `npm run build`.
+
+### Adding a jurisdiction
+
+```bash
+npm run new-jurisdiction -- va-arlington "Arlington County, VA" VA
+```
+
+This writes `src/data/rulesets/va-arlington.json` from `src/data/ruleset-template.json` and registers it. With no code changes the city then:
+
+- appears in the workbench switcher, with its presets as one-click scenarios;
+- runs on the generic engine and gets the same report as Montgomery County: verdict, confidence score with its reasoning, timeline, cost strip, rule audit, traps, tickable checklist, inspector questions, Markdown export, shareable link and the printed audit sheet;
+- is served at `/data/rulesets/va-arlington.json` and opens in the header's dataset viewer.
+
+Then replace every placeholder from the ordinance, cite each rule, and list anything taken from a secondary source under `verification.unverified` (the report shows those to users). Optional fields carry what differs by city, so nothing city-specific lives in the engine:
+
+| Optional key | What it adds |
+| --- | --- |
+| `shortLabel` | Stamp for the header pill and switcher, e.g. `11 DCMR • ZR16` |
+| `reliefBody` | Who grants zoning relief, named in summaries and the checklist |
+| `presets` | One-click workbench scenarios |
+| `traps` | Easy-to-miss rules, each with a citation, a cost impact and `when` conditions (`DETACHED`, `ATTACHED`, `RENTAL`, `ZONING_RELIEF`, `ROW_HOUSE`, `NOT_OWNER_OCCUPIED`, `ACCESSORY_APARTMENT`, `SECOND_PRINCIPAL_UNIT`) |
+| `questions` | Questions for the zoning office, with the same conditions |
+| `confidenceModel` | Points for each confidence adjustment; the engine's defaults apply when omitted |
+| `softCosts` | A labeled estimate of design-revision fees avoided |
+| `licensingAndSequence.steps[].agencyShort`, `.document` | Checklist badge and what to bring |
+
+The confidence score works as in Montgomery County: it measures how complete and verifiable the inputs and the compiled rules are, not the odds of approval. For the generic engine it starts at 60 and adds or subtracts for lot and house size, unit size, lot width, rules read in the primary text, unverified filing-step values and an uncompiled building code; a statutory bar that cannot be waived sets it to 96.
 
 | Key | What it holds |
 | --- | --- |
@@ -210,8 +237,10 @@ The audit sheet attaches up to three real rulings for the flagged rules, preferr
 scripts/
   ocr_pdfs.sh                  CPU OCR (pdftotext / Tesseract) with provenance sidecars
   ingest_ocr_rulings.py        OCR text -> validated precedents JSON (see README_OCR.md)
+  new-jurisdiction.mjs         Scaffold and register a new jurisdiction
 src/
-  data/rulesets/               md-montgomery-county.json, dc-washington.json
+  data/rulesets/               index.ts (registry), md-montgomery-county.json, dc-washington.json
+  data/ruleset-template.json   Starting file for npm run new-jurisdiction
   data/precedents/             md-montgomery-county.json (75 rulings + 6 templates)
   types/ruleset.ts, precedent.ts
   app/
@@ -240,7 +269,7 @@ src/
     SimpleGuide.tsx            The Simple Guide tab (loaded on demand)
     ResultsReport.tsx          Verdict, soft-cost strip, audit, traps, checklist, copy/share
     VariancePrecedents.tsx     Rulings archive: provenance badges, OCR-Extracted / All toggle, filters
-    GenericWorkbench.tsx, GenericResults.tsx   Form and results for generic-engine jurisdictions
+    GenericWorkbench.tsx       Form for generic-engine jurisdictions (results use ResultsReport via src/lib/reportView.ts)
     AuditSheet.tsx             Export button and the printed audit sheet
     SchemaSpecDrawer.tsx, SchemaValidator.tsx  "Add a city" drawer and in-browser validator
     ModeTabs.tsx, ModeViews.tsx, ModeContext.tsx   Tab state and view switching
@@ -323,7 +352,7 @@ The Montgomery County benchmark engine reads `extensions.mocoBenchmark` in `src/
 
 Every rule carries a `ruleId` that appears in the report, so any line of a verdict can be traced to the JSON. `src/lib/rules.ts` checks the file against a TypeScript schema with `satisfies`, so an edit that breaks the shape fails `npm run build`.
 
-To add a jurisdiction, write a unified ruleset instead (see [Multi-jurisdiction rulesets](#multi-jurisdiction-rulesets)); the generic engine needs no new code.
+To add a jurisdiction, write a unified ruleset instead (see [Adding a jurisdiction](#adding-a-jurisdiction)); the generic engine needs no new code.
 
 ## The local OCR compute bottleneck
 

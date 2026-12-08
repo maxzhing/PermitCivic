@@ -92,6 +92,13 @@ export function AuditSheet({ data }: { data: AuditData }) {
         <p className="audit-verdict-text">{data.verdict}</p>
         <p>{data.summary}</p>
         <p className="audit-small">
+          <strong>Confidence {data.confidence.score}%</strong> ({data.confidence.reason}) This measures how complete and verifiable the
+          inputs and rules are, not the odds of approval.
+        </p>
+        <p className="audit-small">
+          <strong>Timeline.</strong> {data.timeline}
+        </p>
+        <p className="audit-small">
           {data.rows.length} rule{data.rows.length === 1 ? "" : "s"} evaluated · {flagged} flagged (WARNING or BLOCKER)
         </p>
       </section>

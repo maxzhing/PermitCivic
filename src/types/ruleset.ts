@@ -13,7 +13,7 @@
  * served at /schemas/ruleset.schema.json. Both must change together.
  */
 
-export const RULESET_SCHEMA_VERSION = "1.0.0";
+export const RULESET_SCHEMA_VERSION = "1.1.0";
 
 /** Structure types, in the vocabulary the workbench and the site plan share. */
 export type StructureType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
@@ -134,6 +134,10 @@ export interface SequenceStep {
   /** ALWAYS, or only when the project needs zoning relief, or only when the unit will be rented. */
   when: "ALWAYS" | "ZONING_RELIEF" | "RENTAL";
   citation: string;
+  /** Short agency name for the checklist badge, e.g. DOB. Defaults to `agency`. */
+  agencyShort?: string;
+  /** What to bring, when the source names a form or document. */
+  document?: string;
   note?: string;
 }
 
@@ -160,6 +164,97 @@ export interface MunicipalCarveOut {
   /** full: the municipality runs its own zoning; licensing_only: county zoning, municipal licensing. */
   scope: "full" | "licensing_only";
   note: string;
+}
+
+/**
+ * Project facts a trap or question can depend on. A rule with several conditions applies only
+ * when all of them hold.
+ */
+export type Condition =
+  | "ALWAYS"
+  | "ZONING_RELIEF"
+  | "RENTAL"
+  | "DETACHED"
+  | "ATTACHED"
+  | "ROW_HOUSE"
+  | "NOT_OWNER_OCCUPIED"
+  | "ACCESSORY_APARTMENT"
+  | "SECOND_PRINCIPAL_UNIT";
+export const CONDITIONS: readonly Condition[] = [
+  "ALWAYS",
+  "ZONING_RELIEF",
+  "RENTAL",
+  "DETACHED",
+  "ATTACHED",
+  "ROW_HOUSE",
+  "NOT_OWNER_OCCUPIED",
+  "ACCESSORY_APARTMENT",
+  "SECOND_PRINCIPAL_UNIT",
+];
+
+/** A rule in the code that is easy to miss and costs time or money when it is. */
+export interface Trap {
+  title: string;
+  explanation: string;
+  citation: string;
+  costImpact: string;
+  when: Condition[];
+}
+
+/** A question for the zoning administrator or inspector, shown when its conditions hold. */
+export interface Question {
+  text: string;
+  when: Condition[];
+}
+
+/** A one-click scenario for the workbench. Areas in square feet, lengths in feet. */
+export interface Preset {
+  label: string;
+  zone: string;
+  aduType: StructureType;
+  houseForm: "DETACHED" | "SEMI_DETACHED" | "ROW";
+  aduSqFt: number;
+  houseSqFt: number;
+  lotSqFt: number;
+  lotWidthFt: number;
+  accessoryStories: number;
+  accessoryHeightFt: number;
+  /** A permanent-access option id from accessoryBuilding, or "NONE". */
+  access: string;
+  ownerOccupied: boolean;
+  accessoryBuildingExisting: boolean;
+  willRent: boolean;
+}
+
+/** Ids the generic engine knows; a ruleset may tune their points. */
+export type ConfidenceAdjustmentId =
+  | "SITE_GEOMETRY"
+  | "ADU_SIZE"
+  | "LOT_WIDTH"
+  | "PRIMARY_SOURCE"
+  | "UNVERIFIED_STEPS"
+  | "BUILDING_CODE_NOT_COMPILED";
+export type ConfidenceOverrideId = "STATUTORY_BAR";
+
+/**
+ * Additive confidence score: how complete and verifiable the inputs and the compiled rules are,
+ * not the probability of approval. Omit it to use DEFAULT_CONFIDENCE_MODEL in the generic engine.
+ */
+export interface ConfidenceModel {
+  base: number;
+  min: number;
+  max: number;
+  adjustments: { id: ConfidenceAdjustmentId; points: number; reason: string }[];
+  overrides: { id: ConfidenceOverrideId; score: number; reason: string }[];
+}
+
+/** Planning estimates for the cost strip; label them as estimates. */
+export interface SoftCostEstimates {
+  /** Typical architect fees to redraw a permit set when a design-level rule fails at plan review. */
+  designRevisionAvoidedUsd: { low: number; high: number };
+  note: string;
+  /** Rule ids whose WARNING or BLOCKER counts as a design-level catch. */
+  designRuleIds: string[];
 }
 
 export interface Ruleset {
@@ -190,5 +285,14 @@ export interface Ruleset {
   affordabilityWaiver: AffordabilityWaiver | null;
   municipalCarveOuts: MunicipalCarveOut[];
   disclaimer: string;
+  /** Short stamp for the header pill and the switcher, e.g. "11 DCMR • ZR16". */
+  shortLabel?: string;
+  /** Who grants zoning relief, e.g. "Board of Zoning Adjustment". */
+  reliefBody?: string;
+  presets?: Preset[];
+  traps?: Trap[];
+  questions?: Question[];
+  confidenceModel?: ConfidenceModel;
+  softCosts?: SoftCostEstimates;
   extensions?: Record<string, unknown>;
 }

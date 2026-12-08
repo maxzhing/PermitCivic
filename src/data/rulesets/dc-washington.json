@@ -1,6 +1,6 @@
 {
   "$schema": "/schemas/ruleset.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "jurisdictionId": "dc-washington",
   "jurisdictionName": "Washington, D.C.",
   "state": "DC",
@@ -131,7 +131,9 @@
     "maxPctOfPrimary": 35,
     "hardCapSqFt": null,
     "basis": "WHOLE_HOUSE",
-    "appliesTo": ["ATTACHED"],
+    "appliesTo": [
+      "ATTACHED"
+    ],
     "citation": "11-U DCMR § 253.7(b)"
   },
   "accessoryBuilding": {
@@ -140,9 +142,18 @@
     "maxStories": 2,
     "permanentAccess": {
       "options": [
-        { "id": "PASSAGE_8FT", "label": "Open-to-sky passage at least 8 ft wide to a public street" },
-        { "id": "ALLEY_24FT", "label": "Improved public alley at least 24 ft wide connecting to a street" },
-        { "id": "ALLEY_15FT_300FT", "label": "Improved alley at least 15 ft wide, building within 300 ft of a street" }
+        {
+          "id": "PASSAGE_8FT",
+          "label": "Open-to-sky passage at least 8 ft wide to a public street"
+        },
+        {
+          "id": "ALLEY_24FT",
+          "label": "Improved public alley at least 24 ft wide connecting to a street"
+        },
+        {
+          "id": "ALLEY_15FT_300FT",
+          "label": "Improved alley at least 15 ft wide, building within 300 ft of a street"
+        }
       ],
       "otherwise": "SPECIAL_EXCEPTION",
       "citation": "11-U DCMR § 253.8(c), § 253.3; § 301.1(c)(4) in RF zones"
@@ -165,14 +176,16 @@
         "feeUsd": 325,
         "when": "ZONING_RELIEF",
         "citation": "11-Y DCMR § 1600.1(b)(1); 11-U DCMR § 253.3, § 253.10",
-        "note": "The Board may modify or waive at most two of the § 253 requirements and may never waive owner occupancy in an R zone (§ 253.10). Modifying more than two is a variance (§ 253.12)."
+        "note": "The Board may modify or waive at most two of the § 253 requirements and may never waive owner occupancy in an R zone (§ 253.10). Modifying more than two is a variance (§ 253.12).",
+        "agencyShort": "BZA"
       },
       {
         "order": 2,
         "agency": "Department of Buildings (DOB)",
         "action": "Apply for the building permit; the Zoning Administrator reviews it against Subtitles D/E and U",
         "when": "ALWAYS",
-        "citation": "11-A DCMR § 301"
+        "citation": "11-A DCMR § 301",
+        "agencyShort": "DOB"
       },
       {
         "order": 3,
@@ -180,14 +193,16 @@
         "action": "Obtain a certificate of occupancy for the two-unit use once the work is complete",
         "when": "ALWAYS",
         "citation": "11-A DCMR § 302.1, § 302.4",
-        "note": "A § 302.2(b) exempts a single dwelling unit; ask DOB whether it requires a certificate for the house with its accessory apartment."
+        "note": "A § 302.2(b) exempts a single dwelling unit; ask DOB whether it requires a certificate for the house with its accessory apartment.",
+        "agencyShort": "DOB"
       },
       {
         "order": 4,
         "agency": "Department of Licensing and Consumer Protection (DLCP)",
         "action": "Obtain a Residential Rental Basic Business License and pass the housing code inspection before renting",
         "when": "RENTAL",
-        "citation": "11-U DCMR § 253.13"
+        "citation": "11-U DCMR § 253.13",
+        "agencyShort": "DLCP"
       }
     ],
     "ownerOccupancyRequired": true,
@@ -198,6 +213,213 @@
   "affordabilityWaiver": null,
   "municipalCarveOuts": [],
   "disclaimer": "Compiled from the Office of Zoning's unofficial compilation of 11 DCMR. It is a pre-filing screen, not a zoning determination: the Zoning Administrator at DOB decides by-right questions and the Board of Zoning Adjustment decides relief. Historic districts, the GT overlays and lot-specific orders are not modeled.",
+  "shortLabel": "11 DCMR • ZR16",
+  "reliefBody": "Board of Zoning Adjustment",
+  "presets": [
+    {
+      "label": "700 sq ft basement apartment in an R-1B detached house",
+      "zone": "R-1B",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 700,
+      "houseSqFt": 2600,
+      "lotSqFt": 5000,
+      "lotWidthFt": 50,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Two-story alley carriage house on an R-2 lot",
+      "zone": "R-2",
+      "aduType": "DETACHED",
+      "houseForm": "SEMI_DETACHED",
+      "aduSqFt": 880,
+      "houseSqFt": 1800,
+      "lotSqFt": 4000,
+      "lotWidthFt": 40,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 21,
+      "access": "ALLEY_15FT_300FT",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "One-story backyard cottage behind an R-3 row house, no alley",
+      "zone": "R-3",
+      "aduType": "DETACHED",
+      "houseForm": "ROW",
+      "aduSqFt": 600,
+      "houseSqFt": 1600,
+      "lotSqFt": 2400,
+      "lotWidthFt": 20,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 14,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Basement rental in an R-2 house the owner does not live in",
+      "zone": "R-2",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 500,
+      "houseSqFt": 2000,
+      "lotSqFt": 4000,
+      "lotWidthFt": 40,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": false,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Second unit in an RF-1 row house (a flat, not an ADU)",
+      "zone": "RF-1",
+      "aduType": "ATTACHED",
+      "houseForm": "ROW",
+      "aduSqFt": 750,
+      "houseSqFt": 2200,
+      "lotSqFt": 1900,
+      "lotWidthFt": 18,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": false,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "The Board can fix at most two conditions",
+      "explanation": "A special exception may modify or waive no more than two of the accessory apartment requirements in U § 253. A project that misses three or more needs a variance, which has to meet a stricter test, and owner occupancy can never be waived in an R zone.",
+      "citation": "11-U DCMR § 253.10, § 253.12",
+      "costImpact": "A variance case instead of a special exception: a harder standard to meet at the same Board",
+      "when": [
+        "ZONING_RELIEF",
+        "ACCESSORY_APARTMENT"
+      ]
+    },
+    {
+      "title": "Moving out ends the apartment",
+      "explanation": "The owner must live in the house or the apartment for as long as the accessory apartment exists. Selling to a buyer who will not live there, or renting both units, takes the property out of the accessory apartment use.",
+      "citation": "11-U DCMR § 253.5; not waivable in any R zone under § 253.10(a)",
+      "costImpact": "The rental income depends on the owner staying; plan the exit before you build",
+      "when": [
+        "ACCESSORY_APARTMENT",
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "No more than three people in the apartment",
+      "explanation": "The accessory apartment may house at most 3 people. A layout sold to four roommates does not comply, whatever the bedroom count.",
+      "citation": "11-U DCMR § 253.6",
+      "costImpact": "Caps the rent roll; size the unit for three occupants",
+      "when": [
+        "ACCESSORY_APARTMENT"
+      ]
+    },
+    {
+      "title": "The entrance cannot face the street",
+      "explanation": "Not allowed on a street-facing wall, except below the main level in R-3 zones. A front-facing basement door drawn into the plans has to move.",
+      "citation": "11-U DCMR § 253.7(c)–(d)",
+      "costImpact": "A redesign of the entry and stair if it is caught at plan review",
+      "when": [
+        "ATTACHED",
+        "ACCESSORY_APARTMENT"
+      ]
+    },
+    {
+      "title": "No roof deck on the accessory building",
+      "explanation": "The accessory building that holds the apartment may not have a roof deck. Carriage house plans often show one; it has to come out.",
+      "citation": "11-U DCMR § 253.8(e); § 301.1(d) in RF zones",
+      "costImpact": "Redraw the roof if the deck is already designed",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Keep 7.5 ft from the alley centerline",
+      "explanation": "An accessory building must sit outside the required rear yard and at least 7.5 ft from the centerline of the alley. On a narrow alley this pushes the building into the lot and shrinks the space between it and the house.",
+      "citation": "11-D DCMR § 5004.1(b); 11-E DCMR § 5004.1(b)",
+      "costImpact": "Less buildable depth than the lot dimensions suggest; confirm on a surveyed plat",
+      "when": [
+        "DETACHED"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Does DOB require a certificate of occupancy for the house once the second unit is added? (11-A DCMR § 302.2(b) exempts a single dwelling unit.)",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "U § 253.13 still names DCRA for the rental license. Is the Residential Rental Basic Business License now issued by DLCP, and does it need a housing inspection first?",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "text": "Will no more than 3 people live in the apartment? (11-U DCMR § 253.6)",
+      "when": [
+        "ACCESSORY_APARTMENT"
+      ]
+    }
+  ],
+  "confidenceModel": {
+    "base": 60,
+    "min": 50,
+    "max": 97,
+    "adjustments": [
+      {
+        "id": "SITE_GEOMETRY",
+        "points": 9,
+        "reason": "lot and house size provided"
+      },
+      {
+        "id": "ADU_SIZE",
+        "points": 6,
+        "reason": "unit size provided"
+      },
+      {
+        "id": "LOT_WIDTH",
+        "points": 4,
+        "reason": "lot width provided for footprint and yard checks"
+      },
+      {
+        "id": "PRIMARY_SOURCE",
+        "points": 8,
+        "reason": "rules read in the primary code text"
+      },
+      {
+        "id": "UNVERIFIED_STEPS",
+        "points": -4,
+        "reason": "some filing-step values are not verified"
+      },
+      {
+        "id": "BUILDING_CODE_NOT_COMPILED",
+        "points": -5,
+        "reason": "building code (sprinklers, fire separation) not compiled"
+      }
+    ],
+    "overrides": [
+      {
+        "id": "STATUTORY_BAR",
+        "score": 96,
+        "reason": "statutory bar verified in the code text"
+      }
+    ]
+  },
   "extensions": {
     "dcAccessoryApartment": {
       "maxOccupants": 3,

@@ -7,6 +7,7 @@ import { Braces } from "lucide-react";
 import { PRESS } from "@/lib/motion";
 import { BrandMark } from "./BrandMark";
 import { ModeTabs } from "./ModeTabs";
+import { useMode } from "./ModeContext";
 
 // The drawer (and its JSON highlighter) loads only when someone opens it.
 const DatasetDrawer = dynamic(() => import("./DatasetDrawer").then((m) => m.DatasetDrawer), { ssr: false });
@@ -17,6 +18,8 @@ export function SiteHeader({ ordinancePill }: { ordinancePill: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMounted, setDrawerMounted] = useState(false);
+  const { jurisdiction } = useMode();
+  const datasetUrl = jurisdiction?.datasetUrl ?? "/data/moco-adu-rules.json";
 
   useEffect(() => {
     // Subscribe to the derived boolean only, so scrolling does not re-render the header every frame.
@@ -55,7 +58,7 @@ export function SiteHeader({ ordinancePill }: { ordinancePill: string }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-pass opacity-50 motion-reduce:animate-none" />
               <span className="relative inline-flex size-1.5 rounded-full bg-pass" />
             </span>
-            {ordinancePill}
+            <span data-testid="ordinance-pill">{jurisdiction?.shortLabel ?? ordinancePill}</span>
           </span>
           <nav aria-label="Views" className="ml-auto hidden md:block">
             <ModeTabs group="header" variant="header" />
@@ -79,7 +82,7 @@ export function SiteHeader({ ordinancePill }: { ordinancePill: string }) {
           style={{ scaleX: progress }}
         />
       </header>
-      {drawerMounted ? <DatasetDrawer open={drawerOpen} onClose={closeDrawer} /> : null}
+      {drawerMounted ? <DatasetDrawer open={drawerOpen} onClose={closeDrawer} url={datasetUrl} /> : null}
     </>
   );
 }
