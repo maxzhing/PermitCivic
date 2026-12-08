@@ -1,3 +1,6 @@
+import type { AuditData } from "./audit";
+import type { GenericReport } from "./engine/generic";
+
 export type Municipality = "UNINCORPORATED" | "ROCKVILLE" | "GAITHERSBURG" | "TAKOMA_PARK";
 export type ZoneId = "R-40" | "R-60" | "R-90" | "R-200" | "RE-1" | "RE-2" | "RE-2C";
 export type AduType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
@@ -118,7 +121,12 @@ export interface AnalysisResponse extends AnalysisReport {
   inputs: Required<StructuredInputs>;
   documentTitle: string;
   generatedAt: string;
+  /** The printable Pre-Filing Zoning & Sequence Audit Sheet for this run. */
+  audit: AuditData;
 }
+
+/** /api/analyze response for jurisdictions on the generic engine. */
+export type GenericAnalysisResponse = GenericReport & { analysisMode: "GENERIC_ENGINE"; audit: AuditData };
 
 export interface ExtractResult {
   text: string;

@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { buildGenericAudit, buildMocoAudit } from "@/lib/auditServer";
 import { normalizeInputs, runDeterministicChecks } from "@/lib/deterministicEngine";
+import { runGenericEngine, type GenericInputs } from "@/lib/engine/generic";
+import { isJurisdictionId } from "@/lib/rulesets";
 import { enrichWithGemini } from "@/lib/gemini";
 import { RULES } from "@/lib/rules";
-import { LOCAL_OCR_THRESHOLD, type AnalysisResponse, type StructuredInputs } from "@/lib/types";
+import { LOCAL_OCR_THRESHOLD, type AnalysisResponse, type GenericAnalysisResponse, type StructuredInputs } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -12,6 +15,10 @@ interface AnalyzeBody {
   documentTitle?: unknown;
   userGoal?: unknown;
   structuredInputs?: Partial<StructuredInputs>;
+  /** Ruleset to run; omitted means Montgomery County (the benchmark engine). */
+  jurisdictionId?: unknown;
+  /** Inputs for the generic engine (every jurisdiction except Montgomery County). */
+  genericInputs?: Partial<GenericInputs>;
 }
 
 export async function POST(request: Request) {
@@ -20,6 +27,18 @@ export async function POST(request: Request) {
     body = (await request.json()) as AnalyzeBody;
   } catch {
     return NextResponse.json({ error: "Send a JSON body with structuredInputs." }, { status: 400 });
+  }
+
+  // Jurisdictions other than Montgomery County run on the generic engine over their unified
+  // ruleset. It is deterministic and has no document or Gemini step.
+  const jurisdictionId = typeof body.jurisdictionId === "string" && isJurisdictionId(body.jurisdictionId) ? body.jurisdictionId : "md-montgomery-county";
+  if (typeof body.jurisdictionId === "string" && !isJurisdictionId(body.jurisdictionId)) {
+    return NextResponse.json({ error: `Unknown jurisdictionId "${body.jurisdictionId}".` }, { status: 400 });
+  }
+  if (jurisdictionId !== "md-montgomery-county") {
+    const report = runGenericEngine({ ...(body.genericInputs ?? {}), jurisdictionId });
+    const payload: GenericAnalysisResponse = { ...report, analysisMode: "GENERIC_ENGINE", audit: buildGenericAudit(report) };
+    return NextResponse.json(payload);
   }
 
   const documentText = typeof body.documentText === "string" ? body.documentText : "";
@@ -50,13 +69,15 @@ export async function POST(request: Request) {
     // Tries each model in geminiModelChain() (default gemini-3.5-flash-lite, then gemini-2.5-flash-lite).
     const enriched = await enrichWithGemini({ apiKey, baseline, documentText, documentTitle, userGoal });
     if (enriched.ok) {
-      const payload: AnalysisResponse = { ...enriched.report, analysisMode: "GEMINI_ENRICHED", geminiModel: enriched.model, ...base };
+      const draft = { ...enriched.report, analysisMode: "GEMINI_ENRICHED" as const, geminiModel: enriched.model, ...base };
+      const payload: AnalysisResponse = { ...draft, audit: buildMocoAudit(draft) };
       return NextResponse.json(payload);
     }
     console.error(`[analyze] Falling back to the deterministic engine: ${enriched.reason}`);
     modeReason = `${enriched.reason} Showing the deterministic rule engine report.`;
   }
 
-  const payload: AnalysisResponse = { ...baseline, analysisMode: "DETERMINISTIC_ENGINE", modeReason, ...base };
+  const draft = { ...baseline, analysisMode: "DETERMINISTIC_ENGINE" as const, modeReason, ...base };
+  const payload: AnalysisResponse = { ...draft, audit: buildMocoAudit(draft) };
   return NextResponse.json(payload);
 }

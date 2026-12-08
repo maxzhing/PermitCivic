@@ -1,6 +1,13 @@
-# PermitClear
+# PermitClear · Open Zoning Compiler
 
-An open-source civic zoning diagnostic engine and structured municipal dataset, starting with accessory dwelling units (ADUs) in **Montgomery County, Maryland** after the October 5, 2026 overhaul (**Ordinance 20-36 / ZTA 26-06**).
+An open-source zoning compiler: municipal accessory dwelling unit (ADU) rules, compiled from the ordinance into schema-validated, version-stamped JSON, and a deterministic engine that audits a project against them with a citation on every line.
+
+Two jurisdictions are live:
+
+- **Montgomery County, Maryland** (benchmark), after the October 5, 2026 overhaul (**Ordinance 20-36 / ZTA 26-06** and Bill 41-26): `src/data/rulesets/md-montgomery-county.json`.
+- **Washington, D.C.**, from the Zoning Regulations of 2016 (11 DCMR, Subtitles A, C, D, E, U and Y), checked against the official compilation exported October 1, 2025: `src/data/rulesets/dc-washington.json`.
+
+A jurisdiction switcher sits at the top of the workbench, and **View Schema Spec to Add a City** opens the schema, a valid template and an in-browser validator. See [Multi-jurisdiction rulesets](#multi-jurisdiction-rulesets).
 
 A homeowner describes a project (jurisdiction, zone, structure type, floor area). PermitClear runs it through a deterministic, version-stamped JSON ruleset and returns:
 
@@ -13,13 +20,15 @@ A homeowner describes a project (jurisdiction, zone, structure type, floor area)
 - an upfront soft-cost strip: county and utility filing fees, code-mandated hardware (NFPA 13D sprinklers) and the architectural revision fees a pre-design check avoids
 - a shareable link that reopens the same project (see [Shareable links](#shareable-links))
 
-Below the workbench, a **Board of Appeals Variance Precedents (Sample Archive)** shows six common ADU variance situations (tight R-60 side setbacks, RE-2 septic reserve conflicts, Takoma Park split jurisdiction, historic district review, lot coverage overages, garage conversion height). Filter by outcome or topic, open a case for the bottleneck and the ruling, and load a similar project into the workbench in one click. **These six cases are illustrative composites, not records of specific Board cases**; see [Variance precedents sample](#variance-precedents-sample).
+Every result has an **Export Cited Permit Audit** button that prints a one-page **Pre-Filing Zoning & Sequence Audit Sheet**: timestamp, ruleset version and ordinance, the inputs, a rule table (rule, calculated value, code limit, status, citation), the agency sequence with wait periods, matching Board rulings for every WARNING or BLOCKER, and a disclaimer. Navigation and footer are hidden in print.
+
+Below the workbench, the **Montgomery County Board of Appeals Variance Rulings** archive holds 75 real variance decisions extracted from the Board's published opinions (70 of them image-only scans run through OCR), plus six labeled templates. Each real record quotes the holding verbatim from the extracted text and links to the Board's PDF. None has been checked by a person yet, so the site labels them "OCR-Extracted", not "verified". See [Variance rulings archive](#variance-rulings-archive) and [README_OCR.md](README_OCR.md).
 
 A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabulary (setbacks, lot coverage, NFPA 13D, DHCA vs DPS, WSSC, Board of Appeals and more) in 12 searchable cards and a 3-step "how a permit happens" timeline, for homeowners who have never read a zoning code.
 
 ## How the deterministic + Gemini hybrid works
 
-1. **The rule engine decides.** `runDeterministicChecks()` in `src/lib/deterministicEngine.ts` evaluates the project against `data/moco-adu-rules.json` and produces a complete `AnalysisReport`: verdict, flags, traps, fees, checklist and questions. Same inputs, same output, every time, and every number traces to a line of JSON.
+1. **The rule engine decides.** `runDeterministicChecks()` in `src/lib/deterministicEngine.ts` evaluates a Montgomery County project against the benchmark block of `src/data/rulesets/md-montgomery-county.json` (`extensions.mocoBenchmark`) and produces a complete `AnalysisReport`: verdict, flags, traps, fees, checklist and questions. Same inputs, same output, every time, and every number traces to a line of JSON.
 2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-3.5-flash-lite` (JSON mode, schema-constrained, minimal thinking) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never touches the confidence score, which the engine computes.
 3. **Anything else falls back.** Each model in `GEMINI_MODELS` is tried in turn; each attempt is cut off at 6.5 s and all attempts share one 6.5 s budget, so a slow free tier falls back to the deterministic report in about 6.5 s. Every failure is logged with `console.error` including the HTTP status and Google's exact error message (visible in Vercel's function logs). An invalid API key stops the chain immediately. If no model succeeds, the API returns the deterministic report with `analysisMode: "DETERMINISTIC_ENGINE"` and a `modeReason`. The UI never shows an error for this.
 
@@ -135,9 +144,57 @@ Computed by `buildSoftCosts()` in the engine and returned as `softCostSummary` o
 
 The DHCA fee is the dataset's statutory figure. The DPS, WSSC and savings figures are planning estimates kept in `softCostSummary` in the dataset (marked `"estimate": true`) so they can be corrected in one place.
 
-## Variance precedents sample
+## Multi-jurisdiction rulesets
 
-`data/moco-variance-precedents.json` (served at `/data/moco-variance-precedents.json`) holds six cases with outcome, topic categories, related rule IDs, the bottleneck, the ruling, a takeaway, citations and a workbench scenario. Its `provenance` is `ILLUSTRATIVE`: each case is a composite written to show how the Board of Appeals variance standard (Zoning Code § 59.7.3.2) treats a common ADU situation. None is the record of a specific Board case, the rulings are not legal precedent, and the `SAMPLE-0n` IDs are not county case numbers. The plan is to replace them with real decisions as the local OCR pipeline digitizes the Board's scanned archive; real entries should carry the Board case number and a link to the decision. `src/lib/precedents.ts` validates the enumerated fields, so a bad zone, outcome or category fails `npm run build`.
+Each jurisdiction is one JSON file in `src/data/rulesets/`, typed by `src/types/ruleset.ts` and checked against the JSON Schema in `src/lib/rulesetSchema.ts` (served at `/schemas/ruleset.schema.json`). `src/lib/rulesets.ts` validates every bundled file, and the template offered in the schema drawer, when the page builds, so a malformed ruleset fails `npm run build`.
+
+| Key | What it holds |
+| --- | --- |
+| `ordinance` | Code, enacted, effective and last-reviewed dates, source URLs |
+| `verification` | Status, notes, and the path and reason of every value not yet read in the primary text |
+| `structureTypes` | Which of `DETACHED`, `ATTACHED`, `GARAGE_CONVERSION` the code allows, with display labels |
+| `zones` | Per zone: minimum lot, coverage (and row-house coverage), side and rear setbacks, height, stories, principal-dwelling minimum, permission (by right, special exception, not permitted), citation |
+| `floorAreaRules` | Size cap as a percentage of the house, optional hard cap, basis, which unit types it binds |
+| `accessoryBuilding` | Footprint cap (fixed and as a share of the required rear yard), stories, permanent-access routes |
+| `fireSuppression`, `parking` | Sprinkler triggers and cost range; spaces required and transit exemption |
+| `licensingAndSequence` | Ordered agency steps with waits, fees and when each applies; owner occupancy; per-owner cap |
+| `affordabilityWaiver`, `municipalCarveOuts` | Fee waiver for income-restricted units; towns that run their own rules |
+| `extensions` | Jurisdiction-only data (the Montgomery County benchmark block lives here) |
+
+`POST /api/analyze` takes `jurisdictionId`. Montgomery County keeps its benchmark engine (`runDeterministicChecks`, with document extraction and optional Gemini enrichment). Any other jurisdiction runs the generic engine, `runGenericEngine` in `src/lib/engine/generic.ts`, which evaluates permission, access, owner occupancy, principal-dwelling size, floor area, accessory footprint, height, lot coverage, setbacks, lot size, parking and sprinklers from the ruleset alone:
+
+```json
+{
+  "jurisdictionId": "dc-washington",
+  "genericInputs": { "zone": "R-2", "aduType": "DETACHED", "aduSqFt": 880, "houseSqFt": 1800, "lotSqFt": 3000, "lotWidthFt": 25, "houseForm": "SEMI_DETACHED", "accessoryStories": 2, "accessoryHeightFt": 21, "access": "ALLEY_15FT_300FT", "ownerOccupied": true, "accessoryBuildingExisting": false, "willRent": true }
+}
+```
+
+Both engines return an `audit` block that the print sheet renders.
+
+### Washington, D.C. notes
+
+The D.C. ruleset was read from the official Zoning Regulations of 2016 text. Points that differ from commonly repeated summaries:
+
+- The 2016 regulations were renumbered in 2023: development standards are in Subtitle D §§ 202, 203, 207, 208 and 210, and accessory apartments in Subtitle U § 253. Older guides cite D-302/304/306.
+- Lot occupancy is 40% in R-1B, R-2 and R-3. The 60% figure applies only to R-3 row houses and to RF-1.
+- Required rear yards are 25 ft in R-1 zones and 20 ft in R-2, R-3 and RF-1.
+- The 450 sq ft figure is the accessory **building** footprint allowance in D § 5003.1 (the greater of 30% of the required rear yard or 450 sq ft), not a floor-area minimum. An apartment inside the house is capped at 35% of the house's gross floor area (U § 253.7(b)), and the house must be at least 2,000 sq ft (R-1) or 1,200 sq ft (R-2, R-3).
+- Accessory buildings are limited to 22 ft and 2 stories (D § 5002.1).
+- Accessory apartments are not allowed in RF zones (E § 201). RF-1 allows a second principal unit (a flat) instead, and a unit in an accessory building only by special exception unless the building existed on January 1, 2013.
+- Owner occupancy (U § 253.5) cannot be waived.
+- The Board of Zoning Adjustment special exception fee is $325. The regulations set no DOB or DLCP fees or processing times, so the sheet says "set by the agency". Four entries are listed under `verification.unverified`: the certificate-of-occupancy step, the licensing agency's name after the 2022 reorganisation, the agency fees and processing times, and the absence of an ADU-specific sprinkler rule.
+
+## Variance rulings archive
+
+`src/data/precedents/md-montgomery-county.json` (served at `/data/precedents/md-montgomery-county.json`; the old `/data/moco-variance-precedents.json` path serves the same file) is written by `scripts/ingest_ocr_rulings.py`. Each record has `caseNumber`, `decisionDate`, `jurisdictionId`, `zone`, `outcome` (`Approved`, `Approved with Conditions`, `Denied`, `Dismissed`), `bottleneckTags` (`Setback`, `Lot Coverage`, `Septic`, `Well`, `Height`, `Licensing`), `summary`, `verbatimHolding`, the PDF link and `ocrMetadata` (`sourcePdfName`, `pageCount`, `charCountBeforeOcr`, `ocrEngine`, `verifiedByHuman`).
+
+- 75 machine-extracted rulings: 66 approved with conditions, 7 denied, 2 dismissed. 3 documents were rejected by the extractor and left out.
+- `ocrEngine` records what actually ran: Tesseract 5.3.4 on a CPU for the scans, and the PDF's own text layer for the rest. Marker was not used for this archive.
+- `verifiedByHuman` is `false` on every record. The toggle reads "OCR-Extracted Rulings" vs "All" for that reason.
+- `SAMPLE-01` to `SAMPLE-06` are templates (`template-awaiting-ocr`) with no holding, kept so "Load Similar Scenario" can fill the workbench. The validators reject a template that claims a Board case number or decision date.
+
+The audit sheet attaches up to three real rulings for the flagged rules, preferring the same zone, then rulings that mention an ADU, then the most recent. Rulings are context, not precedent: the Board decides each variance on its own facts under § 59.7.3.2. The full pipeline is in [README_OCR.md](README_OCR.md).
 
 ## Interface and motion
 
@@ -150,16 +207,20 @@ The DHCA fee is the dataset's statutory figure. The DPS, WSSC and savings figure
 ## Architecture
 
 ```
-data/
-  moco-adu-rules.json          The open dataset (single source of truth)
-  moco-variance-precedents.json  Illustrative Board of Appeals variance sample (6 cases)
+scripts/
+  ocr_pdfs.sh                  CPU OCR (pdftotext / Tesseract) with provenance sidecars
+  ingest_ocr_rulings.py        OCR text -> validated precedents JSON (see README_OCR.md)
 src/
+  data/rulesets/               md-montgomery-county.json, dc-washington.json
+  data/precedents/             md-montgomery-county.json (75 rulings + 6 templates)
+  types/ruleset.ts, precedent.ts
   app/
     page.tsx                   Landing page + workbench (server component)
     api/extract-pdf/route.ts   PDF text extraction (pdf-parse) or built-in sample text
     api/analyze/route.ts       Deterministic engine, then optional Gemini enrichment
-    data/moco-adu-rules.json/  Serves the dataset as a static file at /data/moco-adu-rules.json
-    data/moco-variance-precedents.json/  Serves the precedents sample the same way
+    data/rulesets/*/, data/precedents/*/, schemas/ruleset.schema.json/  Static JSON routes
+    data/moco-adu-rules.json/  The Montgomery County benchmark block, at its original URL
+    data/moco-variance-precedents.json/  The precedents file, at its original URL
   lib/
     deterministicEngine.ts     runDeterministicChecks(): rules -> AnalysisReport
     rules.ts                   Typed import of the dataset (schema checked at build time)
@@ -169,13 +230,19 @@ src/
     report.ts                  Markdown export for the report and checklist
     softCosts.ts               Formatting for the soft-cost strip and Markdown
     scenario.ts                URL query <-> workbench scenario (shareable links)
-    precedents.ts              Typed, validated import of the precedents sample
+    precedents.ts              Validated precedents, matching for the audit sheet, OCR telemetry
+    rulesets.ts, rulesetSchema.ts, rulesetTemplate.ts   Ruleset loading, JSON Schema + validator, template
+    engine/generic.ts          runGenericEngine(): any unified ruleset -> rule rows, verdict, sequence
+    audit.ts, auditServer.ts   Audit sheet data, built on the server for both engines
     types.ts                   AnalysisReport and input types
   components/                  Client components (framer-motion lives only here)
     Workbench.tsx              Document picker, project form, site plan, results
     SimpleGuide.tsx            The Simple Guide tab (loaded on demand)
     ResultsReport.tsx          Verdict, soft-cost strip, audit, traps, checklist, copy/share
-    VariancePrecedents.tsx     Filterable precedents sample with "Load Similar Scenario"
+    VariancePrecedents.tsx     Rulings archive: provenance badges, OCR-Extracted / All toggle, filters
+    GenericWorkbench.tsx, GenericResults.tsx   Form and results for generic-engine jurisdictions
+    AuditSheet.tsx             Export button and the printed audit sheet
+    SchemaSpecDrawer.tsx, SchemaValidator.tsx  "Add a city" drawer and in-browser validator
     ModeTabs.tsx, ModeViews.tsx, ModeContext.tsx   Tab state and view switching
 ```
 
@@ -229,9 +296,9 @@ export interface AnalysisReport {
 }
 ```
 
-## The ZTA 26-06 dataset schema
+## The ZTA 26-06 benchmark block
 
-`data/moco-adu-rules.json` is meant to be read by people as well as code. Top-level keys:
+The Montgomery County benchmark engine reads `extensions.mocoBenchmark` in `src/data/rulesets/md-montgomery-county.json` (also served on its own at `/data/moco-adu-rules.json`). `src/lib/rules.ts` checks at build time that the unified fields of the file agree with this block. It is meant to be read by people as well as code. Top-level keys:
 
 | Key | What it holds |
 | --- | --- |
@@ -256,7 +323,7 @@ export interface AnalysisReport {
 
 Every rule carries a `ruleId` that appears in the report, so any line of a verdict can be traced to the JSON. `src/lib/rules.ts` checks the file against a TypeScript schema with `satisfies`, so an edit that breaks the shape fails `npm run build`.
 
-To add a jurisdiction, copy the file, change the values and stamp, and add an engine module that reads it.
+To add a jurisdiction, write a unified ruleset instead (see [Multi-jurisdiction rulesets](#multi-jurisdiction-rulesets)); the generic engine needs no new code.
 
 ## The local OCR compute bottleneck
 
@@ -266,7 +333,7 @@ PermitClear handles it in three stages:
 
 1. **Text-layer extraction** on the serverless function (`pdf-parse`), fast and cheap.
 2. **Character gate:** under 100 selectable characters sets `needsLocalOCR: true`. The UI explains the bottleneck, the engine still runs on the structured inputs, and Gemini is skipped because there is no text to read.
-3. **Local OCR:** layout-aware OCR models such as [Marker](https://github.com/VikParuchuri/marker) and [Surya](https://github.com/VikParuchuri/surya) turn scans into text. Batch-indexing the county's variance archive (thousands of pages) needs a high-VRAM GPU workstation with about 64 GB of RAM. That does not fit in a serverless function (no GPU, limited memory and execution time), so this stage runs offline and its output feeds back into the open dataset.
+3. **Offline OCR:** layout-aware OCR models such as [Marker](https://github.com/VikParuchuri/marker) and [Surya](https://github.com/VikParuchuri/surya) turn scans into text. (The bundled rulings archive was produced with Tesseract on a CPU; see [README_OCR.md](README_OCR.md).) Batch-indexing the county's variance archive (thousands of pages) needs a high-VRAM GPU workstation with about 64 GB of RAM. That does not fit in a serverless function (no GPU, limited memory and execution time), so this stage runs offline and its output feeds back into the open dataset.
 
 The landing page compares the three places this could run:
 

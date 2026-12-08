@@ -1,0 +1,213 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.0.0",
+  "jurisdictionId": "dc-washington",
+  "jurisdictionName": "Washington, D.C.",
+  "state": "DC",
+  "rulesetVersion": "2026.12.08-r1",
+  "ordinance": {
+    "code": "11 DCMR, Zoning Regulations of 2016 (Subtitles A, C, D, E, U, Y), unofficial compilation exported October 1, 2025",
+    "enactedDate": "2016-03-04",
+    "effectiveDate": "2016-09-06",
+    "lastReviewed": "2026-12-08",
+    "sourceUrls": [
+      "https://dcoz.dc.gov/page/zoning-regulations-2016-unofficial-version",
+      "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/page_content/attachments/ZR16_unoff_export_10012025.pdf"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Every zone figure, the accessory apartment conditions and the BZA filing fee were read in the Office of Zoning's unofficial compilation of 11 DCMR exported October 1, 2025 (1,159 pages). The unofficial compilation is not the legal text; the D.C. Register and the official DCMR control.",
+      "Section numbers follow the compilation as amended by Z.C. Order 18-16/19-27-19-27B (70 DCR 11297, August 25, 2023): lot dimensions D § 202, height D § 203, rear yard D § 207, side yard D § 208, lot occupancy D § 210. Older guides cite the pre-2023 numbers (D § 302, 304, 306).",
+      "Accessory apartments are allowed in R zones under Subtitle U § 253. They are not allowed in RF zones (Subtitle E § 201). In RF-1 the second unit is a second principal dwelling unit (a flat), allowed by right under Subtitle U § 301.1(b).",
+      "The 450 sq ft figure is the accessory building footprint allowance in Subtitle D § 5003.1 (the greater of 30% of the required rear yard or 450 sq ft). It is not a floor area allowance for the apartment. An apartment inside the house is capped at 35% of the house's gross floor area by Subtitle U § 253.7(b); an apartment in an accessory building has no percentage cap.",
+      "Lot occupancy is 40% for detached and semi-detached houses in R-1B, R-2 and R-3; 60% applies only to single household row buildings in R-3 (Subtitle D § 210.1) and to single household dwellings and flats in RF-1 (Subtitle E § 210.1).",
+      "Subtitle U § 253.13 still names the Department of Consumer and Regulatory Affairs. DCRA was split on October 1, 2022: building permits and certificates of occupancy moved to the Department of Buildings (DOB), business licensing to the Department of Licensing and Consumer Protection (DLCP)."
+    ],
+    "unverified": [
+      {
+        "path": "licensingAndSequence.steps.2",
+        "reason": "Subtitle A § 302.2(b) exempts a single dwelling unit from the certificate of occupancy requirement; whether DOB requires one for a house with an accessory apartment was not confirmed in DOB guidance."
+      },
+      {
+        "path": "licensingAndSequence.steps.3.agency",
+        "reason": "The agency name reflects the 2022 DCRA reorganization, not the regulation text, which still says DCRA."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "No DOB or DLCP fee or review time is compiled; the regulations do not set them."
+      },
+      {
+        "path": "fireSuppression",
+        "reason": "Sprinkler requirements come from the D.C. Construction Codes (12 DCMR), which were not read for this ruleset."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "Apartment inside the house",
+    "DETACHED": "Apartment in an accessory building"
+  },
+  "zones": {
+    "R-1B": {
+      "label": "R-1B Residential House (detached houses, moderate lots)",
+      "minLotSqFt": 5000,
+      "maxLotCoveragePct": 40,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 25,
+      "maxHeightFt": 22,
+      "maxStories": 2,
+      "minPrincipalGfaSqFt": 2000,
+      "minPrincipalGfaCitation": "11-U DCMR § 253.7(a) (R-1 zones)",
+      "permission": {
+        "inDwelling": "BY_RIGHT",
+        "accessoryBuilding": "BY_RIGHT",
+        "citation": "11-U DCMR § 253.1, § 253.2; § 253.8 for an accessory building",
+        "note": "In an accessory building, by right only with permanent access under § 253.8(c); otherwise a BZA special exception (§ 253.3). R-1B/GT is a special exception in both placements (§ 253.4)."
+      },
+      "citation": "11-D DCMR § 202.1 (lot area, new lots), § 210.1 (lot occupancy), § 207.1 (rear yard, R-1), § 208.2 (side yards), § 5002.1 (accessory height)",
+      "note": "The minimum lot area governs the creation of new lots (D § 202.1). The 2,000 sq ft minimum house size is the R-1 row of U § 253.7(a)."
+    },
+    "R-2": {
+      "label": "R-2 Residential House (detached and semi-detached)",
+      "minLotSqFt": 3000,
+      "maxLotCoveragePct": 40,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 20,
+      "maxHeightFt": 22,
+      "maxStories": 2,
+      "minPrincipalGfaSqFt": 1200,
+      "minPrincipalGfaCitation": "11-U DCMR § 253.7(a) (R-2 and R-3 zones)",
+      "permission": {
+        "inDwelling": "BY_RIGHT",
+        "accessoryBuilding": "BY_RIGHT",
+        "citation": "11-U DCMR § 253.1, § 253.2; § 253.8 for an accessory building",
+        "note": "In an accessory building, by right only with permanent access under § 253.8(c); otherwise a BZA special exception (§ 253.3)."
+      },
+      "citation": "11-D DCMR § 202.1 (lot area: 3,000 semi-detached / 4,000 other, new lots), § 210.1 (lot occupancy), § 207.1 (rear yard), § 208.2–208.3 (side yards), § 5002.1 (accessory height)",
+      "note": "Minimum lot area is 3,000 sq ft for a semi-detached house and 4,000 sq ft for other structures, for new lots (D § 202.1)."
+    },
+    "R-3": {
+      "label": "R-3 Residential House (row houses)",
+      "minLotSqFt": 2000,
+      "maxLotCoveragePct": 40,
+      "rowHouseCoveragePct": 60,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 20,
+      "maxHeightFt": 22,
+      "maxStories": 2,
+      "minPrincipalGfaSqFt": 1200,
+      "minPrincipalGfaCitation": "11-U DCMR § 253.7(a) (R-2 and R-3 zones)",
+      "permission": {
+        "inDwelling": "BY_RIGHT",
+        "accessoryBuilding": "BY_RIGHT",
+        "citation": "11-U DCMR § 253.1, § 253.2; § 253.8 for an accessory building",
+        "note": "In an accessory building, by right only with permanent access under § 253.8(c); otherwise a BZA special exception (§ 253.3). R-3/GT is a special exception in both placements (§ 253.4). In R-3 a second entrance may face the street if it is below the main level (§ 253.7(d))."
+      },
+      "citation": "11-D DCMR § 202.1 (lot area: 2,000 row / 3,000 semi-detached / 4,000 other, new lots), § 210.1 (lot occupancy: 60% row, 40% other), § 207.1 (rear yard), § 208 (side yards; none for row buildings), § 5002.1 (accessory height)",
+      "note": "Minimum lot area for new lots is 2,000 sq ft for a row house, 3,000 semi-detached and 4,000 other (D § 202.1). Side setback 8 ft applies to detached buildings; row buildings need none (D § 208.5)."
+    },
+    "RF-1": {
+      "label": "RF-1 Residential Flat (row houses, up to two principal units)",
+      "minLotSqFt": 1800,
+      "maxLotCoveragePct": 60,
+      "sideSetbackFt": 0,
+      "rearSetbackFt": 20,
+      "maxHeightFt": 22,
+      "maxStories": 2,
+      "permission": {
+        "inDwelling": "BY_RIGHT",
+        "accessoryBuilding": "SPECIAL_EXCEPTION",
+        "accessoryBuildingByRightIfBuiltBefore": "2013-01-01",
+        "secondUnitIsPrincipal": true,
+        "citation": "11-E DCMR § 201 (accessory apartments not permitted in RF zones; two principal units in RF-1); 11-U DCMR § 301.1(b)–(g)",
+        "note": "Accessory apartments are not permitted in RF zones. The second unit is a second principal dwelling unit (a flat), by right inside the house. A unit in an accessory building is by right only if the building existed on January 1, 2013, has permanent access and is not expanded (U § 301.1(c)); a new or expanded accessory building needs a BZA special exception (U § 301.1(c)(2), (g))."
+      },
+      "citation": "11-E DCMR § 202.1 (lot area: 1,800 row / 3,000 semi-detached / 4,000 other, new lots), § 210.1 (lot occupancy 60%), § 207.1 (rear yard), § 208 (side yards), § 5002.1 (accessory height 22 ft, 2 stories)",
+      "note": "Minimum lot area for new lots is 1,800 sq ft for a row house (E § 202.1). An accessory building in a side yard must be 7.5 ft from the centerline of any alley (E § 5005.1); no side lot line setback is set."
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 35,
+    "hardCapSqFt": null,
+    "basis": "WHOLE_HOUSE",
+    "appliesTo": ["ATTACHED"],
+    "citation": "11-U DCMR § 253.7(b)"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": 450,
+    "maxFootprintPctOfRequiredRearYard": 30,
+    "maxStories": 2,
+    "permanentAccess": {
+      "options": [
+        { "id": "PASSAGE_8FT", "label": "Open-to-sky passage at least 8 ft wide to a public street" },
+        { "id": "ALLEY_24FT", "label": "Improved public alley at least 24 ft wide connecting to a street" },
+        { "id": "ALLEY_15FT_300FT", "label": "Improved alley at least 15 ft wide, building within 300 ft of a street" }
+      ],
+      "otherwise": "SPECIAL_EXCEPTION",
+      "citation": "11-U DCMR § 253.8(c), § 253.3; § 301.1(c)(4) in RF zones"
+    },
+    "citation": "11-D DCMR § 5003.1 and 11-E DCMR § 5003.1 (building area), § 5002.1 (height), § 5004.1 (outside the required rear yard, 7.5 ft from alley centerline)"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "aduSpacesRequired": 0,
+    "transitExemptRadiusMiles": null,
+    "transitLabel": "Not applicable: residential parking is 1 space per principal dwelling, and the transit reduction in C § 702.1 does not apply in R or RF zones",
+    "citation": "11-C DCMR § 701.5 (1 per principal dwelling; flat 1 per 2 units), § 702.1"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Board of Zoning Adjustment (Office of Zoning)",
+        "action": "File a special exception application (only if a condition of U § 253, or U § 301.1(c) in RF-1, is not met)",
+        "feeUsd": 325,
+        "when": "ZONING_RELIEF",
+        "citation": "11-Y DCMR § 1600.1(b)(1); 11-U DCMR § 253.3, § 253.10",
+        "note": "The Board may modify or waive at most two of the § 253 requirements and may never waive owner occupancy in an R zone (§ 253.10). Modifying more than two is a variance (§ 253.12)."
+      },
+      {
+        "order": 2,
+        "agency": "Department of Buildings (DOB)",
+        "action": "Apply for the building permit; the Zoning Administrator reviews it against Subtitles D/E and U",
+        "when": "ALWAYS",
+        "citation": "11-A DCMR § 301"
+      },
+      {
+        "order": 3,
+        "agency": "Department of Buildings (DOB)",
+        "action": "Obtain a certificate of occupancy for the two-unit use once the work is complete",
+        "when": "ALWAYS",
+        "citation": "11-A DCMR § 302.1, § 302.4",
+        "note": "A § 302.2(b) exempts a single dwelling unit; ask DOB whether it requires a certificate for the house with its accessory apartment."
+      },
+      {
+        "order": 4,
+        "agency": "Department of Licensing and Consumer Protection (DLCP)",
+        "action": "Obtain a Residential Rental Basic Business License and pass the housing code inspection before renting",
+        "when": "RENTAL",
+        "citation": "11-U DCMR § 253.13"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyWaivable": false,
+    "ownerOccupancyCitation": "11-U DCMR § 253.5; not waivable in any R zone under § 253.10(a)",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [],
+  "disclaimer": "Compiled from the Office of Zoning's unofficial compilation of 11 DCMR. It is a pre-filing screen, not a zoning determination: the Zoning Administrator at DOB decides by-right questions and the Board of Zoning Adjustment decides relief. Historic districts, the GT overlays and lot-specific orders are not modeled.",
+  "extensions": {
+    "dcAccessoryApartment": {
+      "maxOccupants": 3,
+      "maxOccupantsCitation": "11-U DCMR § 253.6",
+      "noRoofDeck": true,
+      "noRoofDeckCitation": "11-U DCMR § 253.8(e); § 301.1(d) in RF zones",
+      "streetFacingEntrance": "Not allowed on a street-facing wall, except below the main level in R-3 zones",
+      "streetFacingEntranceCitation": "11-U DCMR § 253.7(c)–(d)",
+      "alleyCenterlineSetbackFt": 7.5,
+      "alleyCenterlineSetbackCitation": "11-D DCMR § 5004.1(b); 11-E DCMR § 5004.1(b)"
+    }
+  }
+}

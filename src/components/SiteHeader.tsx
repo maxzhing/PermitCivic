@@ -37,7 +37,7 @@ export function SiteHeader({ ordinancePill }: { ordinancePill: string }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-16">
+      <header data-print="hide" className="sticky top-0 z-40 h-16">
         {/* Glass layer: only its opacity animates, so the transition stays on the compositor. */}
         <div
           aria-hidden

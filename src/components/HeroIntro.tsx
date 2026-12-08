@@ -6,7 +6,7 @@ import { MODE_ANCHOR_ID } from "./ModeContext";
 import { ModeTabs } from "./ModeTabs";
 import { ModeViews } from "./ModeViews";
 
-/** The one orchestrated page-load moment: eyebrow, headline, subtitle, then the view tabs and workbench. */
+/** The one orchestrated page-load moment: eyebrow, headline, subtitle, then the view tabs and the workbench directly below. */
 export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
   return (
     <>
@@ -15,18 +15,17 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0, ease: EASE_OUT }}
-          className="inline-flex items-center gap-2 rounded-full border border-hairline bg-card/80 px-3 py-1 text-[12.5px] text-ink-2"
+          className="inline-flex items-center rounded-full border border-hairline bg-card/80 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2 sm:text-[11.5px]"
         >
-          <span className="font-mono text-[11.5px] text-muted">MD</span>
-          Montgomery County accessory dwelling units, after October 5, 2026
+          OPEN ZONING COMPILER • DETERMINISTIC CIVIC INFRASTRUCTURE
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT }}
-          className="mt-5 text-[clamp(2.2rem,5.4vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-balance"
+          className="mt-5 text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance"
         >
-          Find out if your ADU clears county rules before you hire an architect.
+          Municipal permitting rules are locked in scanned PDFs. We compile them into deterministic code.
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -34,9 +33,9 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           transition={{ duration: 0.48, delay: 0.16, ease: EASE_OUT }}
           className="mt-5 max-w-[64ch] text-[17px] leading-relaxed text-ink-2"
         >
-          PermitClear checks a backyard cottage, basement apartment or garage conversion against the open ZTA 26-06 ruleset:
-          size, lot coverage, setbacks, sprinklers, parking and the order your filings must go in. Every finding cites the code
-          section it comes from.
+          General AI chatbots hallucinate repealed housing caps and miss filing sequences. PermitClear pairs open, ordinance-stamped
+          JSON rulesets with a local GPU OCR pipeline to turn zoning codes and scanned variance rulings into cited pre-architect
+          audits. Live benchmark: Montgomery County, MD (ZTA 26-06 &amp; Bill 41-26) + Washington, D.C.
         </motion.p>
       </div>
       <motion.div

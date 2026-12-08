@@ -22,7 +22,7 @@ import {
 /**
  * Deterministic ADU rule engine for Montgomery County.
  *
- * Every number it reports comes from data/moco-adu-rules.json, so a reviewer can
+ * Every number it reports comes from src/data/rulesets/md-montgomery-county.json (extensions.mocoBenchmark), so a reviewer can
  * audit a verdict line by line against the dataset. The optional Gemini step may
  * rewrite the prose around these results, but never the flags, fees or verdict.
  */

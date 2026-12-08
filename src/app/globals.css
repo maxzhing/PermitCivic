@@ -69,3 +69,189 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pre-Filing Zoning & Sequence Audit Sheet ------------------------------------------------
+   The sheet lives in #audit-print-root, a direct child of <body>. On screen it is hidden; in
+   print it is the only thing on the page, so navigation, footer and the interactive report
+   never print. Without a sheet mounted, print still drops the header and footer. */
+#audit-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.6in 0.55in;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body:has(#audit-print-root) > *:not(#audit-print-root) {
+    display: none !important;
+  }
+  #audit-print-root {
+    display: block;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+}
+
+.audit-sheet {
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: #0f172a;
+  font-size: 10pt;
+  line-height: 1.4;
+}
+.audit-sheet h1 {
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2pt 0 0;
+}
+.audit-sheet h2 {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 14pt 0 5pt;
+  padding-bottom: 3pt;
+  border-bottom: 1px solid #0f172a;
+  break-after: avoid;
+}
+.audit-sheet section {
+  break-inside: auto;
+}
+.audit-kicker,
+.audit-label {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin: 0;
+}
+.audit-sub {
+  margin: 2pt 0 0;
+  font-size: 11pt;
+}
+.audit-head {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16pt;
+  padding-bottom: 8pt;
+  border-bottom: 2px solid #0f172a;
+}
+.audit-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1pt 8pt;
+  font-size: 8.5pt;
+  margin: 0;
+}
+.audit-meta dt {
+  color: #475569;
+}
+.audit-meta dd {
+  margin: 0;
+  word-break: break-word;
+}
+.audit-verdict {
+  margin-top: 10pt;
+  padding: 8pt 10pt;
+  border: 1.5px solid #0f172a;
+  break-inside: avoid;
+}
+.audit-verdict p {
+  margin: 3pt 0 0;
+}
+.audit-verdict-text {
+  font-size: 14pt;
+  font-weight: 700;
+}
+.audit-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4pt 12pt;
+  margin: 0;
+}
+.audit-inputs dt {
+  font-size: 8pt;
+  color: #475569;
+}
+.audit-inputs dd {
+  margin: 0;
+}
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+.audit-table th,
+.audit-table td {
+  border: 1px solid #cbd5e1;
+  padding: 3pt 4pt;
+  text-align: left;
+  vertical-align: top;
+}
+.audit-table thead th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+.audit-table tr {
+  break-inside: avoid;
+}
+.audit-mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+.audit-cite {
+  font-size: 7.5pt;
+  color: #334155;
+}
+.audit-status {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.audit-pass {
+  color: #047857;
+}
+.audit-warn {
+  color: #b45309;
+}
+.audit-block {
+  color: #be123c;
+}
+.audit-small {
+  font-size: 8pt;
+  color: #475569;
+}
+.audit-precedents {
+  margin: 0;
+  padding-left: 14pt;
+}
+.audit-precedents li {
+  margin-bottom: 7pt;
+  break-inside: avoid;
+}
+.audit-precedents p {
+  margin: 1pt 0;
+}
+.audit-precedents blockquote {
+  margin: 3pt 0;
+  padding-left: 7pt;
+  border-left: 2px solid #94a3b8;
+  font-style: italic;
+}
+.audit-case {
+  font-weight: 600;
+}
+.audit-list {
+  margin: 0;
+  padding-left: 14pt;
+}
+.audit-disclaimer {
+  margin-top: 14pt;
+  padding-top: 6pt;
+  border-top: 1px solid #94a3b8;
+  font-size: 8pt;
+  color: #334155;
+}
