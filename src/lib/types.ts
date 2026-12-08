@@ -5,7 +5,8 @@ export type Municipality = "UNINCORPORATED" | "ROCKVILLE" | "GAITHERSBURG" | "TA
 export type ZoneId = "R-40" | "R-60" | "R-90" | "R-200" | "RE-1" | "RE-2" | "RE-2C";
 export type AduType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
 export type RuleStatus = "PASS" | "WARNING" | "BLOCKER";
-export type Agency = "DHCA" | "DPS" | "WSSC" | "Municipality";
+/** Agency badge on a checklist step: DHCA, DPS, WSSC, Municipality in Montgomery County; any short name elsewhere. */
+export type Agency = string;
 
 export type Verdict =
   | "LIKELY ALLOWED"
@@ -71,17 +72,23 @@ export interface AnalysisReport {
 }
 
 export interface FeeLine {
-  agency: "DHCA" | "DPS" | "WSSC" | "Municipality";
+  agency: Agency;
   label: string;
   /** null when another body sets the fee and the dataset has no figure for it. */
   usd: number | null;
   /** Typical figure rather than a published fee. */
   approximate: boolean;
   waived: boolean;
+  /** How to show a line with no figure. Defaults to "<label> (city fee)". */
+  unknownText?: string;
 }
 
 export interface SoftCostSummary {
   filingFees: {
+    /** Strip heading. Defaults to "County & utility filing fees". */
+    title?: string;
+    /** Shown when totalUsd is null. Defaults to "Set by the city". */
+    unsetValue?: string;
     lines: FeeLine[];
     /** Sum of the known, non-waived lines; null when no county figure applies (full carve-out). */
     totalUsd: number | null;
@@ -89,19 +96,22 @@ export interface SoftCostSummary {
     note: string;
   };
   hardware: {
+    /** Shown when the range is null. Defaults to "Set by city code". */
+    unsetValue?: string;
     /** null when city code, not the county, decides (full carve-out). */
     lowUsd: number | null;
     highUsd: number | null;
     label: string;
     note: string;
   };
+  /** null when the ruleset carries no design-revision estimate. */
   savings: {
     lowUsd: number;
     highUsd: number;
     /** Design-stage rules this run flagged (WARNING or BLOCKER). */
     caughtRuleIds: string[];
     note: string;
-  };
+  } | null;
 }
 
 /** What the engine knows about the source document, for the confidence score. */
@@ -127,6 +137,31 @@ export interface AnalysisResponse extends AnalysisReport {
 
 /** /api/analyze response for jurisdictions on the generic engine. */
 export type GenericAnalysisResponse = GenericReport & { analysisMode: "GENERIC_ENGINE"; audit: AuditData };
+
+/**
+ * What the results report renders. Both engines map to it (src/lib/reportView.ts), so every
+ * jurisdiction gets the same verdict card, confidence score, cost strip, traps, checklist,
+ * questions and exports.
+ */
+export interface ReportView extends AnalysisReport {
+  analysisMode: AnalysisMode | "GENERIC_ENGINE";
+  modeReason?: string;
+  geminiModel?: string;
+  jurisdictionName: string;
+  /** Note under the verdict when it is LIKELY ALLOWED, e.g. "Fits the county rules as proposed". */
+  allowedNote: string;
+  dataset: { datasetVersion: string; ordinance: string; effectiveDate: string };
+  /** Markdown header lines describing the project. */
+  projectLines: string[];
+  documentTitle: string | null;
+  /** File-name part for the checklist download, e.g. "r-60-detached". */
+  fileSlug: string;
+  generatedAt: string;
+  audit: AuditData;
+  /** Ruleset values not verified against the primary text. */
+  unverified: { path: string; reason: string }[];
+  disclaimer: string | null;
+}
 
 export interface ExtractResult {
   text: string;

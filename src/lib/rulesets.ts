@@ -1,17 +1,18 @@
-import dcJson from "@/data/rulesets/dc-washington.json";
-import mocoJson from "@/data/rulesets/md-montgomery-county.json";
+import { RULESET_FILES } from "@/data/rulesets";
 import type { Ruleset, StructureType } from "@/types/ruleset";
 import { validateAgainstSchema } from "./rulesetSchema";
 import { RULESET_TEMPLATE } from "./rulesetTemplate";
 
 /**
- * The bundled jurisdiction rulesets. Each file is validated against the JSON Schema when this
- * module loads, so a malformed ruleset fails `npm run build` (the home page imports it during
- * static generation) instead of reaching a user.
+ * The bundled jurisdiction rulesets, from the registry in src/data/rulesets/index.ts. Each file is
+ * validated against the JSON Schema when this module loads, so a malformed ruleset fails
+ * `npm run build` (the home page imports it during static generation) instead of reaching a user.
  */
-export const JURISDICTION_IDS = ["md-montgomery-county", "dc-washington"] as const;
-export type JurisdictionId = (typeof JURISDICTION_IDS)[number];
-export const DEFAULT_JURISDICTION: JurisdictionId = "md-montgomery-county";
+export type JurisdictionId = string;
+
+/** Montgomery County runs its own benchmark engine; every other id runs the generic engine. */
+export const BENCHMARK_JURISDICTION = "md-montgomery-county";
+export const DEFAULT_JURISDICTION: JurisdictionId = BENCHMARK_JURISDICTION;
 
 function load(raw: unknown, file: string): Ruleset {
   const issues = validateAgainstSchema(raw);
@@ -26,23 +27,46 @@ function load(raw: unknown, file: string): Ruleset {
   for (const t of r.floorAreaRules.appliesTo) {
     if (!(t in r.structureTypes)) throw new Error(`${file}: floorAreaRules.appliesTo names ${t}, which structureTypes does not offer`);
   }
+  const accessIds = new Set(["NONE", ...(r.accessoryBuilding?.permanentAccess?.options.map((o) => o.id) ?? [])]);
+  for (const p of r.presets ?? []) {
+    if (!(p.zone in r.zones)) throw new Error(`${file}: preset "${p.label}" names zone ${p.zone}, which zones does not define`);
+    if (!(p.aduType in r.structureTypes)) throw new Error(`${file}: preset "${p.label}" uses ${p.aduType}, which structureTypes does not offer`);
+    if (!accessIds.has(p.access)) throw new Error(`${file}: preset "${p.label}" names access ${p.access}, which is not a permanentAccess option`);
+  }
   return r;
 }
 
-export const RULESETS: Record<JurisdictionId, Ruleset> = {
-  "md-montgomery-county": load(mocoJson, "src/data/rulesets/md-montgomery-county.json"),
-  "dc-washington": load(dcJson, "src/data/rulesets/dc-washington.json"),
-};
+const loaded = RULESET_FILES.map(({ file, data }) => {
+  const r = load(data, `src/data/rulesets/${file}`);
+  if (`${r.jurisdictionId}.json` !== file) throw new Error(`src/data/rulesets/${file}: jurisdictionId must match the file name (${r.jurisdictionId}.json)`);
+  return r;
+});
 
-// The template offered in the "add a city" drawer must itself pass, so it is checked the same way.
-load(RULESET_TEMPLATE, "src/lib/rulesetTemplate.ts");
+export const RULESETS: Record<JurisdictionId, Ruleset> = Object.fromEntries(loaded.map((r) => [r.jurisdictionId, r]));
+export const JURISDICTION_IDS: readonly JurisdictionId[] = loaded.map((r) => r.jurisdictionId);
+if (!JURISDICTION_IDS.includes(BENCHMARK_JURISDICTION)) throw new Error(`The ${BENCHMARK_JURISDICTION} benchmark ruleset is missing from src/data/rulesets/index.ts`);
+
+// The template offered by the scaffold script and the schema drawer must itself pass.
+load(RULESET_TEMPLATE, "src/data/ruleset-template.json");
+
+/** The ruleset for an id; throws for an id that is not registered. */
+export function rulesetFor(id: JurisdictionId): Ruleset {
+  const r = RULESETS[id];
+  if (!r) throw new Error(`No ruleset registered for ${id}`);
+  return r;
+}
 
 export function isJurisdictionId(v: string): v is JurisdictionId {
-  return (JURISDICTION_IDS as readonly string[]).includes(v);
+  return JURISDICTION_IDS.includes(v);
 }
 
 export function structureTypesOf(r: Ruleset): StructureType[] {
   return (["DETACHED", "ATTACHED", "GARAGE_CONVERSION"] as const).filter((t) => r.structureTypes[t]);
+}
+
+/** Short stamp for the header pill and the switcher. */
+export function shortLabelOf(r: Ruleset): string {
+  return r.shortLabel ?? `${r.ordinance.code.split(/[,;(]/)[0]!.trim()} • ${r.ordinance.effectiveDate.slice(0, 4)}`;
 }
 
 /** Counts used by the live telemetry strip: every value is read from the bundled files. */

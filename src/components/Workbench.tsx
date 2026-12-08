@@ -20,6 +20,7 @@ import { SitePlan } from "./SitePlan";
 import { AnalysisStepper } from "./AnalysisStepper";
 import { OcrBanner } from "./OcrBanner";
 import { ResultsReport } from "./ResultsReport";
+import { mocoReportView } from "@/lib/reportView";
 import { useMode } from "./ModeContext";
 import { GenericWorkbench, type GenericRulesetView } from "./GenericWorkbench";
 import { SchemaSpecDrawer } from "./SchemaSpecDrawer";
@@ -637,7 +638,7 @@ function MocoWorkbench({
             {runError}
           </div>
         ) : null}
-        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={report} getShareUrl={getShareUrl} /> : null}
+        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={mocoReportView(report)} getShareUrl={getShareUrl} /> : null}
         {phase === "idle" ? (
           <div className="rounded-2xl border border-dashed border-[#CBD5E1] px-6 py-10 text-center">
             {fromLink ? (
@@ -660,10 +661,10 @@ function MocoWorkbench({
 
 const MOCO_ID = "md-montgomery-county";
 
-interface JurisdictionOption {
+export interface JurisdictionOption {
   id: string;
   label: string;
-  note: string;
+  shortLabel: string;
 }
 
 /**
@@ -672,16 +673,34 @@ interface JurisdictionOption {
  * unified ruleset. The choice lives in ?ruleset=, and switching clears the other jurisdiction's
  * scenario keys so a link always describes one jurisdiction.
  */
-export function Workbench({ rulesets, ...moco }: MocoWorkbenchProps & { rulesets: GenericRulesetView[] }) {
-  const options: JurisdictionOption[] = [
-    { id: MOCO_ID, label: "Montgomery County, MD", note: "ZTA 26-06 · benchmark" },
-    ...rulesets.map((r) => ({ id: r.jurisdictionId, label: r.jurisdictionName, note: r.ordinance.split(/[,;(]/)[0]!.trim() })),
-  ];
+export function Workbench({
+  rulesets,
+  jurisdictions,
+  ...moco
+}: MocoWorkbenchProps & {
+  /** Form data for every jurisdiction on the generic engine. */
+  rulesets: GenericRulesetView[];
+  /** Every registered jurisdiction, benchmark included, in registry order. */
+  jurisdictions: JurisdictionOption[];
+}) {
+  const options = jurisdictions;
   const [active, setActive] = useState(MOCO_ID);
   const [specOpen, setSpecOpen] = useState(false);
   const [pending, setPending] = useState<ScenarioRequest | null>(null);
-  const { subscribeScenario } = useMode();
+  const { subscribeScenario, setJurisdiction } = useMode();
   const ids = useId();
+
+  // The header pill and the dataset viewer follow the jurisdiction on screen.
+  useEffect(() => {
+    const o = options.find((x) => x.id === active);
+    if (!o) return;
+    setJurisdiction({
+      id: o.id,
+      label: o.label,
+      shortLabel: o.shortLabel,
+      datasetUrl: o.id === MOCO_ID ? "/data/moco-adu-rules.json" : `/data/rulesets/${o.id}.json`,
+    });
+  }, [active, options, setJurisdiction]);
 
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get("ruleset");
@@ -741,7 +760,7 @@ export function Workbench({ rulesets, ...moco }: MocoWorkbenchProps & { rulesets
                 }`}
               >
                 <span className="text-[13px] font-semibold leading-tight">{o.label}</span>
-                <span className={`text-[11px] leading-tight ${on ? "text-white/70" : "text-muted"}`}>{o.note}</span>
+                <span className={`text-[11px] leading-tight ${on ? "text-white/70" : "text-muted"}`}>{o.shortLabel}</span>
               </button>
             );
           })}

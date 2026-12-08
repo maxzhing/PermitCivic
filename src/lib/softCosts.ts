@@ -16,7 +16,7 @@ export function feeBreakdown(s: SoftCostSummary): string {
   const f = s.filingFees;
   if (f.totalUsd === null) return f.lines[0]?.label ?? "Set by the city";
   const payable = f.lines.filter((l) => !l.waived && l.usd !== null);
-  const unknown = f.lines.filter((l) => l.usd === null).map((l) => `${l.label} (city fee)`);
+  const unknown = [...new Set(f.lines.filter((l) => l.usd === null).map((l) => l.unknownText ?? `${l.label} (city fee)`))];
   const waived = f.lines.filter((l) => l.waived);
   if (waived.length && payable.length === 1) {
     return [`${fee(payable[0]!)} only`, ...unknown].join(" + ");
@@ -37,8 +37,8 @@ export function hardwareRange(s: SoftCostSummary): string | null {
   return h.lowUsd === h.highUsd ? usd(h.lowUsd) : `${usd(h.lowUsd)}–${usd(h.highUsd)}`;
 }
 
-export function savingsRange(s: SoftCostSummary): string {
-  return `${usd(s.savings.lowUsd)}–${usd(s.savings.highUsd)}`;
+export function savingsRange(s: SoftCostSummary): string | null {
+  return s.savings ? `${usd(s.savings.lowUsd)}–${usd(s.savings.highUsd)}` : null;
 }
 
 export function softCostsToMarkdown(s: SoftCostSummary): string[] {
@@ -46,9 +46,9 @@ export function softCostsToMarkdown(s: SoftCostSummary): string[] {
   const waived = feeWaived(s);
   return [
     "## Upfront regulatory and soft costs",
-    `- **County and utility filing fees:** ${total ? `${total} (${feeBreakdown(s)})` : feeBreakdown(s)}${waived ? `; ${waived}` : ""}. ${s.filingFees.note}`,
+    `- **${s.filingFees.title ?? "County and utility filing fees"}:** ${total ? `${total} (${feeBreakdown(s)})` : feeBreakdown(s)}${waived ? `; ${waived}` : ""}. ${s.filingFees.note}`,
     `- **Code-mandated hardware:** ${hardwareRange(s) ? `${hardwareRange(s)}: ${s.hardware.label}` : s.hardware.label}. ${s.hardware.note}`,
-    `- **Estimated pre-construction savings:** ${savingsRange(s)} in architectural revision fees avoided (estimate). ${s.savings.note}`,
+    ...(s.savings ? [`- **Estimated pre-construction savings:** ${savingsRange(s)} in architectural revision fees avoided (estimate). ${s.savings.note}`] : []),
     "",
   ];
 }

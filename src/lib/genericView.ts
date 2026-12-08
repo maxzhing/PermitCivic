@@ -1,12 +1,13 @@
 import type { GenericRulesetView } from "@/components/GenericWorkbench";
-import { JURISDICTION_IDS, RULESETS, structureTypesOf, type JurisdictionId } from "./rulesets";
+import { BENCHMARK_JURISDICTION, JURISDICTION_IDS, rulesetFor, shortLabelOf, structureTypesOf, type JurisdictionId } from "./rulesets";
 
 /** The form data the generic workbench needs for one ruleset, built at build time on the server. */
-export function genericViewFor(id: Exclude<JurisdictionId, "md-montgomery-county">): GenericRulesetView {
-  const r = RULESETS[id];
+export function genericViewFor(id: JurisdictionId): GenericRulesetView {
+  const r = rulesetFor(id);
   return {
     jurisdictionId: id,
     jurisdictionName: r.jurisdictionName,
+    shortLabel: shortLabelOf(r),
     rulesetVersion: r.rulesetVersion,
     ordinance: r.ordinance.code,
     effectiveDate: r.ordinance.effectiveDate,
@@ -35,7 +36,15 @@ export function genericViewFor(id: Exclude<JurisdictionId, "md-montgomery-county
       fixedSqFt: r.accessoryBuilding?.maxFootprintSqFt ?? null,
       pctOfRearYard: r.accessoryBuilding?.maxFootprintPctOfRequiredRearYard ?? null,
     },
+    presets: r.presets ?? [],
   };
 }
 
-export const GENERIC_VIEWS: GenericRulesetView[] = JURISDICTION_IDS.filter((j): j is Exclude<JurisdictionId, "md-montgomery-county"> => j !== "md-montgomery-county").map(genericViewFor);
+/** Every registered jurisdiction except the benchmark, which keeps its own workbench. */
+export const GENERIC_VIEWS: GenericRulesetView[] = JURISDICTION_IDS.filter((j) => j !== BENCHMARK_JURISDICTION).map(genericViewFor);
+
+/** Switcher entries, benchmark first, in registry order. */
+export const JURISDICTION_OPTIONS = JURISDICTION_IDS.map((id) => {
+  const r = rulesetFor(id);
+  return { id, label: r.jurisdictionName, shortLabel: shortLabelOf(r) };
+});

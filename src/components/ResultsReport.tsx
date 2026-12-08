@@ -8,10 +8,10 @@ import type { AuditData } from "@/lib/audit";
 import { ExportAuditButton } from "./AuditSheet";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
 import { feeBreakdown, feeTotal, feeWaived, hardwareRange, savingsRange } from "@/lib/softCosts";
-import type { AnalysisResponse, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
+import type { ReportView, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
 
 const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
-  "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "Fits the county rules as proposed" },
+  "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "" },
   "CONDITIONAL / NEEDS VARIANCE": { color: "#D97706", tint: "rgba(217,119,6,0.08)", note: "Can work once the blockers are resolved" },
   RESTRICTED: { color: "#E11D48", tint: "rgba(225,29,72,0.06)", note: "Does not fit this pathway as proposed" },
   "INSUFFICIENT INFO": { color: "#475569", tint: "rgba(71,85,105,0.07)", note: "More project detail is needed" },
@@ -158,11 +158,12 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
   const total = feeTotal(s);
   const waived = feeWaived(s);
   const hardware = hardwareRange(s);
+  const savings = savingsRange(s);
   const cells = [
     {
       Icon: Receipt,
-      label: "County & utility filing fees",
-      value: total ?? "Set by the city",
+      label: s.filingFees.title ?? "County & utility filing fees",
+      value: total ?? s.filingFees.unsetValue ?? "Set by the city",
       tone: "text-ink",
       detail: feeBreakdown(s),
       extra: waived,
@@ -171,21 +172,25 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
     {
       Icon: FireExtinguisher,
       label: "Code-mandated hardware",
-      value: hardware ?? "Set by city code",
+      value: hardware ?? s.hardware.unsetValue ?? "Set by city code",
       tone: hardware === "$0" ? "text-[#047857]" : "text-ink",
       detail: s.hardware.label,
       extra: "",
       note: s.hardware.note,
     },
-    {
-      Icon: PiggyBank,
-      label: "Est. pre-construction savings",
-      value: savingsRange(s),
-      tone: "text-[#047857]",
-      detail: "Architectural revision fees avoided",
-      extra: "",
-      note: s.savings.note,
-    },
+    ...(s.savings && savings
+      ? [
+          {
+            Icon: PiggyBank,
+            label: "Est. pre-construction savings",
+            value: savings,
+            tone: "text-[#047857]",
+            detail: "Architectural revision fees avoided",
+            extra: "",
+            note: s.savings.note,
+          },
+        ]
+      : []),
   ];
   return (
     <motion.section
@@ -199,9 +204,9 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
         <h3 id="costs-h" className="text-[15px] font-semibold">
           Upfront regulatory &amp; soft costs
         </h3>
-        <p className="text-[12.5px] text-muted">Planning estimates from the open dataset; confirm with each agency.</p>
+        <p className="text-[12.5px] text-muted">From the open ruleset; estimates are labeled. Confirm with each agency.</p>
       </header>
-      <dl className="grid divide-y divide-hairline md:grid-cols-3 md:divide-x md:divide-y-0">
+      <dl className={`grid divide-y divide-hairline md:divide-x md:divide-y-0 ${cells.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {cells.map(({ Icon, label, value, tone, detail, extra, note }) => (
           <div key={label} className="flex flex-col gap-1 px-5 py-4 sm:px-6">
             <dt className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.04em] text-muted">
@@ -221,7 +226,7 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
   );
 }
 
-export function ResultsReport({ report, getShareUrl }: { report: AnalysisResponse; getShareUrl: () => string }) {
+export function ResultsReport({ report, getShareUrl }: { report: ReportView; getShareUrl: () => string }) {
   const [done, setDone] = useState<ReadonlySet<number>>(() => new Set());
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
@@ -259,7 +264,7 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `permitclear-checklist-${report.inputs.zone.toLowerCase()}-${report.inputs.aduType.toLowerCase()}.md`;
+    a.download = `permitclear-checklist-${report.fileSlug}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -277,7 +282,10 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
         <div className="h-1.5" style={{ backgroundColor: tone.color }} />
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_280px]">
           <div className="min-w-0">
-            <p className="text-[13px] text-muted">{tone.note}</p>
+            <p className="text-[13px] text-muted">
+              {report.verdict === "LIKELY ALLOWED" ? report.allowedNote : tone.note}
+              {report.analysisMode === "GENERIC_ENGINE" ? ` · ${report.jurisdictionName}` : ""}
+            </p>
             <h2 className="mt-1 text-[clamp(1.75rem,4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.025em]" style={{ color: tone.color }}>
               {report.verdict}
             </h2>
@@ -325,7 +333,11 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
               <div className="flex justify-between gap-3">
                 <dt className="text-muted">Mode</dt>
                 <dd className="text-right font-medium text-ink">
-                  {report.analysisMode === "GEMINI_ENRICHED" ? `Rules + ${report.geminiModel ?? "Gemini"}` : "Rule engine only"}
+                  {report.analysisMode === "GEMINI_ENRICHED"
+                    ? `Rules + ${report.geminiModel ?? "Gemini"}`
+                    : report.analysisMode === "GENERIC_ENGINE"
+                      ? "Generic rule engine"
+                      : "Rule engine only"}
                 </dd>
               </div>
             </dl>
@@ -491,6 +503,24 @@ export function ResultsReport({ report, getShareUrl }: { report: AnalysisRespons
             </motion.button>
           </div>
         </motion.section>
+
+        {report.unverified.length || report.disclaimer ? (
+          <motion.section variants={item} className="rounded-2xl border border-dashed border-hairline px-5 py-4 sm:px-6" aria-label="Ruleset caveats">
+            {report.unverified.length ? (
+              <>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">Not verified against the primary text</p>
+                <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-snug text-ink-2">
+                  {report.unverified.map((u) => (
+                    <li key={u.path}>
+                      <span className="font-mono text-[11.5px]">{u.path}</span>: {u.reason}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            {report.disclaimer ? <p className={`text-[12.5px] leading-relaxed text-muted ${report.unverified.length ? "mt-3" : ""}`}>{report.disclaimer}</p> : null}
+          </motion.section>
+        ) : null}
       </motion.div>
     </div>
   );
@@ -503,7 +533,7 @@ export function AuditBar({ audit }: { audit: AuditData }) {
       <div className="min-w-0 text-[13px] leading-snug">
         <p className="font-semibold text-ink">Pre-Filing Zoning &amp; Sequence Audit Sheet</p>
         <p className="mt-0.5 font-mono text-[11.5px] text-muted">
-          {audit.jurisdictionId} v{audit.rulesetVersion} · {audit.rows.length} rule{audit.rows.length === 1 ? "" : "s"} · {audit.sequence.length} filing steps ·{" "}
+          {audit.jurisdictionId} v{audit.rulesetVersion} · {audit.rows.length} rule{audit.rows.length === 1 ? "" : "s"} · {audit.sequence.length} filing step{audit.sequence.length === 1 ? "" : "s"} ·{" "}
           {audit.precedents.length} matching ruling{audit.precedents.length === 1 ? "" : "s"}
         </p>
       </div>

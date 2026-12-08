@@ -1,19 +1,23 @@
 import { softCostsToMarkdown } from "./softCosts";
-import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse } from "./types";
+import type { ReportView } from "./types";
 
 const STATUS_MARK = { PASS: "PASS", WARNING: "WARNING", BLOCKER: "BLOCKER" } as const;
 
 /** Full report as Markdown, for the clipboard. */
-export function reportToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> = new Set()): string {
-  const i = r.inputs;
+export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new Set()): string {
   const lines = [
     `# PermitClear diagnostic: ${r.verdict}`,
     "",
-    `**Project:** ${i.sqft.toLocaleString("en-US")} sq ft ${ADU_TYPE_LABELS[i.aduType]}, ${i.zone}, ${MUNICIPALITY_LABELS[i.municipality]}`,
-    `**Owner:** ${i.existingAdusOwned} ADU(s) already owned; affordable commitment (≤65% AMI, 10 yrs): ${i.affordableCommitment ? "yes" : "no"}`,
+    ...r.projectLines,
     `**Dataset:** ${r.dataset.ordinance}, effective ${r.dataset.effectiveDate} (v${r.dataset.datasetVersion})`,
-    `**Source document:** ${r.documentTitle}`,
-    `**Analysis mode:** ${r.analysisMode === "GEMINI_ENRICHED" ? `Deterministic engine + Gemini enrichment (${r.geminiModel ?? "Gemini"})` : "Deterministic engine"}`,
+    ...(r.documentTitle ? [`**Source document:** ${r.documentTitle}`] : []),
+    `**Analysis mode:** ${
+      r.analysisMode === "GEMINI_ENRICHED"
+        ? `Deterministic engine + Gemini enrichment (${r.geminiModel ?? "Gemini"})`
+        : r.analysisMode === "GENERIC_ENGINE"
+          ? "Deterministic engine (generic ruleset engine)"
+          : "Deterministic engine"
+    }`,
     `**Confidence:** ${r.confidenceScore}% (${r.confidenceReason})`,
     "",
     "## Summary",
@@ -39,13 +43,16 @@ export function reportToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> 
     "## Questions to ask the inspector",
     ...r.questionsToAskInspector.map((q, n) => `${n + 1}. ${q}`),
     "",
+    ...(r.unverified.length
+      ? ["## Ruleset values not verified against the primary text", ...r.unverified.map((u) => `- \`${u.path}\`: ${u.reason}`), ""]
+      : []),
     `_Generated ${r.generatedAt} by PermitClear. Not legal advice; confirm with the issuing agency._`,
   ];
   return lines.join("\n");
 }
 
 /** The action checklist alone, as a task list. */
-export function checklistToMarkdown(r: AnalysisResponse, done: ReadonlySet<number> = new Set(), level = 1): string {
+export function checklistToMarkdown(r: ReportView, done: ReadonlySet<number> = new Set(), level = 1): string {
   const h = "#".repeat(level);
   const lines = [
     `${h} ADU permit checklist (${r.dataset.ordinance})`,

@@ -2,7 +2,7 @@ import type { AuditData, AuditPrecedent, AuditRuleRow, AuditStep } from "./audit
 import { HOUSE_FORM_LABELS, type GenericReport } from "./engine/generic";
 import { matchPrecedents, type PrecedentMatch } from "./precedents";
 import { RULES } from "./rules";
-import { RULESETS } from "./rulesets";
+import { BENCHMARK_JURISDICTION, rulesetFor } from "./rulesets";
 import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse, type StructuredInputs } from "./types";
 
 // Server-side only: imports the rulesets and the precedent file. Client components receive the
@@ -131,7 +131,7 @@ function mocoWait(action: string): string {
 }
 
 export function buildMocoAudit(report: Omit<AnalysisResponse, "audit">): AuditData {
-  const r = RULESETS["md-montgomery-county"];
+  const r = rulesetFor(BENCHMARK_JURISDICTION);
   const input = report.inputs;
   const rows = report.deterministicFlags.map((f) => mocoRow(f, input));
   const sequence: AuditStep[] = report.actionChecklist.map((s) => ({
@@ -153,6 +153,8 @@ export function buildMocoAudit(report: Omit<AnalysisResponse, "audit">): AuditDa
     generatedAt: report.generatedAt,
     verdict: report.verdict,
     summary: report.plainEnglishSummary,
+    confidence: { score: report.confidenceScore, reason: report.confidenceReason },
+    timeline: report.estimatedTimeline,
     inputs: [
       { label: "Jurisdiction", value: MUNICIPALITY_LABELS[input.municipality] },
       { label: "Zone", value: input.zone },
@@ -177,7 +179,7 @@ export function buildMocoAudit(report: Omit<AnalysisResponse, "audit">): AuditDa
 // ----------------------------------------------------------------------------- generic rulesets
 
 export function buildGenericAudit(report: GenericReport): AuditData {
-  const r = RULESETS[report.jurisdictionId];
+  const r = rulesetFor(report.jurisdictionId);
   const i = report.inputs;
   const detached = i.aduType !== "ATTACHED";
   const accessOption = r.accessoryBuilding?.permanentAccess?.options.find((o) => o.id === i.access);
@@ -199,7 +201,9 @@ export function buildGenericAudit(report: GenericReport): AuditData {
     rulesetUrl: `/data/rulesets/${r.jurisdictionId}.json`,
     generatedAt: report.generatedAt,
     verdict: report.verdict,
-    summary: report.summary,
+    summary: report.plainEnglishSummary,
+    confidence: { score: report.confidenceScore, reason: report.confidenceReason },
+    timeline: report.estimatedTimeline,
     inputs: [
       { label: "Jurisdiction", value: r.jurisdictionName },
       { label: "Zone", value: i.zone },

@@ -6,15 +6,17 @@ import { BookOpenCheck, ExternalLink, Loader2, Play } from "lucide-react";
 import { PRESS } from "@/lib/motion";
 import type { GenericInputs, HouseForm } from "@/lib/engine/generic";
 import type { GenericAnalysisResponse } from "@/lib/types";
-import type { Permission, StructureType } from "@/types/ruleset";
+import type { Permission, Preset as RulesetPreset, StructureType } from "@/types/ruleset";
 import { Field, NumberInput, Segmented, StepHeading, Toggle, inputCls } from "./form";
-import { GenericResults } from "./GenericResults";
+import { ResultsReport } from "./ResultsReport";
+import { genericReportView } from "@/lib/reportView";
 import { SitePlan } from "./SitePlan";
 
 /** What the client needs from a unified ruleset to draw the form. Built on the server. */
 export interface GenericRulesetView {
   jurisdictionId: GenericInputs["jurisdictionId"];
   jurisdictionName: string;
+  shortLabel: string;
   rulesetVersion: string;
   ordinance: string;
   effectiveDate: string;
@@ -40,6 +42,8 @@ export interface GenericRulesetView {
   }[];
   accessOptions: { id: string; label: string }[];
   accessoryAllowance: { fixedSqFt: number | null; pctOfRearYard: number | null };
+  /** One-click scenarios, from the ruleset's `presets`. */
+  presets: RulesetPreset[];
 }
 
 interface Params {
@@ -58,34 +62,25 @@ interface Params {
   willRent: boolean;
 }
 
-interface Preset {
-  label: string;
-  params: Params;
+/** A ruleset preset as form values. */
+function presetParams(p: RulesetPreset): Params {
+  const text = (n: number) => (n > 0 ? String(n) : "");
+  return {
+    zone: p.zone,
+    aduType: p.aduType,
+    houseForm: p.houseForm,
+    sqft: text(p.aduSqFt),
+    houseSqFt: text(p.houseSqFt),
+    lotSqFt: text(p.lotSqFt),
+    lotWidthFt: text(p.lotWidthFt),
+    stories: p.accessoryStories === 2 ? 2 : 1,
+    heightFt: text(p.accessoryHeightFt),
+    access: p.access,
+    ownerOccupied: p.ownerOccupied,
+    existingBuilding: p.accessoryBuildingExisting,
+    willRent: p.willRent,
+  };
 }
-
-/** Washington, D.C. scenarios; each runs the generic engine against dc-washington.json. */
-const DC_PRESETS: readonly Preset[] = [
-  {
-    label: "700 sq ft basement apartment in an R-1B detached house",
-    params: { zone: "R-1B", aduType: "ATTACHED", houseForm: "DETACHED", sqft: "700", houseSqFt: "2600", lotSqFt: "5000", lotWidthFt: "50", stories: 1, heightFt: "", access: "NONE", ownerOccupied: true, existingBuilding: false, willRent: true },
-  },
-  {
-    label: "Two-story alley carriage house on an R-2 lot",
-    params: { zone: "R-2", aduType: "DETACHED", houseForm: "SEMI_DETACHED", sqft: "880", houseSqFt: "1800", lotSqFt: "4000", lotWidthFt: "40", stories: 2, heightFt: "21", access: "ALLEY_15FT_300FT", ownerOccupied: true, existingBuilding: false, willRent: true },
-  },
-  {
-    label: "One-story backyard cottage behind an R-3 row house, no alley",
-    params: { zone: "R-3", aduType: "DETACHED", houseForm: "ROW", sqft: "600", houseSqFt: "1600", lotSqFt: "2400", lotWidthFt: "20", stories: 1, heightFt: "14", access: "NONE", ownerOccupied: true, existingBuilding: false, willRent: true },
-  },
-  {
-    label: "Basement rental in an R-2 house the owner does not live in",
-    params: { zone: "R-2", aduType: "ATTACHED", houseForm: "DETACHED", sqft: "500", houseSqFt: "2000", lotSqFt: "4000", lotWidthFt: "40", stories: 1, heightFt: "", access: "NONE", ownerOccupied: false, existingBuilding: false, willRent: true },
-  },
-  {
-    label: "Second unit in an RF-1 row house (a flat, not an ADU)",
-    params: { zone: "RF-1", aduType: "ATTACHED", houseForm: "ROW", sqft: "750", houseSqFt: "2200", lotSqFt: "1900", lotWidthFt: "18", stories: 1, heightFt: "", access: "NONE", ownerOccupied: false, existingBuilding: false, willRent: true },
-  },
-];
 
 const HOUSE_FORMS: { value: HouseForm; label: string }[] = [
   { value: "DETACHED", label: "Detached" },
@@ -122,6 +117,31 @@ function toInputs(id: GenericInputs["jurisdictionId"], p: Params): Partial<Gener
   };
 }
 
+/** The address that reopens this jurisdiction and project. */
+function urlFor(jurisdictionId: string, params: Params, href: string): URL {
+  const url = new URL(href);
+  for (const k of Array.from(url.searchParams.keys())) url.searchParams.delete(k);
+  url.hash = "";
+  const v: Record<(typeof URL_KEYS)[number], string> = {
+    ruleset: jurisdictionId,
+    zone: params.zone,
+    placement: params.aduType === "ATTACHED" ? "in-house" : "accessory",
+    houseForm: params.houseForm.toLowerCase().replace("_", "-"),
+    sqft: String(toNum(params.sqft)),
+    houseSqft: String(toNum(params.houseSqFt)),
+    lotSqft: String(toNum(params.lotSqFt)),
+    lotWidth: String(toNum(params.lotWidthFt)),
+    stories: String(params.stories),
+    heightFt: String(toNum(params.heightFt)),
+    access: params.access,
+    owner: params.ownerOccupied ? "1" : "0",
+    existing: params.existingBuilding ? "1" : "0",
+    rent: params.willRent ? "1" : "0",
+  };
+  for (const k of URL_KEYS) url.searchParams.set(k, v[k]);
+  return url;
+}
+
 function readUrl(view: GenericRulesetView, base: Params): Params {
   const q = new URLSearchParams(window.location.search);
   if (q.get("ruleset") !== view.jurisdictionId) return base;
@@ -153,7 +173,7 @@ function readUrl(view: GenericRulesetView, base: Params): Params {
 }
 
 export function GenericWorkbench({ view }: { view: GenericRulesetView }) {
-  const presets = view.jurisdictionId === "dc-washington" ? DC_PRESETS : [];
+  const presets = view.presets.map((p) => ({ label: p.label, params: presetParams(p) }));
   const defaults: Params = presets[0]?.params ?? {
     zone: view.zones[0]!.id,
     aduType: view.structureTypes[0]!.id,
@@ -184,32 +204,20 @@ export function GenericWorkbench({ view }: { view: GenericRulesetView }) {
   useEffect(() => {
     if (!urlRead.current) return;
     const t = window.setTimeout(() => {
-      const url = new URL(window.location.href);
-      for (const k of Array.from(url.searchParams.keys())) url.searchParams.delete(k);
-      const v: Record<(typeof URL_KEYS)[number], string> = {
-        ruleset: view.jurisdictionId,
-        zone: params.zone,
-        placement: params.aduType === "ATTACHED" ? "in-house" : "accessory",
-        houseForm: params.houseForm.toLowerCase().replace("_", "-"),
-        sqft: String(toNum(params.sqft)),
-        houseSqft: String(toNum(params.houseSqFt)),
-        lotSqft: String(toNum(params.lotSqFt)),
-        lotWidth: String(toNum(params.lotWidthFt)),
-        stories: String(params.stories),
-        heightFt: String(toNum(params.heightFt)),
-        access: params.access,
-        owner: params.ownerOccupied ? "1" : "0",
-        existing: params.existingBuilding ? "1" : "0",
-        rent: params.willRent ? "1" : "0",
-      };
-      for (const k of URL_KEYS) url.searchParams.set(k, v[k]);
+      const url = urlFor(view.jurisdictionId, params, window.location.href);
+      url.hash = new URL(window.location.href).hash;
       window.history.replaceState(window.history.state, "", url);
     }, 250);
     return () => window.clearTimeout(t);
   }, [params, view.jurisdictionId]);
 
+  // The inputs of the run on screen, so the shareable link reproduces that report even if the form changed since.
+  const [runParams, setRunParams] = useState<Params | null>(null);
+  const getShareUrl = () => urlFor(view.jurisdictionId, runParams ?? params, window.location.href).toString();
+
   const run = async (p: Params) => {
     const id = ++runId.current;
+    setRunParams(p);
     setPhase("running");
     setReport(null);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -449,7 +457,7 @@ export function GenericWorkbench({ view }: { view: GenericRulesetView }) {
             The diagnostic could not reach the server. Check your connection, then run it again.
           </div>
         ) : null}
-        {phase === "done" && report ? <GenericResults key={report.generatedAt} report={report} /> : null}
+        {phase === "done" && report ? <ResultsReport key={report.generatedAt} report={genericReportView(report)} getShareUrl={getShareUrl} /> : null}
         {phase === "idle" ? (
           <div className="rounded-2xl border border-dashed border-[#CBD5E1] px-6 py-10 text-center">
             <p className="text-[15px] font-medium">Your verdict, rule audit and filing sequence will appear here.</p>

@@ -28,6 +28,13 @@ const FIELD_NOTES: Record<string, string> = {
   affordabilityWaiver: "Fee waiver for income-restricted units. null if none.",
   municipalCarveOuts: "Towns inside the jurisdiction that run their own rules. Empty array if none.",
   disclaimer: "Plain statement of what the screen is and is not.",
+  shortLabel: "Optional. Stamp for the header pill and the switcher, e.g. \"11 DCMR • ZR16\".",
+  reliefBody: "Optional. Who grants zoning relief, named in summaries and the checklist.",
+  presets: "Optional. One-click scenarios for the workbench, run against this file.",
+  traps: "Optional. Easy-to-miss rules shown as trap cards when their conditions hold (DETACHED, RENTAL, ZONING_RELIEF, ...).",
+  questions: "Optional. Questions for the zoning office, shown when their conditions hold.",
+  confidenceModel: "Optional. Points for each confidence adjustment; the engine's defaults apply when omitted.",
+  softCosts: "Optional. A labeled estimate of design-revision fees avoided, for the cost strip.",
   extensions: "Optional. Jurisdiction-specific data that the generic engine does not read.",
 };
 
@@ -113,17 +120,21 @@ export function SchemaSpecDrawer({ open, onClose }: { open: boolean; onClose: ()
             <div className="flex-1 overflow-y-auto px-5 py-5">
               <ol className="grid gap-2 text-[13.5px] leading-relaxed text-ink-2">
                 <li>
-                  <span className="font-semibold text-ink">1.</span> Copy the template below to{" "}
-                  <code className="font-mono text-[12px]">src/data/rulesets/&lt;jurisdictionId&gt;.json</code>.
+                  <span className="font-semibold text-ink">1.</span> In a clone of the repository, run
+                  <code className="mt-1 block overflow-x-auto rounded-md bg-canvas px-2 py-1.5 font-mono text-[12px] text-ink">
+                    npm run new-jurisdiction -- va-arlington &quot;Arlington County, VA&quot; VA
+                  </code>
+                  It writes <code className="font-mono text-[12px]">src/data/rulesets/va-arlington.json</code> from the template below and registers it.
+                  The city appears in the switcher with its own results, audit sheet and JSON URL; no code changes.
                 </li>
                 <li>
-                  <span className="font-semibold text-ink">2.</span> Fill every value from the ordinance and cite the section on each rule. List any value
-                  you took from a secondary source under <code className="font-mono text-[12px]">verification.unverified</code>.
+                  <span className="font-semibold text-ink">2.</span> Replace every value from the ordinance and cite the section on each rule. Add zones,
+                  presets, traps and questions. List any value you took from a secondary source under{" "}
+                  <code className="font-mono text-[12px]">verification.unverified</code>; the report shows those to users.
                 </li>
                 <li>
-                  <span className="font-semibold text-ink">3.</span> Validate it below, then add the id to{" "}
-                  <code className="font-mono text-[12px]">JURISDICTION_IDS</code> in <code className="font-mono text-[12px]">src/lib/rulesets.ts</code>. The
-                  build fails if the file does not match the schema.
+                  <span className="font-semibold text-ink">3.</span> Validate it below, or run <code className="font-mono text-[12px]">npm run build</code>, which
+                  rejects a file that does not match the schema, a preset that names a missing zone, or an id that does not match the file name.
                 </li>
               </ol>
 

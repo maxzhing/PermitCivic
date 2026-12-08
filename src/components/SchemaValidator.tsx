@@ -20,6 +20,16 @@ function crossChecks(r: Record<string, unknown>): SchemaIssue[] {
     if (!offered.includes(t)) issues.push({ path: `$.floorAreaRules.appliesTo[${i}]`, message: `${t} is not offered in structureTypes` });
   });
   if (r.zones && typeof r.zones === "object" && !Object.keys(r.zones).length) issues.push({ path: "$.zones", message: "needs at least one zone" });
+  const zones = Object.keys((r.zones as Record<string, unknown> | undefined) ?? {});
+  const access = new Set([
+    "NONE",
+    ...(((r.accessoryBuilding as { permanentAccess?: { options?: { id: string }[] } | null } | null | undefined)?.permanentAccess?.options ?? []).map((o) => o.id)),
+  ]);
+  ((r.presets as { zone?: string; aduType?: string; access?: string }[] | undefined) ?? []).forEach((p, i) => {
+    if (p.zone && !zones.includes(p.zone)) issues.push({ path: `$.presets[${i}].zone`, message: `${p.zone} is not one of the zones` });
+    if (p.aduType && !offered.includes(p.aduType)) issues.push({ path: `$.presets[${i}].aduType`, message: `${p.aduType} is not offered in structureTypes` });
+    if (p.access && !access.has(p.access)) issues.push({ path: `$.presets[${i}].access`, message: `${p.access} is not a permanentAccess option` });
+  });
   return issues;
 }
 
