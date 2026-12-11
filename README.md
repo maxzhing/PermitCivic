@@ -15,16 +15,18 @@ A homeowner describes a project (jurisdiction, zone, structure type, floor area)
 - a rule audit where every `PASS` / `WARNING` / `BLOCKER` cites a code section
 - hidden bureaucratic traps with estimated dollar impacts
 - an agency-by-agency checklist (DHCA, DPS, WSSC, Municipality) in filing order
-- three specific questions to ask the inspector
+- up to four specific questions to ask the inspector
 - a confidence score with the reason it landed there (see [Confidence model](#confidence-model))
-- an upfront soft-cost strip: county and utility filing fees, code-mandated hardware (NFPA 13D sprinklers) and the architectural revision fees a pre-design check avoids
+- the permit and license fees (DHCA $615; the DPS building permit computed from the FY2026 fee schedule) and code-mandated hardware (NFPA 13D sprinklers)
+- a whole-project planning budget: design and engineering, sitework and utilities, construction (the largest cost by far), sprinklers and fees, each with its basis and source
+- a list of what the screen cannot check (easements, slopes, trees, stormwater, historic and HOA rules, building code, real construction cost)
 - a shareable link that reopens the same project (see [Shareable links](#shareable-links))
 
 Every result has an **Export Cited Permit Audit** button that prints a one-page **Pre-Filing Zoning & Sequence Audit Sheet**: timestamp, ruleset version and ordinance, the inputs, a rule table (rule, calculated value, code limit, status, citation), the agency sequence with wait periods, matching Board rulings for every WARNING or BLOCKER, and a disclaimer. Navigation and footer are hidden in print.
 
 Below the workbench, the **Montgomery County Board of Appeals Variance Rulings** archive holds 75 real variance decisions extracted from the Board's published opinions (70 of them image-only scans run through OCR), plus six labeled templates. Each real record quotes the holding verbatim from the extracted text and links to the Board's PDF. None has been checked by a person yet, so the site labels them "OCR-Extracted", not "verified". See [Variance rulings archive](#variance-rulings-archive) and [README_OCR.md](README_OCR.md).
 
-A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabulary (setbacks, lot coverage, NFPA 13D, DHCA vs DPS, WSSC, Board of Appeals and more) in 12 searchable cards and a 3-step "how a permit happens" timeline, for homeowners who have never read a zoning code.
+A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabulary (setbacks, lot coverage, NFPA 13D, DHCA vs DPS, WSSC, Board of Appeals and more) in 12 searchable cards and a 4-step "how a permit happens" timeline, for homeowners who have never read a zoning code.
 
 ## How the deterministic + Gemini hybrid works
 
@@ -32,17 +34,19 @@ A second tab, **What Does Everything Mean? (Simple Guide)**, explains the vocabu
 2. **Gemini explains, optionally.** If `GEMINI_API_KEY` is set and the document has at least 100 characters of text, `gemini-3.5-flash-lite` (JSON mode, schema-constrained, minimal thinking) receives the engine's report plus the document. It may rewrite the plain-English summary, add up to three traps it finds in the document, and write the inspector questions. The merge step in `src/lib/gemini.ts` keeps the engine's verdict, flags, fees and checklist untouched and never touches the confidence score, which the engine computes.
 3. **Anything else falls back.** Each model in `GEMINI_MODELS` is tried in turn; each attempt is cut off at 6.5 s and all attempts share one 6.5 s budget, so a slow free tier falls back to the deterministic report in about 6.5 s. Every failure is logged with `console.error` including the HTTP status and Google's exact error message (visible in Vercel's function logs). An invalid API key stops the chain immediately. If no model succeeds, the API returns the deterministic report with `analysisMode: "DETERMINISTIC_ENGINE"` and a `modeReason`. The UI never shows an error for this.
 
-Why not let the model answer directly? General chatbots learned the pre-2026 rules (the 1,200 sq ft cap, owner occupancy), answer without citations, and get the filing order wrong. A versioned ruleset can be audited, corrected and diffed.
+Why not let the model answer directly? The county code is online, but the rules for one lot are spread across the zoning ordinance, the DPS development-standard sheets, DHCA's licensing rules and recent legislation. A versioned ruleset puts them in one place where every number can be audited, corrected and diffed, and a model cannot change it.
 
-## Legislative status (dataset v2026.12.05-r7, reviewed 2026-12-05)
+**Who it is for.** A homeowner deciding whether an ADU is worth paying an architect to design. It is a first screen: "Likely allowed" means the numbers entered meet the zoning standards, not that a permit will be issued. Every lot is different, and a surveyor, a designer and the agencies make the real call.
+
+## Legislative status (dataset v2026.12.11-r8, reviewed 2026-12-11)
 
 | Measure | Status | What the engine applies |
 | --- | --- | --- |
-| **Ordinance 20-36 (ZTA 26-06)** | Enacted Sept 15, 2026; in effect Oct 5, 2026 | ADU floor area up to 75% of the main house (1,200 sq ft cap removed); detached accessory structure setbacks of 5 ft side / 5 ft rear in R-40, R-60 and R-90, 12 ft side / 7 ft rear in R-200, 17 ft side / 35 ft rear in RE-1, RE-2 and RE-2C |
-| **Bill 41-26** | Vetoed Nov 27, 2026; veto overridden 10–0 on Dec 1, 2026 | Owner occupancy no longer required; cap of 2 ADUs per owner; DHCA license and DPS permit fees waived when the ADU is kept affordable at or below 65% of AMI for 10 years |
+| **Ordinance 20-36 (ZTA 26-06)** | Enacted Sept 15, 2026; in effect Oct 5, 2026 | ADU floor area up to 75% of the main house (1,200 sq ft cap removed); one ADU per lot, no short-term rental; a detached ADU meets the zone's accessory-structure standards (rear yard only; minimum side/rear setbacks of 5/5 ft in R-60 and R-90, growing 2 ft per foot of height over 15 ft and 2 ft per 2 ft of wall past 24 ft; 12/7 ft in R-200; 15/10 ft in RE-1 and RE-2; footprint no more than 50% of the house or 600 sq ft, whichever is greater). R-40 and RE-2C values are not yet verified against the DPS sheets |
+| **Bill 41-26** | Vetoed Nov 2026; veto overridden 10–0 on Dec 1, 2026; **not yet in effect** (expected about March 2, 2027, 91 days after enactment; unverified) | Until then owner occupancy is still required. Once effective: owner occupancy removed; cap of 2 ADUs per owner; DHCA license and DPS permit fees waived when the ADU is kept affordable at or below 65% of AMI for 10 years |
 | **Municipal carve-outs** | Unchanged | Rockville and Gaithersburg run their own zoning and permits (county rules do not apply). Takoma Park is split: county zoning and DPS permits apply, the city issues rental licenses and tree permits, so only DPS fees can be waived there |
 
-`legislativeHistory` in the JSON records these dates. Bill 41-26's own effective date is left `null`: county bills normally take effect 91 days after enactment unless the bill says otherwise, so confirm with DHCA before relying on the new ownership and fee rules for a filing.
+`legislativeHistory` in the JSON records these dates. Bill 41-26's `expectedEffectiveDate` is an estimate: county bills normally take effect 91 days after enactment unless the bill says otherwise, so confirm with DHCA before relying on the new ownership and fee rules for a filing.
 
 > **Not legal advice.** The dataset is compiled from public Planning Board, DHCA and Council records (see `verification.sources` in the JSON). Lot coverage, minimum lot size and fee amounts are dataset values; confirm them with the issuing agency before filing.
 
@@ -130,19 +134,20 @@ The workbench keeps its inputs in the page URL (updated with `history.replaceSta
 
 Example: `/?jurisdiction=unincorporated&zone=R-60&aduType=detached&sqft=750&houseSqft=2200&lotSqft=7500&nearTransit=0&sprinklers=1&ownedAdus=0&affordable=0#modes`
 
-A shared link fills the form and scrolls to the workbench; the recipient presses **Run Regulatory Diagnostic** to see the verdict (the free API is not called on page load). Unknown or malformed params are ignored.
+A shared link fills the form and scrolls to the workbench; the recipient presses the run button to see the verdict (the free API is not called on page load). Unknown or malformed params are ignored.
 
-## Soft-cost summary
+## Fees and whole-project budget
 
-Computed by `buildSoftCosts()` in the engine and returned as `softCostSummary` on every report:
+Computed by `buildSoftCosts()` and `buildProjectBudget()` in the engine and returned as `softCostSummary` and `projectBudget`:
 
-| Cell | Unincorporated MoCo | Notes |
+| Line | Unincorporated MoCo | Notes |
 | --- | --- | --- |
-| Filing fees | $615 DHCA + ~$1,200 DPS + ~$350 WSSC = **~$2,165** | With the affordability commitment (FEE-01): **~$350 WSSC only**. Takoma Park: DPS + WSSC + the city rental license. Rockville and Gaithersburg: set by the city. |
-| Hardware | **$8,000–$18,000** NFPA 13D sprinklers | Only when FIRE-01 applies (detached ADU or garage conversion); otherwise $0 |
-| Savings | **$3,500–$8,000** | Architectural revision fees avoided by catching design-level issues before drawings |
+| DHCA | **$615** ($260 filing + $230 sign + $125 annual license) | Waived with the affordability commitment once Bill 41-26 takes effect |
+| DPS building permit | Computed from the FY2026 fee schedule (about $0.77 per sq ft for new construction, with a minimum filing fee) | Other DPS permits (electrical, mechanical, drainage, right-of-way) and WSSC plumbing permits are listed without amounts |
+| Hardware | **$8,000–$18,000** NFPA 13D sprinklers | Detached ADU always; attached ADU only when the house is sprinklered |
+| Design and engineering, sitework and utilities, construction | Planning ranges by ADU type | Construction is marked as the largest cost. Ranges come from cited secondary sources and are listed as unverified |
 
-The DHCA fee is the dataset's statutory figure. The DPS, WSSC and savings figures are planning estimates kept in `softCostSummary` in the dataset (marked `"estimate": true`) so they can be corrected in one place.
+Fees are a small share of an ADU. The budget card exists so nobody mistakes a $615 license for the cost of the project.
 
 ## Multi-jurisdiction rulesets
 
@@ -335,43 +340,36 @@ The Montgomery County benchmark engine reads `extensions.mocoBenchmark` in `src/
 | `legislativeHistory` | Dates, votes and status for Ordinance 20-36 and Bill 41-26 |
 | `verification` | Review status, date, notes on what is confirmed, source URLs, disclaimer |
 | `floorArea` (`FA-01`) | ADU limited to 75% of the principal dwelling; legacy 1,200 sq ft cap recorded as removed |
-| `zones` | `R-40`, `R-60`, `R-90`, `R-200`, `RE-1`, `RE-2`, `RE-2C`: minimum lot size, lot coverage, detached accessory structure setbacks, height, `estateZone`, with citations |
+| `zones` | `R-40`, `R-60`, `R-90`, `R-200`, `RE-1`, `RE-2`, `RE-2C`: lot coverage, accessory-structure front/side/rear setbacks, height, the height- and length-based setback increases, footprint cap, `estateZone`, `verified` flag and DPS source sheet |
 | `wellSeptic` (`WELL-SEPTIC-01`) | DPS Well and Septic reserve field verification in the estate zones; test and expansion cost ranges |
 | `confidenceModel` | Base, adjustments, overrides and clamp range for the confidence score |
 | `lotCoverage` (`COV-01`) | Coverage method and the warning margin. Checked for every structure type: ground footprint = main house / 2, plus the ADU's floor area for a detached ADU or garage conversion (an attached or basement ADU adds none). Over the zone cap is a curable `BLOCKER` (`CONDITIONAL / NEEDS VARIANCE`); a footprint at or above the lot area is a non-curable `BLOCKER`, "House footprint exceeds total lot area", listed first, verdict `RESTRICTED` |
 | `setbacks` (`SB-01`, `SB-02`) | Tight-lot threshold; nonconforming garage conversion and Board of Appeals variance cost/timeline |
 | `fireSuppression` (`FIRE-01`) | NFPA 13D required for detached ADUs and garage conversions; cost range; WSSC meter impact |
-| `licensing` (`LIC-01`) | Strict sequence: $615 DHCA Class 3 license and 30-day yard sign notice before DPS issues the building permit |
-| `parking` (`PARK-01`, `PARK-02`) | One space outside 0.5 mi of Metrorail or the Purple Line; garage-conversion replacement |
+| `licensing` (`LIC-01`) | DHCA first: Class 3 application ($615 = $260 filing + $230 sign + $125 annual license), sign posted 30 days, DHCA preliminary inspection and stamped floor plan, then DPS building permit and WSSC plumbing permits, construction and inspections, DHCA final inspection and license. `feeBreakdown`, `dpsBuildingPermit.feeSchedule` (FY2026 per-sq-ft rates) |
+| `parking` (`PARK-01`, `PARK-02`) | No space required within 1 mile of a Metrorail, Purple Line or MARC station; otherwise one, with an OZAH waiver possible; garage-conversion replacement |
 | `utilities` (`UTIL-01`) | WSSC service review and System Development Charge |
 | `municipalCarveOuts` (`JUR-01`) | Rockville and Gaithersburg: full carve-out (own zoning and permits). Takoma Park: partial (county zoning and DPS, city rental licensing and tree permits) |
-| `ownerOccupancy` (`OWN-01`) | Owner occupancy no longer required (Bill 41-26, veto overridden Dec 1, 2026) |
-| `ownershipCap` (`OWN-02`) | At most 2 ADUs per owner; a third is a `BLOCKER` |
+| `ownerOccupancy` (`OWN-01`) | Owner occupancy required today; Bill 41-26 removes it once it takes effect |
+| `useStandards` (`USE-01`) | One ADU per lot, no short-term rental, at most two adults, basement ceiling height |
+| `projectBudget`, `timeline` | Planning ranges for design, sitework, construction by type and phase durations, with sources; marked unverified |
+| `ownershipCap` (`OWN-02`) | Once Bill 41-26 takes effect, at most 2 ADUs per owner; a third is a `BLOCKER` |
 | `affordabilityFeeWaiver` (`FEE-01`) | DHCA license and DPS permit fees waived for ADUs kept at or below 65% AMI for 10 years; WSSC and municipal fees not waived |
-| `softCostSummary` | Planning estimates for the typical DPS permit and WSSC review fees, and the range of architectural revision fees avoided, plus which rule IDs count as design-level catches |
+| `softCostSummary` | Planning estimates for WSSC review fees and which rule IDs count as design-level catches |
 
 Every rule carries a `ruleId` that appears in the report, so any line of a verdict can be traced to the JSON. `src/lib/rules.ts` checks the file against a TypeScript schema with `satisfies`, so an edit that breaks the shape fails `npm run build`.
 
 To add a jurisdiction, write a unified ruleset instead (see [Adding a jurisdiction](#adding-a-jurisdiction)); the generic engine needs no new code.
 
-## The local OCR compute bottleneck
+## Scanned records and OCR
 
-Many county records, especially Board of Appeals variance decisions, exist only as flat scanned PDFs. Their text layer is empty or a handful of stray characters, so `pdf-parse` returns almost nothing. The built-in `scanned-variance` sample shows this: 14 pages, 36 selectable characters.
+The county code itself is online. The records that are hard to search are older Board of Appeals variance decisions, many of which exist only as scanned PDFs with no text layer, so `pdf-parse` returns almost nothing. The built-in demo document shows this: 14 pages, 36 selectable characters.
 
 PermitClear handles it in three stages:
 
 1. **Text-layer extraction** on the serverless function (`pdf-parse`), fast and cheap.
-2. **Character gate:** under 100 selectable characters sets `needsLocalOCR: true`. The UI explains the bottleneck, the engine still runs on the structured inputs, and Gemini is skipped because there is no text to read.
-3. **Offline OCR:** layout-aware OCR models such as [Marker](https://github.com/VikParuchuri/marker) and [Surya](https://github.com/VikParuchuri/surya) turn scans into text. (The bundled rulings archive was produced with Tesseract on a CPU; see [README_OCR.md](README_OCR.md).) Batch-indexing the county's variance archive (thousands of pages) needs a high-VRAM GPU workstation with about 64 GB of RAM. That does not fit in a serverless function (no GPU, limited memory and execution time), so this stage runs offline and its output feeds back into the open dataset.
-
-The landing page compares the three places this could run:
-
-| | Free serverless cloud (Vercel) | 8 GB unified memory laptop | Dedicated local OCR node (64 GB RAM + high-VRAM GPU) |
-| --- | --- | --- | --- |
-| Text-layer PDFs | ~0.5 s extraction, 0 MB local VRAM | Fast | Fast |
-| Scanned image PDFs (`charCount < 100`) | Fails; flagged `needsLocalOCR` | Small files, slowly | Runs |
-| Marker / Surya + table extraction, 50+ page rulings | Not possible within function limits | Swaps to disk and stalls | Batch-processes thousands of scanned variance PDFs and plat tables offline |
-| Output & cost | Live checks for typed PDFs, free tier | Spot checks only | Open JSON at zero recurring API cost |
+2. **Character gate:** under 100 selectable characters sets `needsLocalOCR: true`. The UI says so, the engine still runs on the structured inputs, and Gemini is skipped because there is no text to read.
+3. **Offline OCR:** the bundled rulings archive was produced with Tesseract 5 on an ordinary CPU (see [README_OCR.md](README_OCR.md)). It runs offline in a batch job rather than in the serverless function because of time limits, and its output feeds back into the open dataset.
 
 ## Feedback from builders, architects and researchers
 

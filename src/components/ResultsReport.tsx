@@ -8,7 +8,7 @@ import type { AuditData } from "@/lib/audit";
 import { ExportAuditButton } from "./AuditSheet";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
 import { feeBreakdown, feeTotal, feeWaived, hardwareRange, savingsRange } from "@/lib/softCosts";
-import type { ReportView, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
+import type { ProjectBudget, ReportView, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
 
 const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
   "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "" },
@@ -202,7 +202,7 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
     >
       <header className="flex flex-wrap items-baseline gap-x-3 border-b border-hairline px-5 py-3 sm:px-6">
         <h3 id="costs-h" className="text-[15px] font-semibold">
-          Upfront regulatory &amp; soft costs
+          Permit and license fees
         </h3>
         <p className="text-[12.5px] text-muted">From the open ruleset; estimates are labeled. Confirm with each agency.</p>
       </header>
@@ -222,6 +222,68 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
           </div>
         ))}
       </dl>
+    </motion.section>
+  );
+}
+
+const usd0 = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const usdRange = (lo: number, hi: number) => (Math.round(lo) === Math.round(hi) ? usd0(lo) : `${usd0(lo)}–${usd0(hi)}`);
+
+/** The whole project, not just the fees: design, sitework, construction. */
+function ProjectBudgetCard({ b }: { b: ProjectBudget }) {
+  return (
+    <motion.section
+      aria-labelledby="budget-h"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.36, delay: 0.14, ease: EASE_OUT }}
+      className="overflow-hidden rounded-2xl border border-hairline bg-card"
+      data-testid="project-budget"
+    >
+      <header className="flex flex-wrap items-baseline gap-x-3 border-b border-hairline px-5 py-3 sm:px-6">
+        <h3 id="budget-h" className="text-[15px] font-semibold">
+          Whole-project budget
+        </h3>
+        <p className="text-[12.5px] text-muted">{b.note}</p>
+      </header>
+      <table className="w-full border-collapse text-left text-[13.5px]">
+        <caption className="sr-only">Planning ranges for each part of the project</caption>
+        <tbody className="divide-y divide-hairline">
+          {b.lines.map((l) => (
+            <tr key={l.label} className={l.largest ? "bg-canvas/60" : ""}>
+              <th scope="row" className="px-5 py-2.5 align-top font-normal sm:px-6">
+                <span className={`block ${l.largest ? "font-semibold text-ink" : "text-ink"}`}>
+                  {l.label}
+                  {l.largest ? <span className="ml-2 rounded bg-ink px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-white">Largest cost</span> : null}
+                </span>
+                <span className="mt-0.5 block text-[11.5px] text-muted">{l.basis}</span>
+              </th>
+              <td className="whitespace-nowrap px-5 py-2.5 text-right align-top font-mono tabular text-ink sm:px-6">{usdRange(l.lowUsd, l.highUsd)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t border-ink/20">
+            <th scope="row" className="px-5 py-3 font-semibold sm:px-6">
+              Planning total
+            </th>
+            <td className="whitespace-nowrap px-5 py-3 text-right font-mono text-[16px] font-semibold tabular sm:px-6">{usdRange(b.totalLowUsd, b.totalHighUsd)}</td>
+          </tr>
+        </tfoot>
+      </table>
+      {b.sources.length ? (
+        <p className="border-t border-hairline px-5 py-2.5 text-[11.5px] leading-relaxed text-muted sm:px-6">
+          Sources:{" "}
+          {b.sources.map((src, i) => (
+            <span key={src.url}>
+              {i ? "; " : ""}
+              <a href={src.url} target="_blank" rel="noreferrer" className="underline decoration-hairline underline-offset-[3px] hover:text-ink">
+                {src.label}
+              </a>
+            </span>
+          ))}
+        </p>
+      ) : null}
     </motion.section>
   );
 }
@@ -294,11 +356,24 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
               <span className="font-medium text-ink">Timeline: </span>
               {report.estimatedTimeline}
             </p>
+            {report.limits?.length ? (
+              <details className="mt-4 max-w-[68ch] rounded-lg border border-hairline bg-canvas/50 px-3.5 py-2.5 text-[13px] text-ink-2" data-testid="screen-limits">
+                <summary className="cursor-pointer font-medium text-ink">What this screen cannot check on your lot</summary>
+                <ul className="mt-2 grid list-disc gap-1 pl-5">
+                  {report.limits.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[12.5px] text-muted">
+                  &ldquo;Likely allowed&rdquo; is the strongest answer a screen can give. A survey, a designer and the county&apos;s review settle the rest.
+                </p>
+              </details>
+            ) : null}
           </div>
           <aside className="grid content-start gap-4 rounded-xl p-4 ring-1 ring-hairline" style={{ backgroundColor: tone.tint }}>
             <div>
               <div className="flex items-baseline justify-between text-[12.5px] text-ink-2">
-                <span>Confidence</span>
+                <span title="How complete and checkable your inputs are, not the odds of approval">Screen confidence</span>
                 <span className="font-mono text-[20px] font-semibold text-ink tabular">
                   <CountUp value={report.confidenceScore} suffix="%" />
                 </span>
@@ -347,6 +422,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
       </motion.article>
 
       <SoftCostStrip s={report.softCostSummary} />
+      {report.projectBudget ? <ProjectBudgetCard b={report.projectBudget} /> : null}
 
       <motion.div variants={cascade} initial="hidden" animate="show" className="grid gap-5">
         {/* 1. Deterministic rule audit ------------------------------------------- */}
@@ -512,7 +588,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
                 <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-snug text-ink-2">
                   {report.unverified.map((u) => (
                     <li key={u.path}>
-                      <span className="font-mono text-[11.5px]">{u.path}</span>: {u.reason}
+                      <span className="font-mono text-[11.5px] break-all">{u.path}</span>: {u.reason}
                     </li>
                   ))}
                 </ul>

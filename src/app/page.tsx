@@ -1,4 +1,4 @@
-import { Cloud, Cpu, Database, Download, ExternalLink, Laptop, MessageSquareWarning } from "lucide-react";
+import { CheckCircle2, CircleDashed, Database, Download, ExternalLink, MessageSquareWarning } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroIntro } from "@/components/HeroIntro";
 import { Workbench, type CostHints, type SampleDocMeta, type ZoneGeometry } from "@/components/Workbench";
@@ -11,6 +11,7 @@ import { RULESETS, rulesetTelemetry } from "@/lib/rulesets";
 import { GENERIC_VIEWS, JURISDICTION_OPTIONS } from "@/lib/genericView";
 import { SchemaValidator } from "@/components/SchemaValidator";
 import { RULES } from "@/lib/rules";
+import { SCREEN_LIMITS } from "@/lib/limits";
 import { SAMPLE_DOCS } from "@/lib/sampleDocs";
 import { ZONES } from "@/lib/types";
 
@@ -35,6 +36,7 @@ const zoneGeometry = Object.fromEntries(
       maxCoverage: RULES.zones[z].maxLotCoveragePct,
       maxHeight: RULES.zones[z].detachedAdu.maxHeightFt,
       estate: RULES.zones[z].estateZone,
+      growsWithHeight: RULES.zones[z].detachedAdu.heightSetbackIncrease !== null,
     },
   ]),
 ) as ZoneGeometry;
@@ -73,25 +75,15 @@ const FEEDBACK_HREF = `mailto:${encodeURIComponent(FEEDBACK_EMAIL).replace("%40"
   .toString()
   .replace(/\+/g, "%20")}`;
 
-const COMPARISONS = [
-  {
-    title: "They quote the law that was repealed",
-    chatbot: "Detached ADUs in Montgomery County are capped at 1,200 square feet.",
-    rule: `"maxPercentOfPrimaryDwelling": ${RULES.floorArea.maxPercentOfPrimaryDwelling},\n"legacyCapRemoved": ${RULES.floorArea.legacyCapRemoved}`,
-    body: "Language models learned the ZTA 19-01 limits. PermitClear reads a ruleset stamped with its ordinance and effective date, so an outdated cap cannot slip into a verdict.",
-  },
-  {
-    title: "They answer fluently, without a citation",
-    chatbot: "You should be fine as long as you meet setbacks.",
-    rule: `"rearSetbackFt": ${RULES.zones["R-60"].detachedAdu.rearSetbackFt},\n"citation": "§ 59.3.3.3.A.2.d"`,
-    body: "Every PASS, WARNING and BLOCKER names the code section it comes from, so you can hand the audit to an inspector and they can check each line.",
-  },
-  {
-    title: "They miss the order of operations",
-    chatbot: "Start by applying for your building permit with DPS.",
-    rule: `"sequence": "${RULES.licensing.sequence}",\n"yardSignNotice": { "days": ${RULES.licensing.yardSignNotice.days} }`,
-    body: "DPS returns ADU applications filed before the DHCA license and 30-day sign notice. A chatbot that gets the sequence wrong costs you a month.",
-  },
+const CHECKS = [
+  "ADU size against the 75% limit",
+  "Lot coverage for the house and the ADU together",
+  "Accessory-structure setbacks for your zone, increased for height and wall length",
+  "Accessory-structure height and footprint caps",
+  "Sprinklers, parking and the transit exemption",
+  "Owner occupancy, the per-owner cap and the affordable fee waiver",
+  "Who has jurisdiction: county, Rockville, Gaithersburg or Takoma Park",
+  "The filing order across DHCA, DPS and WSSC, with published fees",
 ] as const;
 
 const PIPELINE = [
@@ -99,8 +91,8 @@ const PIPELINE = [
   { name: "Character gate", tool: "charCount < 100", detail: "Fewer than 100 selectable characters means the pages are images: the file is flagged needsLocalOCR." },
   {
     name: "Offline OCR",
-    tool: "Marker (GPU) or Tesseract (CPU) → scripts/ingest_ocr_rulings.py",
-    detail: "Image-only filings are OCR'd off the serverless host. The current archive was read with Tesseract 5 at 300 dpi; the ingest script validates every record and logs rejects.",
+    tool: "Tesseract 5 (CPU) → scripts/ingest_ocr_rulings.py",
+    detail: "Image-only filings are OCR'd offline. The current archive was read with Tesseract 5 at 300 dpi on an ordinary computer; the ingest script validates every record and logs rejects.",
   },
   { name: "Deterministic audit", tool: "src/data/rulesets/<jurisdiction>.json", detail: "One schema-validated ruleset per jurisdiction. The engine evaluates size, lot, coverage, setbacks, access, parking, occupancy and filing order." },
   { name: "Optional enrichment", tool: "gemini-3.5-flash-lite, JSON mode", detail: "Rewrites the summary and finds extra traps in the document. It cannot change a flag, fee or verdict." },
@@ -119,53 +111,6 @@ const SCHEMA_KEYS = [
   ["municipalCarveOuts", "Towns that run their own rules"],
   ["extensions", "Jurisdiction-only data, e.g. the Montgomery County benchmark block"],
 ] as const;
-
-type Tone = "bad" | "warn" | "good";
-const COMPUTE_TIERS = [
-  { name: "Free Serverless Cloud", host: "Vercel function", Icon: Cloud },
-  { name: "8 GB Unified Memory Laptop", host: "Consumer notebook", Icon: Laptop },
-  { name: "Dedicated Local OCR Node", host: "64 GB RAM + high-VRAM GPU", Icon: Cpu },
-] as const;
-const COMPUTE_ROWS: { label: string; cells: [string, Tone][] }[] = [
-  {
-    label: "Text-layer PDFs",
-    cells: [
-      ["~0.5 s extraction, 0 MB local VRAM", "good"],
-      ["Fast; a few seconds per file", "good"],
-      ["Fast; same text-layer path", "good"],
-    ],
-  },
-  {
-    label: "Scanned image PDFs (charCount < 100)",
-    cells: [
-      ["Fails: no text layer to read, no GPU to OCR it. Flagged needsLocalOCR.", "bad"],
-      ["Runs small files, slowly", "warn"],
-      ["Runs: the step this node exists for", "good"],
-    ],
-  },
-  {
-    label: "Marker / Surya + table extraction on 50+ page rulings",
-    cells: [
-      ["Not possible within function memory and time limits", "bad"],
-      ["Swaps to disk and stalls once model weights and page images outgrow memory", "bad"],
-      ["Batch-processes thousands of scanned variance PDFs and plat tables offline", "good"],
-    ],
-  },
-  {
-    label: "Output & cost",
-    cells: [
-      ["Live checks for typed PDFs; free tier", "warn"],
-      ["Spot checks only; not a pipeline", "warn"],
-      ["Open JSON for the dataset, at zero recurring API cost", "good"],
-    ],
-  },
-];
-const TONE_CLS: Record<Tone, string> = {
-  bad: "bg-block",
-  warn: "bg-warn",
-  good: "bg-pass",
-};
-const TONE_LABEL: Record<Tone, string> = { bad: "Fails", warn: "Limited", good: "Works" };
 
 export default function Home() {
   return (
@@ -217,33 +162,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Why chatbots fail ---------------------------------------------------- */}
+        {/* What a screen can and cannot do ------------------------------------- */}
         <section className="border-t border-hairline bg-card/60" aria-labelledby="why-h">
           <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-            <Reveal className="max-w-[720px]">
+            <Reveal className="max-w-[760px]">
               <h2 id="why-h" className="text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
-                Why general chatbots fail vs. deterministic rules
+                What the screen checks, and what it leaves to people
               </h2>
               <p className="mt-3 text-[16px] leading-relaxed text-ink-2">
-                Zoning is a lookup, not a guess. When the answer decides whether you spend $40,000 on plans, it should come from a
-                ruleset you can read.
+                Every lot is different. The zoning code sets the outer limits; the survey, the design and the county&apos;s review
+                decide what actually fits. PermitClear covers the first part so you know whether the second is worth paying for.
               </p>
             </Reveal>
-            <RevealGrid className="mt-10 grid gap-4 md:grid-cols-3">
-              {COMPARISONS.map((c) => (
-                <RevealItem key={c.title} className="flex flex-col rounded-2xl border border-hairline bg-card p-5">
-                  <h3 className="text-[16px] font-semibold leading-snug">{c.title}</h3>
-                  <figure className="mt-4 rounded-lg border border-block/20 bg-[#FFF1F2]/60 px-3 py-2.5">
-                    <figcaption className="text-[11.5px] font-medium text-[#BE123C]">Typical chatbot answer</figcaption>
-                    <blockquote className="mt-1 text-[13.5px] text-ink-2 line-through decoration-block/40">{c.chatbot}</blockquote>
-                  </figure>
-                  <figure className="mt-2 rounded-lg border border-pass/25 bg-[#ECFDF5]/60 px-3 py-2.5">
-                    <figcaption className="text-[11.5px] font-medium text-[#047857]">What the dataset says</figcaption>
-                    <pre className="mt-1 whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-ink">{c.rule}</pre>
-                  </figure>
-                  <p className="mt-4 text-[13.5px] leading-relaxed text-ink-2">{c.body}</p>
-                </RevealItem>
-              ))}
+            <RevealGrid className="mt-10 grid gap-4 md:grid-cols-2">
+              <RevealItem className="rounded-2xl border border-hairline bg-card p-5 sm:p-6">
+                <h3 className="text-[16px] font-semibold">Checks against the code, with citations</h3>
+                <ul className="mt-3 grid gap-2 text-[14px] leading-relaxed text-ink-2">
+                  {CHECKS.map((c) => (
+                    <li key={c} className="flex gap-2.5">
+                      <CheckCircle2 className="mt-[3px] size-4 shrink-0 text-pass" aria-hidden />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
+              <RevealItem className="rounded-2xl border border-hairline bg-card p-5 sm:p-6">
+                <h3 className="text-[16px] font-semibold">Needs your survey, a designer and the county</h3>
+                <ul className="mt-3 grid gap-2 text-[14px] leading-relaxed text-ink-2">
+                  {SCREEN_LIMITS.map((c) => (
+                    <li key={c} className="flex gap-2.5">
+                      <CircleDashed className="mt-[3px] size-4 shrink-0 text-muted" aria-hidden />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
             </RevealGrid>
           </div>
         </section>
@@ -253,12 +206,12 @@ export default function Home() {
           <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
             <Reveal className="max-w-[720px]">
               <h2 id="arch-h" className="text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
-                Open dataset & local OCR bottleneck architecture
+                For contributors: how the dataset is built
               </h2>
               <p className="mt-3 text-[16px] leading-relaxed text-ink-2">
-                Most of the county&apos;s variance history lives in scanned PDFs with no text layer. Reading them takes OCR compute
-                that a free serverless host does not have, so the compiler splits the work: fast checks in the cloud, OCR offline,
-                and one schema-validated JSON file per jurisdiction that both sides agree on.
+                The rules live in one open, schema-validated JSON file per jurisdiction, so anyone can read, check and correct them.
+                Many Board of Appeals opinions are posted as scanned images, so those are read with OCR offline and published as
+                open records that link back to the Board&apos;s PDFs.
               </p>
             </Reveal>
 
@@ -372,67 +325,6 @@ export default function Home() {
               </div>
             </Reveal>
 
-            <Reveal className="mt-14">
-              <h3 id="compute-h" className="text-[18px] font-semibold tracking-[-0.01em]">
-                Where the OCR bottleneck can run
-              </h3>
-              <p className="mt-1 max-w-[720px] text-[14px] leading-relaxed text-ink-2">
-                The same Board of Appeals archive on three kinds of hardware. Only the dedicated node can turn the scanned backlog
-                into open data.
-              </p>
-              <div className="relative mt-5 overflow-x-auto rounded-2xl border border-hairline bg-card">
-                <table aria-labelledby="compute-h" className="w-full min-w-[760px] border-collapse text-left text-[13.5px]">
-                  <thead>
-                    <tr className="border-b border-hairline">
-                      <th scope="col" className="w-[22%] px-5 py-4 align-bottom text-[12px] font-medium uppercase tracking-[0.04em] text-muted">
-                        Workload
-                      </th>
-                      {COMPUTE_TIERS.map(({ name, host, Icon }, i) => (
-                        <th
-                          key={name}
-                          scope="col"
-                          className={`w-[26%] px-5 py-4 align-bottom ${i === 2 ? "bg-[#ECFDF5]/70" : ""}`}
-                        >
-                          <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
-                            <Icon className="size-4 shrink-0 text-muted" aria-hidden />
-                            {name}
-                          </span>
-                          <span className="mt-0.5 block font-mono text-[11.5px] font-normal text-muted">{host}</span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-hairline">
-                    {COMPUTE_ROWS.map((row) => (
-                      <tr key={row.label}>
-                        <th scope="row" className="px-5 py-3.5 align-top text-[13px] font-medium text-ink">
-                          {row.label.split(/(\(charCount < 100\))/).map((part, i) =>
-                            i % 2 ? (
-                              <span key={i} className="whitespace-nowrap font-mono text-[12px] font-normal text-ink-2">
-                                {part}
-                              </span>
-                            ) : (
-                              part
-                            ),
-                          )}
-                        </th>
-                        {row.cells.map(([text, tone], i) => (
-                          <td key={i} className={`px-5 py-3.5 align-top leading-snug text-ink-2 ${i === 2 ? "bg-[#ECFDF5]/70" : ""}`}>
-                            <span className="flex items-start gap-2">
-                              <span aria-hidden className={`mt-[7px] size-1.5 shrink-0 rounded-full ${TONE_CLS[tone]}`} />
-                              <span>
-                                <span className="sr-only">{TONE_LABEL[tone]}: </span>
-                                {text}
-                              </span>
-                            </span>
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Reveal>
           </div>
         </section>
       </main>

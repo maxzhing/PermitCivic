@@ -23,10 +23,18 @@ export interface StructuredInputs {
   /** Finished floor area of the principal dwelling. */
   primaryDwellingSqFt?: number;
   lotSizeSqFt?: number;
-  /** Within 0.5 miles of a Metrorail or Purple Line station. */
+  /** Within 1 mile of a Metrorail, Purple Line or MARC Rail station. */
   nearTransit?: boolean;
   /** An NFPA 13D sprinkler system is in the plans. */
   sprinklersPlanned?: boolean;
+  /** Height of a detached ADU or converted garage to the highest point of the roof, in feet. 0 = not entered. */
+  aduHeightFt?: number;
+  /** Longest wall of the ADU that runs along a side or rear lot line, in feet. 0 = not entered. */
+  aduLongestWallFt?: number;
+  /** The existing house already has a sprinkler system (an attached ADU then needs one too). */
+  houseSprinklered?: boolean;
+  /** The garage being converted was legally built before May 31, 2012. */
+  garageBuiltBefore2012?: boolean;
   /** ADUs the owner already holds in the county (Bill 41-26 caps owners at 2). */
   existingAdusOwned?: number;
   /** Owner commits to rent at or below 65% AMI for 10 years (Bill 41-26 fee waiver). */
@@ -69,6 +77,28 @@ export interface AnalysisReport {
   questionsToAskInspector: string[];
   /** Upfront money picture: filing fees, code-mandated hardware, design rework avoided. */
   softCostSummary: SoftCostSummary;
+  /** Whole-project budget: design, sitework, construction, fees. null when the ruleset has no budget model. */
+  projectBudget?: ProjectBudget | null;
+  /** What this screen does not check, shown with every verdict. */
+  limits?: string[];
+}
+
+export interface BudgetLine {
+  label: string;
+  lowUsd: number;
+  highUsd: number;
+  /** Where the range comes from. */
+  basis: string;
+  /** The single largest line, shown first. */
+  largest?: boolean;
+}
+
+export interface ProjectBudget {
+  lines: BudgetLine[];
+  totalLowUsd: number;
+  totalHighUsd: number;
+  note: string;
+  sources: { label: string; url: string }[];
 }
 
 export interface FeeLine {
@@ -133,6 +163,9 @@ export interface AnalysisResponse extends AnalysisReport {
   generatedAt: string;
   /** The printable Pre-Filing Zoning & Sequence Audit Sheet for this run. */
   audit: AuditData;
+  /** Ruleset values not verified against the primary text. */
+  unverified?: { path: string; reason: string }[];
+  disclaimer?: string;
 }
 
 /** /api/analyze response for jurisdictions on the generic engine. */

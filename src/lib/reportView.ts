@@ -17,15 +17,15 @@ export function mocoReportView(r: AnalysisResponse): ReportView {
   return {
     ...r,
     jurisdictionName: r.audit.jurisdictionName,
-    allowedNote: "Fits the county rules as proposed",
+    allowedNote: "Meets the county's zoning standards on the numbers entered",
     projectLines: [
       `**Project:** ${n(i.sqft)} sq ft ${ADU_TYPE_LABELS[i.aduType]}, ${i.zone}, ${MUNICIPALITY_LABELS[i.municipality]}`,
       `**Owner:** ${i.existingAdusOwned} ADU(s) already owned; affordable commitment (≤65% AMI, 10 yrs): ${i.affordableCommitment ? "yes" : "no"}`,
     ],
     documentTitle: r.documentTitle,
     fileSlug: `${slug(i.zone)}-${slug(i.aduType)}`,
-    unverified: [],
-    disclaimer: null,
+    unverified: r.unverified ?? [],
+    disclaimer: r.disclaimer ?? null,
   };
 }
 
@@ -42,9 +42,11 @@ export function genericReportView(r: GenericAnalysisResponse): ReportView {
     actionChecklist: r.actionChecklist,
     questionsToAskInspector: r.questionsToAskInspector,
     softCostSummary: r.softCostSummary,
+    projectBudget: r.projectBudget ?? null,
+    limits: r.limits ?? [],
     analysisMode: r.analysisMode,
     jurisdictionName: r.jurisdictionName,
-    allowedNote: `Fits the ${r.jurisdictionName} rules as proposed`,
+    allowedNote: `Meets the ${r.jurisdictionName} rules on the numbers entered`,
     dataset: { datasetVersion: r.rulesetVersion, ordinance: r.ordinanceCode, effectiveDate: r.effectiveDate },
     projectLines: [
       `**Project:** ${n(i.aduSqFt)} sq ft ${r.structureLabel.toLowerCase()}, ${i.zone}, ${r.jurisdictionName}`,

@@ -13,6 +13,12 @@ export interface Scenario {
   sprinklersPlanned: boolean;
   existingAdus: number;
   affordable: boolean;
+  /** Detached ADU or garage height in ft; 0 = left blank. */
+  heightFt?: number;
+  /** Longest wall along a side or rear lot line, in ft; 0 = left blank. */
+  wallFt?: number;
+  houseSprinklered?: boolean;
+  garagePre2012?: boolean;
 }
 
 /** A scenario handed to the workbench from elsewhere on the page (precedents archive). */
@@ -34,6 +40,10 @@ export const URL_KEYS = [
   "sprinklers",
   "ownedAdus",
   "affordable",
+  "heightFt",
+  "wallFt",
+  "houseSprinklered",
+  "garagePre2012",
 ] as const;
 
 const slug = (v: string) => v.toLowerCase().replace(/_/g, "-");
@@ -78,6 +88,10 @@ export function scenarioFromSearch(search: string | URLSearchParams): Partial<Sc
   set("sprinklersPlanned", parseBool(q.get("sprinklers")));
   set("existingAdus", parseCount(q.get("ownedAdus"), 50));
   set("affordable", parseBool(q.get("affordable")));
+  set("heightFt", parseCount(q.get("heightFt"), 200));
+  set("wallFt", parseCount(q.get("wallFt"), 500));
+  set("houseSprinklered", parseBool(q.get("houseSprinklered")));
+  set("garagePre2012", parseBool(q.get("garagePre2012")));
   return out;
 }
 
@@ -94,6 +108,10 @@ export function writeScenario(q: URLSearchParams, s: Scenario): URLSearchParams 
     sprinklers: s.sprinklersPlanned ? "1" : "0",
     ownedAdus: String(s.existingAdus),
     affordable: s.affordable ? "1" : "0",
+    heightFt: String(s.heightFt ?? 0),
+    wallFt: String(s.wallFt ?? 0),
+    houseSprinklered: s.houseSprinklered ? "1" : "0",
+    garagePre2012: s.garagePre2012 ? "1" : "0",
   };
   for (const k of URL_KEYS) q.set(k, values[k]);
   return q;

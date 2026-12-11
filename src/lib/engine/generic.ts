@@ -1,4 +1,5 @@
 import type { Condition, ConfidenceModel, Permission, Ruleset, SequenceStep, StructureType, ZoneRule } from "@/types/ruleset";
+import { SCREEN_LIMITS } from "../limits";
 import { estimateCoverage, formatCoveragePct, COVERAGE_EXCEEDS_LOT } from "../coverage";
 import { rulesetFor, type JurisdictionId } from "../rulesets";
 import type { AnalysisReport, ChecklistStep, DeterministicFlag, FeeLine, HiddenTrap, RuleStatus, SoftCostSummary, Verdict } from "../types";
@@ -577,6 +578,8 @@ export function runGenericEngine(rawInputs: Partial<GenericInputs> & { jurisdict
     actionChecklist,
     questionsToAskInspector: questions,
     softCostSummary,
+    projectBudget: null,
+    limits: [...SCREEN_LIMITS],
     rows,
     sequence,
     needsRelief,
