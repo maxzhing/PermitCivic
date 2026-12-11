@@ -2,6 +2,7 @@ import type { AuditData, AuditPrecedent, AuditRuleRow, AuditStep } from "./audit
 import { HOUSE_FORM_LABELS, type GenericReport } from "./engine/generic";
 import { matchPrecedents, type PrecedentMatch } from "./precedents";
 import { RULES } from "./rules";
+import { requiredSetbacks } from "./deterministicEngine";
 import { BENCHMARK_JURISDICTION, rulesetFor } from "./rulesets";
 import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse, type StructuredInputs } from "./types";
 
@@ -33,12 +34,15 @@ function toAuditPrecedents(matches: PrecedentMatch[]): AuditPrecedent[] {
 const MOCO_RULE_NAMES: Record<string, string> = {
   "JUR-01": "Zoning and permitting authority",
   "FA-01": "ADU floor area",
-  "LOT-01": "Minimum lot size for a detached ADU",
+  "LOT-01": "Minimum lot area of the zone",
+  "HT-01": "Accessory structure height",
+  "FP-01": "Accessory building footprint cap",
+  "USE-01": "ADU use standards",
   "COV-01": "Lot coverage",
-  "SB-01": "Detached ADU setbacks",
+  "SB-01": "Accessory structure setbacks (minimums)",
   "SB-02": "Garage conversion setback",
   "FIRE-01": "NFPA 13D sprinkler system",
-  "LIC-01": "Filing sequence (DHCA before DPS)",
+  "LIC-01": "Filing order (DHCA before DPS)",
   "OWN-01": "Owner occupancy",
   "OWN-02": "ADUs per owner",
   "FEE-01": "Affordability fee waiver",
@@ -65,7 +69,7 @@ function mocoRow(flag: { ruleId: string; status: AuditRuleRow["status"]; label: 
     }
     case "LOT-01":
       calculated = sqft(input.lotSizeSqFt);
-      limit = `≥ ${sqft(zone.minLotSizeForDetachedAduSqFt)}`;
+      limit = `${sqft(zone.minLotSizeSqFt)} zone minimum`;
       break;
     case "COV-01": {
       const m = flag.label.match(/(\d[\d,.]*%|over 999%)/);
@@ -73,25 +77,44 @@ function mocoRow(flag: { ruleId: string; status: AuditRuleRow["status"]; label: 
       limit = `≤ ${zone.maxLotCoveragePct}%`;
       break;
     }
-    case "SB-01":
-      calculated = "Position not entered; checked against lot width";
-      limit = `${zone.detachedAdu.sideSetbackFt} ft side / ${zone.detachedAdu.rearSetbackFt} ft rear`;
+    case "SB-01": {
+      const req = requiredSetbacks(input.zone, input.sqft, input.aduHeightFt, input.aduLongestWallFt);
+      calculated = `${req.heightFt} ft tall${req.heightEntered ? "" : " (assumed)"}, ${req.wallFt} ft wall${req.wallEntered ? "" : " (assumed)"}`;
+      limit = `≥ ${req.sideFt} ft side / ≥ ${req.rearFt} ft rear (minimums)`;
+      break;
+    }
+    case "HT-01":
+      calculated = `${input.aduHeightFt} ft`;
+      limit = `≤ ${zone.detachedAdu.maxHeightFt} ft`;
+      break;
+    case "FP-01": {
+      const cap = Math.max((input.primaryDwellingSqFt / 2) * (zone.detachedAdu.footprintCap.pctOfMainFootprint / 100), zone.detachedAdu.footprintCap.orSqFt);
+      calculated = "Estimated from floor area and height";
+      limit = `≤ ${sqft(cap)}`;
+      break;
+    }
+    case "USE-01":
+      calculated = "Not checked by the screen";
+      limit = "One ADU per lot; no short-term rental; 2 adults";
       break;
     case "SB-02":
-      calculated = `Typical legacy garage: ${RULES.setbacks.garageConversion.typicalLegacySetbackFt} ft`;
-      limit = `${zone.detachedAdu.sideSetbackFt} ft side / ${zone.detachedAdu.rearSetbackFt} ft rear`;
+      calculated = input.garageBuiltBefore2012 ? "Built before May 31, 2012" : "Built later or date unknown";
+      limit = input.garageBuiltBefore2012 ? "Exception if not enlarged and no new windows toward the neighbor" : "Current setbacks or a variance";
       break;
     case "FIRE-01":
       calculated = input.sprinklersPlanned ? "Sprinklers planned" : "No sprinklers planned";
-      limit = RULES.fireSuppression.requiredFor.includes(input.aduType) ? "NFPA 13D required" : "Not required for this type";
+      limit =
+        RULES.fireSuppression.requiredFor.includes(input.aduType) || (input.aduType === "ATTACHED" && input.houseSprinklered)
+          ? "NFPA 13D required"
+          : "Not required for this type";
       break;
     case "LIC-01":
-      calculated = "DHCA license → 30-day sign → DPS permit";
-      limit = "Strict order";
+      calculated = "DHCA application → sign → DHCA preliminary report → DPS permit";
+      limit = "DPS needs DHCA's report";
       break;
     case "OWN-01":
-      calculated = "Not required";
-      limit = "Removed by Bill 41-26";
+      calculated = RULES.ownerOccupancy.required ? "Required today" : "Not required";
+      limit = "Bill 41-26 removes it once in effect";
       break;
     case "OWN-02":
       calculated = `${input.existingAdusOwned + 1} ADUs with this one`;
@@ -102,8 +125,8 @@ function mocoRow(flag: { ruleId: string; status: AuditRuleRow["status"]; label: 
       limit = `≤ ${RULES.affordabilityFeeWaiver.maxAmiPct}% AMI for ${RULES.affordabilityFeeWaiver.termYears} years`;
       break;
     case "PARK-01":
-      calculated = input.nearTransit ? "Within 0.5 mi of transit" : "Outside the transit area";
-      limit = `${RULES.parking.requiredSpacesOutsideTransitArea} space outside ${RULES.parking.transitExemption.radiusMiles} mi`;
+      calculated = input.nearTransit ? `Within ${RULES.parking.transitExemption.radiusMiles} mile of a station` : "Outside the transit area";
+      limit = `${RULES.parking.requiredSpacesOutsideTransitArea} space beyond ${RULES.parking.transitExemption.radiusMiles} mile of Metrorail, Purple Line or MARC`;
       break;
     case "PARK-02":
       calculated = "Garage space lost";
@@ -123,7 +146,7 @@ function mocoRow(flag: { ruleId: string; status: AuditRuleRow["status"]; label: 
 
 function mocoWait(action: string): string {
   if (/notice sign/i.test(action)) return `${RULES.licensing.yardSignNotice.days} days (notice period)`;
-  if (/File the residential building permit/i.test(action)) {
+  if (/Apply to DPS for the building permit/i.test(action)) {
     const [lo, hi] = RULES.licensing.dpsBuildingPermit.reviewWeeks;
     return `${lo}–${hi} weeks (typical review)`;
   }

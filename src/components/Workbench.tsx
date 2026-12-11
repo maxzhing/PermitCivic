@@ -36,7 +36,7 @@ export interface SampleDocMeta {
 
 export type ZoneGeometry = Record<
   ZoneId,
-  { side: number; rear: number; minLot: number; maxCoverage: number; maxHeight: number; estate: boolean }
+  { side: number; rear: number; minLot: number; maxCoverage: number; maxHeight: number; estate: boolean; growsWithHeight: boolean }
 >;
 
 /** Short fee and cost impact lines shown in the toggle badges (built on the server from the dataset). */
@@ -59,6 +59,10 @@ interface Params {
   sprinklersPlanned: boolean;
   existingAdus: string;
   affordable: boolean;
+  heightFt: string;
+  wallFt: string;
+  houseSprinklered: boolean;
+  garagePre2012: boolean;
   goal: string;
 }
 
@@ -83,6 +87,10 @@ const PRESETS: readonly Preset[] = [
       sprinklersPlanned: true,
       existingAdus: "0",
       affordable: false,
+      heightFt: "20",
+      wallFt: "25",
+      houseSprinklered: false,
+      garagePre2012: false,
       goal: "Build a 750 sq ft one-bedroom cottage in the backyard of our Bethesda home (R-60 lot) for my parents, with an NFPA 13D sprinkler system.",
     },
   },
@@ -100,6 +108,10 @@ const PRESETS: readonly Preset[] = [
       sprinklersPlanned: false,
       existingAdus: "0",
       affordable: false,
+      heightFt: "",
+      wallFt: "",
+      houseSprinklered: false,
+      garagePre2012: true,
       goal: "Convert our detached 1950s garage in Silver Spring into a studio rental. We were hoping to skip the sprinkler system to keep costs down.",
     },
   },
@@ -117,6 +129,10 @@ const PRESETS: readonly Preset[] = [
       sprinklersPlanned: true,
       existingAdus: "0",
       affordable: false,
+      heightFt: "",
+      wallFt: "",
+      houseSprinklered: false,
+      garagePre2012: false,
       goal: "Build a 900 sq ft detached cottage behind our house in the City of Rockville, near the Rockville Metro station.",
     },
   },
@@ -144,6 +160,10 @@ const toScenario = (p: Params): Scenario => ({
   sprinklersPlanned: p.sprinklersPlanned,
   existingAdus: toNum(p.existingAdus),
   affordable: p.affordable,
+  heightFt: toNum(p.heightFt),
+  wallFt: toNum(p.wallFt),
+  houseSprinklered: p.houseSprinklered,
+  garagePre2012: p.garagePre2012,
 });
 
 /** Apply the scenario fields that are present; 0 areas become blank fields. */
@@ -161,6 +181,10 @@ const withScenario = (p: Params, s: Partial<Scenario>): Params => {
     sprinklersPlanned: s.sprinklersPlanned ?? p.sprinklersPlanned,
     existingAdus: s.existingAdus === undefined ? p.existingAdus : String(s.existingAdus),
     affordable: s.affordable ?? p.affordable,
+    heightFt: area(s.heightFt, p.heightFt),
+    wallFt: area(s.wallFt, p.wallFt),
+    houseSprinklered: s.houseSprinklered ?? p.houseSprinklered,
+    garagePre2012: s.garagePre2012 ?? p.garagePre2012,
   };
 };
 
@@ -276,6 +300,10 @@ function MocoWorkbench({
               sprinklersPlanned: p.sprinklersPlanned,
               existingAdusOwned: toNum(p.existingAdus),
               affordableCommitment: p.affordable,
+              aduHeightFt: toNum(p.heightFt),
+              aduLongestWallFt: toNum(p.wallFt),
+              houseSprinklered: p.houseSprinklered,
+              garageBuiltBefore2012: p.garagePre2012,
             },
           }),
         });
@@ -346,6 +374,13 @@ function MocoWorkbench({
   const getShareUrl = () => shareUrlFor(toScenario(runParams ?? params), window.location.href);
 
   const geometry = zoneGeometry[params.zone];
+  // Same rule as requiredSetbacks() in the engine: +2 ft per foot over 15 ft tall, +2 ft per 2 ft of wall past 24 ft.
+  const planH = toNum(params.heightFt);
+  const planW = toNum(params.wallFt) || Math.sqrt(planH > 15 ? toNum(params.sqft) / 2 : toNum(params.sqft));
+  const setbackExtra =
+    params.aduType === "ATTACHED" || !geometry.growsWithHeight || (params.aduType === "GARAGE_CONVERSION" && params.garagePre2012)
+      ? 0
+      : (planH > 15 ? Math.ceil((planH - 15) * 2) : 0) + (planW > 24 ? Math.ceil((planW - 24) / 2) * 2 : 0);
   const activeSample = doc.kind === "sample" ? sampleDocs.find((d) => d.id === doc.id) : undefined;
   const docMeta =
     doc.kind === "upload"
@@ -367,7 +402,7 @@ function MocoWorkbench({
         <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           {/* Step 1 ------------------------------------------------------------ */}
           <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:border-r">
-            <StepHeading n={1} id={`${ids}-s1`} title="Document source" />
+            <StepHeading n={1} id={`${ids}-s1`} title="Document source (optional)" />
             <LayoutGroup id="docs">
               <div className="mt-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Built-in Montgomery County documents">
                 {sampleDocs.map((d) => {
@@ -523,9 +558,9 @@ function MocoWorkbench({
                   grid
                 />
                 <p className="mt-1.5 font-mono text-[11.5px] leading-snug text-muted tabular" aria-live="polite">
-                  {params.zone}: min lot {geometry.minLot.toLocaleString("en-US")} sq ft · coverage {geometry.maxCoverage}% · ADU
-                  setbacks {geometry.side}′ side / {geometry.rear}′ rear · height {geometry.maxHeight}′
-                  {geometry.estate ? " · well & septic check" : ""}
+                  {params.zone}: min lot {geometry.minLot.toLocaleString("en-US")} sq ft · coverage {geometry.maxCoverage}% · accessory
+                  setbacks from {geometry.side}′ side / {geometry.rear}′ rear{geometry.growsWithHeight ? ", more if over 15′ tall or 24′ long" : ""} ·
+                  height {geometry.maxHeight}′{geometry.estate ? " · well & septic check" : ""}
                 </p>
               </Field>
 
@@ -542,6 +577,20 @@ function MocoWorkbench({
                 />
               </Field>
 
+              {params.aduType !== "ATTACHED" ? (
+                <>
+                  <Field label="ADU height, to the top of the roof" htmlFor={`${ids}-height`}>
+                    <NumberInput id={`${ids}-height`} value={params.heightFt} onChange={(v) => set("heightFt", v)} unit="ft" />
+                  </Field>
+                  <Field label="Longest wall along a side or rear lot line" htmlFor={`${ids}-wall`}>
+                    <NumberInput id={`${ids}-wall`} value={params.wallFt} onChange={(v) => set("wallFt", v)} unit="ft" />
+                  </Field>
+                  <p className="-mt-2 text-[12px] leading-snug text-muted sm:col-span-2">
+                    Setbacks are minimums that grow with height and wall length. Leave blank if you do not know yet; the check says what it assumed.
+                  </p>
+                </>
+              ) : null}
+
               <Field label="Main house floor area" htmlFor={`${ids}-primary`}>
                 <NumberInput id={`${ids}-primary`} value={params.primarySqFt} onChange={(v) => set("primarySqFt", v)} unit="sq ft" />
               </Field>
@@ -553,7 +602,7 @@ function MocoWorkbench({
                 <Toggle
                   checked={params.nearTransit}
                   onChange={(v) => set("nearTransit", v)}
-                  label="Within 0.5 mi of Metrorail or Purple Line"
+                  label="Within 1 mile of a Metrorail, Purple Line or MARC station"
                   badge={costHints.transit}
                 />
                 <Toggle
@@ -565,6 +614,21 @@ function MocoWorkbench({
                 />
               </div>
 
+              {params.aduType === "ATTACHED" ? (
+                <div className="sm:col-span-2">
+                  <Toggle checked={params.houseSprinklered} onChange={(v) => set("houseSprinklered", v)} label="The house already has sprinklers" />
+                </div>
+              ) : null}
+              {params.aduType === "GARAGE_CONVERSION" ? (
+                <div className="sm:col-span-2">
+                  <Toggle
+                    checked={params.garagePre2012}
+                    onChange={(v) => set("garagePre2012", v)}
+                    label="Garage was legally built before May 31, 2012"
+                  />
+                </div>
+              ) : null}
+
               <Field label="ADUs you already own in the county" htmlFor={`${ids}-owned`}>
                 <NumberInput id={`${ids}-owned`} value={params.existingAdus} onChange={(v) => set("existingAdus", v)} unit="units" />
               </Field>
@@ -572,7 +636,7 @@ function MocoWorkbench({
                 <Toggle
                   checked={params.affordable}
                   onChange={(v) => set("affordable", v)}
-                  label="Affordable ADU (≤65% AMI for 10 yrs — waives DHCA/DPS fees)"
+                  label="Affordable ADU (≤65% AMI for 10 yrs; waives DHCA/DPS fees once Bill 41-26 takes effect)"
                   badge={costHints.affordable}
                 />
               </div>
@@ -601,8 +665,8 @@ function MocoWorkbench({
                 aduSqFt={toNum(params.sqft)}
                 primarySqFt={toNum(params.primarySqFt) || 2000}
                 lotSqFt={toNum(params.lotSqFt) || geometry.minLot}
-                sideSetbackFt={geometry.side}
-                rearSetbackFt={geometry.rear}
+                sideSetbackFt={geometry.side + setbackExtra}
+                rearSetbackFt={geometry.rear + setbackExtra}
                 maxCoveragePct={geometry.maxCoverage}
                 legacyGarageSetbackFt={legacyGarageSetbackFt}
               />
@@ -622,7 +686,7 @@ function MocoWorkbench({
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-70 sm:ml-auto"
           >
             {running ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-            {running ? "Running diagnostic" : "Run Regulatory Diagnostic"}
+            {running ? "Checking" : "Check my lot"}
           </motion.button>
         </div>
       </div>
@@ -644,7 +708,7 @@ function MocoWorkbench({
             {fromLink ? (
               <>
                 <p className="text-[15px] font-medium">Project loaded from a shared link.</p>
-                <p className="mt-1 text-[13.5px] text-muted">Check the parameters above, then press Run Regulatory Diagnostic to see the verdict.</p>
+                <p className="mt-1 text-[13.5px] text-muted">Check the parameters above, then press Check my lot to see the verdict.</p>
               </>
             ) : (
               <>

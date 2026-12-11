@@ -441,7 +441,7 @@ export function GenericWorkbench({ view }: { view: GenericRulesetView }) {
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-70 sm:ml-auto"
           >
             {running ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-            {running ? "Running diagnostic" : "Run Regulatory Diagnostic"}
+            {running ? "Checking" : "Check my lot"}
           </motion.button>
         </div>
       </div>

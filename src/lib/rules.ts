@@ -6,12 +6,32 @@ interface UsdRange {
   high: number;
 }
 
+export interface SetbackIncrease {
+  aboveFt: number;
+  extraFtPerFtOver?: number;
+  extraFtPer2FtOver?: number;
+}
+
 interface ZoneRules {
   label: string;
   minLotSizeSqFt: number;
-  minLotSizeForDetachedAduSqFt: number;
   maxLotCoveragePct: number;
-  detachedAdu: { sideSetbackFt: number; rearSetbackFt: number; maxHeightFt: number; frontSetbackRule: string };
+  /** Accessory-structure standards, which an ADU must meet under Ord. 20-36. */
+  detachedAdu: {
+    sideSetbackFt: number;
+    rearSetbackFt: number;
+    maxHeightFt: number;
+    frontSetbackFt: number;
+    frontSetbackRule: string;
+    /** Side and rear setbacks grow with height above `aboveFt`. null where the zone sets no such rule. */
+    heightSetbackIncrease: SetbackIncrease | null;
+    /** A side or rear setback grows with the length of the wall along that lot line. */
+    lengthSetbackIncrease: SetbackIncrease | null;
+    footprintCap: { pctOfMainFootprint: number; orSqFt: number };
+    verified: boolean;
+    source: string;
+    sourceUrl: string | null;
+  };
   estateZone: boolean;
   citations: { lotSize: string; coverage: string; setbacks: string };
 }
@@ -56,6 +76,7 @@ export interface MocoAduRules {
       overrideVote: string;
       status: string;
       effectiveDate: string | null;
+      expectedEffectiveDate: string;
       effectiveDateNote: string;
     };
   };
@@ -78,12 +99,14 @@ export interface MocoAduRules {
   setbacks: {
     ruleId: string;
     basis: string;
+    minimumsNote: string;
     tightLotRatio: number;
     garageConversion: {
       ruleId: string;
       issue: string;
       typicalLegacySetbackFt: number;
       citation: string;
+      preexistingException: { builtBefore: string; conditions: string; citation: string };
       variance: { agency: string; filingFeeUsd: number; typicalTimelineWeeks: number[] };
     };
   };
@@ -97,6 +120,7 @@ export interface MocoAduRules {
     curable: boolean;
     estimatedCostUsd: UsdRange;
     relatedWsscImpact: string;
+    attachedRule: string;
   };
   licensing: {
     ruleId: string;
@@ -110,14 +134,25 @@ export interface MocoAduRules {
       ownerOccupancyRequired: boolean;
       ownerOccupancyNote: string;
       feeWaivedForAffordable: boolean;
+      feeBreakdown: { filingUsd: number; signUsd: number; annualLicenseUsd: number };
     };
     yardSignNotice: { days: number; agency: string; requirement: string; citation: string };
     dpsBuildingPermit: {
       agency: string;
       prerequisites: string[];
-      estimatedFeeUsd: UsdRange;
       reviewWeeks: number[];
       citation: string;
+      feeSchedule: {
+        label: string;
+        url: string;
+        newPerSqFt: number;
+        newFilingMinUsd: number;
+        additionPerSqFt: number;
+        alterationPerSqFt: number;
+        addAlterFilingMinUsd: number;
+        filingPctOfPermit: number;
+        note: string;
+      };
     };
   };
   parking: {
@@ -125,6 +160,8 @@ export interface MocoAduRules {
     requiredSpacesOutsideTransitArea: number;
     transitExemption: { radiusMiles: number; qualifyingStations: string; result: string; citation: string };
     garageConversionReplacement: { ruleId: string; issue: string; estimatedCostUsd: UsdRange };
+    waiver: string;
+    newDrivewayNote: string;
   };
   wellSeptic: {
     ruleId: string;
@@ -157,6 +194,38 @@ export interface MocoAduRules {
     waivedFees: string[];
     notWaived: string[];
     citation: string;
+  };
+  useStandards: {
+    oneAduPerLot: string;
+    noShortTermRental: string;
+    occupancy: string;
+    detachedHouseOnly: string;
+    entrance: string;
+    basementCeiling: string;
+    citation: string;
+  };
+  projectBudget: {
+    note: string;
+    lines: {
+      id: string;
+      label: string;
+      low?: number;
+      high?: number;
+      perSqFt?: number[];
+      appliesTo: string[];
+      basis: string;
+    }[];
+    sources: { label: string; url: string }[];
+  };
+  timeline: {
+    designWeeks: number[];
+    designBasis: string;
+    dhcaWeeks: number[];
+    dhcaBasis: string;
+    constructionMonths: Record<"DETACHED" | "ATTACHED" | "GARAGE_CONVERSION", number[]>;
+    constructionBasis: string;
+    licenseWeeks: number[];
+    licenseBasis: string;
   };
   softCostSummary: {
     estimate: boolean;
@@ -204,6 +273,7 @@ export const RULES: MocoAduRules = mocoRuleset.extensions.mocoBenchmark satisfie
   if (u.licensingAndSequence.maxAdusPerOwner !== RULES.ownershipCap.maxAdusPerOwner) fail("maxAdusPerOwner");
   if (u.licensingAndSequence.steps[0]?.feeUsd !== RULES.licensing.dhcaClass3.feeUsd) fail("DHCA fee");
   if (u.licensingAndSequence.steps[1]?.waitDays !== RULES.licensing.yardSignNotice.days) fail("sign notice days");
+  if (u.parking.transitLabel !== RULES.parking.transitExemption.qualifyingStations) fail("parking stations");
   if (u.affordabilityWaiver.maxAmiPct !== RULES.affordabilityFeeWaiver.maxAmiPct || u.affordabilityWaiver.termYears !== RULES.affordabilityFeeWaiver.termYears)
     fail("affordabilityWaiver");
 })();

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { buildGenericAudit, buildMocoAudit } from "@/lib/auditServer";
 import { normalizeInputs, runDeterministicChecks } from "@/lib/deterministicEngine";
 import { runGenericEngine, type GenericInputs } from "@/lib/engine/generic";
-import { isJurisdictionId } from "@/lib/rulesets";
+import { BENCHMARK_JURISDICTION, isJurisdictionId, rulesetFor } from "@/lib/rulesets";
 import { enrichWithGemini } from "@/lib/gemini";
 import { RULES } from "@/lib/rules";
 import { LOCAL_OCR_THRESHOLD, type AnalysisResponse, type GenericAnalysisResponse, type StructuredInputs } from "@/lib/types";
@@ -56,6 +56,8 @@ export async function POST(request: Request) {
     inputs,
     documentTitle,
     generatedAt: new Date().toISOString(),
+    unverified: rulesetFor(BENCHMARK_JURISDICTION).verification.unverified,
+    disclaimer: rulesetFor(BENCHMARK_JURISDICTION).disclaimer,
   };
 
   // 2. Optional Gemini enrichment. Cheap checks first, so no network call is made when it cannot help.

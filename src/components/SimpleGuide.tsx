@@ -40,31 +40,31 @@ const CONCEPTS: readonly Concept[] = [
   },
   {
     term: "ZTA 26-06 & Ordinance 20-36 (Oct 2026 Law)",
-    body: "The big rulebook update for Montgomery County that started on October 5, 2026. It deleted the old 1,200 sq ft size cap so your backyard house can now be up to 75% as big as your main house, and shrunk side/rear yard spacing to 5 feet in R-40, R-60, and R-90 neighborhoods.",
+    body: "The Montgomery County rule update that started on October 5, 2026. It dropped the old 1,200 sq ft size cap, so an ADU can now be up to 75% as big as your main house. A backyard ADU now follows the same spacing, height and coverage rules as any other backyard building in your zone, like a garage or shed.",
     keywords: "zoning text amendment law size limit 75 percent",
     Icon: ScrollText,
   },
   {
-    term: "Bill 41-26 (Dec 1, 2026 Veto Override)",
-    body: "The newest county law passed on December 1, 2026. Before this, the county forced you to live on the property yourself if you rented out an ADU. Now you don't have to live there—you can rent out both homes (up to 2 ADUs total per owner).",
+    term: "Bill 41-26 (passed over a veto Dec 1, 2026)",
+    body: "A new county law that will let owners rent out both the house and the ADU without living there, with a limit of 2 ADUs per owner. It is not in effect yet: until it is (likely early 2027), an owner still has to live in the house or the ADU.",
     keywords: "owner occupancy veto council landlord cap",
     Icon: Gavel,
   },
   {
-    term: "Setbacks (5 ft / 12 ft / 17 ft)",
-    body: "The invisible 'no-build buffer zone' between your backyard cottage and your neighbor's fence. Think of it like personal space so roofs aren't touching the property line.",
+    term: "Setbacks (5 ft is only the starting point)",
+    body: "The distance your backyard building must keep from the property line. In R-60 and R-90 it starts at 5 feet, but it grows as the building gets taller or longer: a 20-foot-tall cottage needs at least 15 feet. Easements, trees and the design itself often push it farther.",
     keywords: "distance property line yard spacing variance",
     Icon: Ruler,
   },
   {
-    term: "Lot Coverage (10% to 35%)",
+    term: "Lot Coverage (15% to 35%)",
     body: "How much of your yard is allowed to have a roof over it. If you have a 10,000 sq ft yard with a 35% limit, your main house + backyard cottage combined can't cover more than 3,500 sq ft of grass.",
     keywords: "footprint roof yard percent",
     Icon: LayoutGrid,
   },
   {
     term: "DHCA (Dept. of Housing & Community Affairs)",
-    body: "The county's landlord licensing office. You MUST get their $615 Class 3 license and put a notice sign in your front yard for 30 days BEFORE the building department will approve your construction permit.",
+    body: "The county's housing licensing office. You apply to them first ($615), put their notice sign in your yard for at least 30 days, and they inspect. Their inspection report goes with your building permit application. They inspect again at the end and issue the license.",
     keywords: "license rental sign notice landlord fee",
     Icon: Building2,
   },
@@ -82,13 +82,13 @@ const CONCEPTS: readonly Concept[] = [
   },
   {
     term: "NFPA 13D Fire Sprinklers",
-    body: "Indoor ceiling water sprinklers (like in hotels, but smaller for houses). Montgomery County requires them inside every new detached backyard cottage or garage conversion to keep people safe.",
+    body: "Indoor ceiling water sprinklers (like in hotels, but smaller for houses). Montgomery County requires them in every detached ADU. A basement or attached ADU needs them only if the main house already has them.",
     keywords: "sprinkler fire safety",
     Icon: ShowerHead,
   },
   {
     term: "65% AMI Affordable Fee Waiver",
-    body: "AMI means 'Area Median Income.' If you promise to rent your backyard cottage at a lower, affordable rate for 10 years to someone making 65% or less of the local median income, the county waives your $615 DHCA fee and DPS building permit fees ($0).",
+    body: "AMI means 'Area Median Income.' Once Bill 41-26 takes effect, if you promise to rent your ADU at an affordable rate for 10 years to someone making 65% or less of the local median income, the county waives the $615 DHCA fee and the DPS building permit fee.",
     keywords: "affordable rent income fee waiver discount",
     Icon: BadgePercent,
   },
@@ -100,16 +100,17 @@ const CONCEPTS: readonly Concept[] = [
   },
   {
     term: "OCR (Optical Character Recognition)",
-    body: "Software that reads text out of flat photos or old scanned government PDFs. Thousands of old county zoning rulings are trapped as unsearchable pictures—which is why local GPU compute is needed to unlock them.",
-    keywords: "scan scanned pdf marker surya gpu variance",
+    body: "Software that reads text out of photos or scanned PDFs. Many Board of Appeals rulings are posted as scans, so PermitClear ran them through OCR (Tesseract, on an ordinary computer) to make them readable.",
+    keywords: "scan scanned pdf tesseract variance",
     Icon: ScanText,
   },
 ];
 
 const STEPS = [
-  { title: "Yard Sign & DHCA License", detail: "Get the $615 license and keep the notice sign up for 30 days.", time: "30 days" },
-  { title: "WSSC Pipe Check & DPS Blueprints", detail: "The water company checks your pipe; county inspectors review your plans.", time: "6–10 weeks" },
-  { title: "Build & Final Inspection", detail: "Build it, pass the inspections, then get your rental license.", time: "Months" },
+  { title: "Survey & Design", detail: "Get a survey, then an architect and engineers draw it. Construction is the biggest cost.", time: "6–12 weeks" },
+  { title: "DHCA Application, Sign & Inspection", detail: "Apply to DHCA ($615), post the yard sign for 30+ days, get their preliminary inspection report.", time: "6–8 weeks" },
+  { title: "DPS & WSSC Permits", detail: "File the building permit with DHCA's report; get WSSC plumbing permits.", time: "6–10 weeks" },
+  { title: "Build, Inspect, License", detail: "Build, pass DPS inspections, then DHCA inspects again and issues the license.", time: "Months" },
 ] as const;
 
 const grid: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.065 } } };
@@ -251,22 +252,22 @@ function Timeline({ onDone }: { onDone: () => void }) {
   const [reached, setReached] = useState(0);
   // Only re-render when a step is reached, not on every scroll frame.
   useMotionValueEvent(progress, "change", (v) => {
-    const next = v > 0.92 ? 3 : v > 0.45 ? 2 : v > 0.02 ? 1 : 0;
+    const next = v > 0.92 ? 4 : v > 0.62 ? 3 : v > 0.3 ? 2 : v > 0.02 ? 1 : 0;
     setReached((r) => (r === next ? r : next));
   });
 
   return (
     <section ref={ref} aria-labelledby="timeline-h" className="rounded-2xl border border-hairline bg-card p-6 sm:p-8">
       <h2 id="timeline-h" className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-semibold tracking-[-0.02em]">
-        The 3 big steps, in order
+        The 4 big steps, in order
       </h2>
       <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-        You can&apos;t skip ahead. The county checks each step before it lets you start the next one.
+        DHCA comes before DPS, and no construction starts before DHCA&apos;s first inspection. Times are rough planning figures.
       </p>
 
       <div className="relative mt-8">
         {/* Horizontal track (md+) */}
-        <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-5 hidden h-[3px] rounded-full bg-hairline md:block">
+        <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-[3px] rounded-full bg-hairline md:block">
           <motion.div className="h-full origin-left rounded-full bg-pass" style={{ scaleX: progress }} />
         </div>
         {/* Vertical track (mobile) */}
@@ -274,7 +275,7 @@ function Timeline({ onDone }: { onDone: () => void }) {
           <motion.div className="w-full origin-top rounded-full bg-pass" style={{ scaleY: progress, height: "100%" }} />
         </div>
 
-        <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
+        <ol className="relative grid gap-8 md:grid-cols-4 md:gap-6">
           {STEPS.map((s, i) => {
             const done = reached > i;
             return (

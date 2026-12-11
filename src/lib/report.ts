@@ -18,7 +18,7 @@ export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new 
           ? "Deterministic engine (generic ruleset engine)"
           : "Deterministic engine"
     }`,
-    `**Confidence:** ${r.confidenceScore}% (${r.confidenceReason})`,
+    `**Screen confidence:** ${r.confidenceScore}% (${r.confidenceReason})`,
     "",
     "## Summary",
     r.plainEnglishSummary,
@@ -26,6 +26,19 @@ export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new 
     `**Estimated timeline:** ${r.estimatedTimeline}`,
     "",
     ...softCostsToMarkdown(r.softCostSummary),
+    ...(r.projectBudget
+      ? [
+          "## Whole-project budget (planning ranges)",
+          "| Item | Range | Basis |",
+          "| --- | --- | --- |",
+          ...r.projectBudget.lines.map((l) => `| ${esc(l.label)}${l.largest ? " (largest cost)" : ""} | ${money(l.lowUsd, l.highUsd)} | ${esc(l.basis)} |`),
+          `| **Planning total** | **${money(r.projectBudget.totalLowUsd, r.projectBudget.totalHighUsd)}** | |`,
+          "",
+          r.projectBudget.note,
+          "",
+        ]
+      : []),
+    ...(r.limits?.length ? ["## What this screen cannot check", ...r.limits.map((l) => `- ${l}`), ""] : []),
     "## Rule audit",
     "| Rule | Status | Finding | Citation |",
     "| --- | --- | --- | --- |",
@@ -69,3 +82,5 @@ export function checklistToMarkdown(r: ReportView, done: ReadonlySet<number> = n
 }
 
 const esc = (s: string) => s.replace(/\|/g, "\\|");
+const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const money = (lo: number, hi: number) => (Math.round(lo) === Math.round(hi) ? usd(lo) : `${usd(lo)}–${usd(hi)}`);

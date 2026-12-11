@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useDeferredValue, useId, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, FileSearch, Gavel, Play, ScanLine } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileSearch, Gavel, Play, ScanLine, Search, X } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
 import type { BottleneckTag, PrecedentOutcome, PrecedentRecord } from "@/types/precedent";
 import type { Scenario } from "@/lib/scenario";
@@ -30,6 +30,20 @@ const OUTCOME: Record<PrecedentOutcome, string> = {
 };
 
 const PAGE = 10;
+
+/** Text a search looks through: case number, zone, outcome, date, tags, summary, holding and cited sections. */
+const haystack = (p: PrecedentRecord) =>
+  [p.caseNumber, p.zone ?? "", p.outcome, p.decisionDate ?? "", p.bottleneckTags.join(" "), p.mentionsAdu ? "adu accessory dwelling" : "", p.summary, p.verbatimHolding ?? "", p.citations.join(" "), p.illustrative?.title ?? ""]
+    .join(" ")
+    .toLowerCase();
+
+/** Every word must appear somewhere in the record. */
+const matchesQuery = (p: PrecedentRecord, q: string) => {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const h = haystack(p);
+  return words.every((w) => h.includes(w));
+};
 /** Keep zone names like "R-60" on one line. */
 const nb = (s: string) => s.replace(/\b(R|RE|RC|CRT)-(\d+)/g, "$1‑$2");
 const dateText = (iso: string) =>
@@ -63,6 +77,8 @@ export function VariancePrecedents({
   const [filter, setFilter] = useState<Filter>("any");
   const [open, setOpen] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const [query, setQuery] = useState("");
+  const q = useDeferredValue(query.trim());
   const { loadScenario } = useMode();
   const ids = useId();
 
@@ -70,7 +86,8 @@ export function VariancePrecedents({
   // "All" lists the labeled templates first, so switching to it visibly adds them.
   const pool = source === "ocr" ? precedents.filter((p) => !isTemplate(p)) : [...precedents.filter(isTemplate), ...precedents.filter((p) => !isTemplate(p))];
   const active = FILTERS.find((f) => f.id === filter) ?? FILTERS[0]!;
-  const visible = pool.filter((p) => active.match(p.record));
+  const searched = pool.filter((p) => matchesQuery(p.record, q));
+  const visible = searched.filter((p) => active.match(p.record));
   const ocrCount = precedents.filter((p) => p.record.status !== "template-awaiting-ocr").length;
 
   return (
@@ -116,11 +133,40 @@ export function VariancePrecedents({
         </p>
       </div>
 
+      <div className="relative mt-3 max-w-[560px]">
+        <label htmlFor={`${ids}-q`} className="sr-only">
+          Search rulings
+        </label>
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+        <input
+          id={`${ids}-q`}
+          type="search"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setShown(PAGE);
+          }}
+          placeholder="Search by case number, zone, words in the ruling or code section, e.g. R-60 garage setback"
+          className="h-10 w-full rounded-lg border border-hairline bg-white pl-9 pr-9 text-[13.5px] text-ink outline-none placeholder:text-[#94A3B8] focus:border-ink"
+          data-testid="precedent-search"
+        />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted hover:bg-canvas hover:text-ink"
+            aria-label="Clear search"
+          >
+            <X className="size-3.5" aria-hidden />
+          </button>
+        ) : null}
+      </div>
+
       <LayoutGroup id="precedent-filters">
         <div role="radiogroup" aria-label="Filter rulings" className="mt-3 flex flex-wrap gap-1.5">
           {FILTERS.map((f) => {
             const on = f.id === filter;
-            const count = pool.filter((p) => f.match(p.record)).length;
+            const count = searched.filter((p) => f.match(p.record)).length;
             return (
               <motion.button
                 key={f.id}
@@ -278,6 +324,11 @@ export function VariancePrecedents({
           );
         })}
       </ul>
+      {visible.length === 0 ? (
+        <p className="mt-4 rounded-xl border border-dashed border-hairline px-4 py-6 text-center text-[13.5px] text-muted">
+          No rulings match{q ? ` “${q}”` : ""}{filter !== "any" ? ` with the ${active.label.toLowerCase()} filter` : ""}. Try fewer words.
+        </p>
+      ) : null}
 
       {visible.length > shown ? (
         <div className="mt-4 text-center">
