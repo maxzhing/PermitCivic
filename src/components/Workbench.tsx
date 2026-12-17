@@ -213,6 +213,7 @@ function MocoWorkbench({
   const [upload, setUpload] = useState<{ status: "idle" | "reading" | "error"; message?: string }>({ status: "idle" });
   const [dragOver, setDragOver] = useState(false);
   const [params, setParams] = useState<Params>(DEFAULT_PARAMS);
+  const [moreOpen, setMoreOpen] = useState(false);
   // The inputs of the run on screen, so "Copy Shareable Link" reproduces that report even if the
   // form has been edited since.
   const [runParams, setRunParams] = useState<Params | null>(null);
@@ -629,6 +630,16 @@ function MocoWorkbench({
                 </div>
               ) : null}
 
+              <details
+                className="group/more rounded-lg border border-hairline sm:col-span-2"
+                // Stays open while it holds a value that changes the result, so nothing set is hidden.
+                open={moreOpen || params.affordable || toNum(params.existingAdus) > 0}
+                onToggle={(e) => setMoreOpen((e.currentTarget as HTMLDetailsElement).open)}
+              >
+                <summary className="cursor-pointer px-3.5 py-2.5 text-[13px] font-medium text-ink-2 hover:text-ink">
+                  More details (optional): other ADUs you own, affordable rent, your goal
+                </summary>
+                <div className="grid gap-4 border-t border-hairline p-3.5 sm:grid-cols-2">
               <Field label="ADUs you already own in the county" htmlFor={`${ids}-owned`}>
                 <NumberInput id={`${ids}-owned`} value={params.existingAdus} onChange={(v) => set("existingAdus", v)} unit="units" />
               </Field>
@@ -651,6 +662,8 @@ function MocoWorkbench({
                   className={`${inputCls} h-auto resize-y py-2 leading-relaxed`}
                 />
               </Field>
+                </div>
+              </details>
             </div>
           </section>
 
@@ -676,7 +689,7 @@ function MocoWorkbench({
 
         <div className="flex flex-col gap-3 border-t border-hairline bg-canvas/60 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
           <p className="text-[12.5px] text-muted">
-            Rules run locally against the open dataset first. Gemini only rewrites the explanation when a key is configured.
+            The check runs on the open, cited rule set. An optional AI summary can reword the explanation; it never changes the result.
           </p>
           <motion.button
             type="button"

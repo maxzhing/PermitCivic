@@ -781,23 +781,11 @@
         }
       },
       "confidenceModel": {
-        "description": "How complete and checkable the inputs are, not the odds of approval. A screen cannot see easements, slopes, trees, utilities or covenants, so it tops out below certainty.",
-        "base": 58,
+        "description": "How complete and checkable the inputs and the compiled rules are, not the odds of approval. Documents do not count: the zoning check never reads them. A screen cannot see easements, slopes, trees, utilities or covenants, so it tops out below certainty.",
+        "base": 60,
         "min": 52,
         "max": 88,
         "adjustments": [
-          {
-            "id": "TEXT_LAYER",
-            "points": 12,
-            "when": "The selected document has a text layer (charCount >= 100)",
-            "reason": "text-layer document verified"
-          },
-          {
-            "id": "SCANNED_PDF",
-            "points": -10,
-            "when": "The selected document is a flat scan (charCount < 100)",
-            "reason": "scanned PDF lacks text layer"
-          },
           {
             "id": "SITE_GEOMETRY",
             "points": 9,
@@ -813,14 +801,26 @@
           {
             "id": "VERIFIED_ZONE",
             "points": 7,
-            "when": "Zone is one of the 7 districts in this dataset",
-            "reason": "zone is a verified district"
+            "when": "Zone's accessory standards were read from its DPS development-standards sheet (zones[zone].detachedAdu.verified)",
+            "reason": "zone standards read from the DPS sheet"
+          },
+          {
+            "id": "SETBACK_INPUTS",
+            "points": 6,
+            "when": "ADU height and longest wall are both entered, or the structure needs no accessory setback check (attached ADU, or a garage built before May 31, 2012)",
+            "reason": "setbacks computed from height and wall length, not assumed"
           },
           {
             "id": "UNINCORPORATED",
             "points": 4,
             "when": "Project is in unincorporated Montgomery County",
             "reason": "county jurisdiction confirmed"
+          },
+          {
+            "id": "UNVERIFIED_ZONE",
+            "points": -6,
+            "when": "Zone's accessory standards are assumed, not yet read from the DPS sheet (R-40, RE-2C)",
+            "reason": "zone standards not yet verified"
           },
           {
             "id": "ESTATE_WELL_SEPTIC",
@@ -840,7 +840,7 @@
             "id": "OWNERSHIP_CAP",
             "score": 96,
             "when": "Owner already holds 2 or more ADUs",
-            "reason": "Statutory 2-ADU ownership cap verified in Bill 41-26"
+            "reason": "2-ADU per-owner cap in Bill 41-26 (applies once the bill takes effect)"
           }
         ]
       },

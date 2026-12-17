@@ -106,18 +106,18 @@ The confidence score is computed by the engine from what it actually knows, not 
 
 | Signal | Effect |
 | --- | --- |
-| Base | 58 |
-| Document has a text layer (≥ 100 characters) | +12 |
-| Scanned PDF (< 100 characters) | −10, "scanned PDF lacks text layer" |
+| Base | 60 |
 | Lot size and main house size both provided, and the estimated footprint is smaller than the lot | +9 |
 | ADU floor area provided | +6 |
-| Zone is one of the 7 verified districts | +7 |
+| Zone's accessory standards read from its DPS development-standards sheet | +7 |
+| ADU height and longest wall entered (or no setback check applies: attached ADU, pre-2012 garage) | +6 |
 | Unincorporated county (no municipal overlay) | +4 |
+| Zone standards assumed, not yet read from the DPS sheet (R-40, RE-2C) | −6 |
 | RE-1 / RE-2 / RE-2C | −6, "on-site well & septic capacity requires DPS field test" |
 | **Override:** Rockville or Gaithersburg | 97, "Statutory municipal carve-out verified in MoCo Code § 59.3.3.3.A" |
-| **Override:** owner already holds 2 or more ADUs | 96, "Statutory 2-ADU ownership cap verified in Bill 41-26" |
+| **Override:** owner already holds 2 or more ADUs | 96, the Bill 41-26 cap (once in effect) |
 
-The result is clamped to 52–98, and `confidenceReason` lists each adjustment that applied (for the R-60 cottage preset, 96: "Base 58: text-layer document verified (+12), lot and main house size provided (+9), ADU size provided (+6), zone is a verified district (+7), county jurisdiction confirmed (+4)."). Overrides exist because a statutory carve-out or cap is a certain answer regardless of document quality.
+The document is not scored: the zoning check never reads it, only the optional AI summary does. The result is clamped to the model's range (52–88), and `confidenceReason` lists each adjustment that applied. Overrides exist because a statutory carve-out or cap is a certain answer regardless of the other inputs.
 
 ## Shareable links
 
@@ -326,7 +326,7 @@ export interface AnalysisReport {
   hiddenTraps: Array<{ title: string; explanation: string; ruleCitation: string; estimatedCostImpact: string }>;
   actionChecklist: Array<{ stepNumber: number; action: string; agency: "DHCA" | "DPS" | "WSSC" | "Municipality"; requiredFormOrDoc: string; estimatedFee: string; proTip: string }>;
   questionsToAskInspector: string[];
-  softCostSummary: SoftCostSummary; // filing fee lines, hardware range, savings range (see Soft-cost summary)
+  softCostSummary: SoftCostSummary; // filing fee lines and hardware range (see Fees and whole-project budget)
 }
 ```
 

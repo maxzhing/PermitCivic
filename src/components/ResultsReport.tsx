@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useReducedMotion, type Variants } from "framer-motion";
-import { Check, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, PiggyBank, Receipt } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { Check, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, Receipt } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
 import type { AuditData } from "@/lib/audit";
 import { ExportAuditButton } from "./AuditSheet";
 import { checklistToMarkdown, reportToMarkdown } from "@/lib/report";
-import { feeBreakdown, feeTotal, feeWaived, hardwareRange, savingsRange } from "@/lib/softCosts";
+import { feeBreakdown, feeTotal, feeWaived, hardwareRange } from "@/lib/softCosts";
 import type { ProjectBudget, ReportView, RuleStatus, SoftCostSummary, Verdict } from "@/lib/types";
 
 const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
@@ -55,45 +55,6 @@ const trap: Variants = {
  * Counts 0 -> value over 550ms. Writes straight to the DOM node, so the 30-odd frames of the
  * count do not re-render the report. Screen readers get the final value from the sr-only copy.
  */
-function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (reduce) {
-      node.textContent = `${value}${suffix}`;
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 0.55,
-      ease: EASE_OUT,
-      onUpdate: (v) => {
-        node.textContent = `${Math.round(v)}${suffix}`;
-      },
-    });
-    // Frames can pause (background tab, throttled renderer); the score must still land.
-    const settle = window.setTimeout(() => {
-      controls.stop();
-      node.textContent = `${value}${suffix}`;
-    }, 600);
-    return () => {
-      controls.stop();
-      window.clearTimeout(settle);
-    };
-  }, [value, suffix, reduce]);
-  return (
-    <>
-      {/* Starts at 0 so there is no one-frame flash of the final value; React never rewrites
-          this text afterwards because the rendered string does not change. */}
-      <span ref={ref} aria-hidden>
-        {reduce ? `${value}${suffix}` : `0${suffix}`}
-      </span>
-      <span className="sr-only">{`${value}${suffix}`}</span>
-    </>
-  );
-}
-
 /** Clipboard write with a fallback for browsers or frames where the async API is blocked. */
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -153,16 +114,15 @@ function MorphButton({
   );
 }
 
-/** Three-up money strip under the verdict: filing fees, mandated hardware, rework avoided. */
+/** Two-up money strip under the verdict: known filing fees and mandated hardware. */
 function SoftCostStrip({ s }: { s: SoftCostSummary }) {
   const total = feeTotal(s);
   const waived = feeWaived(s);
   const hardware = hardwareRange(s);
-  const savings = savingsRange(s);
   const cells = [
     {
       Icon: Receipt,
-      label: s.filingFees.title ?? "County & utility filing fees",
+      label: s.filingFees.title ?? "Known filing fees (partial)",
       value: total ?? s.filingFees.unsetValue ?? "Set by the city",
       tone: "text-ink",
       detail: feeBreakdown(s),
@@ -178,19 +138,6 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
       extra: "",
       note: s.hardware.note,
     },
-    ...(s.savings && savings
-      ? [
-          {
-            Icon: PiggyBank,
-            label: "Est. pre-construction savings",
-            value: savings,
-            tone: "text-[#047857]",
-            detail: "Architectural revision fees avoided",
-            extra: "",
-            note: s.savings.note,
-          },
-        ]
-      : []),
   ];
   return (
     <motion.section
@@ -204,7 +151,7 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
         <h3 id="costs-h" className="text-[15px] font-semibold">
           Permit and license fees
         </h3>
-        <p className="text-[12.5px] text-muted">From the open ruleset; estimates are labeled. Confirm with each agency.</p>
+        <p className="text-[12.5px] text-muted">Not the full cost of filing: some permits are listed without amounts. Confirm each fee with the agency.</p>
       </header>
       <dl className={`grid divide-y divide-hairline md:divide-x md:divide-y-0 ${cells.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {cells.map(({ Icon, label, value, tone, detail, extra, note }) => (
@@ -364,9 +311,6 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
                     <li key={l}>{l}</li>
                   ))}
                 </ul>
-                <p className="mt-2 text-[12.5px] text-muted">
-                  &ldquo;Likely allowed&rdquo; is the strongest answer a screen can give. A survey, a designer and the county&apos;s review settle the rest.
-                </p>
               </details>
             ) : null}
           </div>
@@ -375,7 +319,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
               <div className="flex items-baseline justify-between text-[12.5px] text-ink-2">
                 <span title="How complete and checkable your inputs are, not the odds of approval">Screen confidence</span>
                 <span className="font-mono text-[20px] font-semibold text-ink tabular">
-                  <CountUp value={report.confidenceScore} suffix="%" />
+                  {report.confidenceScore}%
                 </span>
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white">
@@ -408,11 +352,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
               <div className="flex justify-between gap-3">
                 <dt className="text-muted">Mode</dt>
                 <dd className="text-right font-medium text-ink">
-                  {report.analysisMode === "GEMINI_ENRICHED"
-                    ? `Rules + ${report.geminiModel ?? "Gemini"}`
-                    : report.analysisMode === "GENERIC_ENGINE"
-                      ? "Generic rule engine"
-                      : "Rule engine only"}
+                  {report.analysisMode === "GEMINI_ENRICHED" ? "Rule check + AI summary" : "Rule check"}
                 </dd>
               </div>
             </dl>
@@ -595,6 +535,16 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
               </>
             ) : null}
             {report.disclaimer ? <p className={`text-[12.5px] leading-relaxed text-muted ${report.unverified.length ? "mt-3" : ""}`}>{report.disclaimer}</p> : null}
+            <p className="mt-3 text-[12.5px] text-muted" data-testid="report-rule-link">
+              See a rule, fee or citation that looks wrong?{" "}
+              <a
+                href={`mailto:civicpermit@gmail.com?subject=${encodeURIComponent(`PermitClear rule report (dataset v${report.dataset.datasetVersion})`)}`}
+                className="font-medium text-ink underline decoration-hairline underline-offset-[3px] hover:decoration-ink"
+              >
+                Report it to civicpermit@gmail.com
+              </a>
+              .
+            </p>
           </motion.section>
         ) : null}
       </motion.div>

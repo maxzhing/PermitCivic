@@ -33,11 +33,8 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           transition={{ duration: 0.48, delay: 0.16, ease: EASE_OUT }}
           className="mt-5 max-w-[64ch] text-[17px] leading-relaxed text-ink-2"
         >
-          The zoning code is online. What takes time is applying it to one lot: the ADU rules, your zone&apos;s accessory-building
-          setbacks (which grow with height and length), coverage, parking, and the order DHCA and DPS want things filed. Enter
-          your numbers and PermitClear checks them, cites each section, lists the filing steps and sketches a whole-project
-          budget. It is a first screen, not a design or a county decision: a survey, an architect and the county&apos;s review
-          settle the rest.
+          The zoning code is online; applying it to one lot is the hard part. Enter your numbers and PermitClear checks setbacks,
+          height, coverage and parking, cites each rule, lists the permits in filing order and sketches a whole-project budget.
         </motion.p>
         <motion.ul
           initial={{ opacity: 0, y: 12 }}
@@ -55,7 +52,7 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           </li>
           <li className="rounded-xl border border-hairline bg-card/80 px-4 py-3">
             <span className="block font-semibold text-ink">What it is not</span>
-            A site plan, a design or a permit. &ldquo;Likely allowed&rdquo; is the strongest answer it gives.
+            A site plan, a design or a permit. A survey, an architect and the county&apos;s review make the real call.
           </li>
         </motion.ul>
       </div>
