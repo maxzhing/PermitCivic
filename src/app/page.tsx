@@ -59,9 +59,9 @@ const costHints: CostHints = {
   transit: `-${RULES.parking.requiredSpacesOutsideTransitArea} required parking space (PARK-01)`,
 };
 
-// "Verify or Report a Zoning Rule": set NEXT_PUBLIC_FEEDBACK_EMAIL in Vercel to route reports to a maintainer inbox.
-// Without it, the link still opens a pre-filled email with the recipient left blank.
-const FEEDBACK_EMAIL = process.env.NEXT_PUBLIC_FEEDBACK_EMAIL?.trim() ?? "";
+// "Verify or Report a Zoning Rule" opens a pre-filled email to the maintainer inbox.
+// NEXT_PUBLIC_FEEDBACK_EMAIL in Vercel overrides the address.
+const FEEDBACK_EMAIL = process.env.NEXT_PUBLIC_FEEDBACK_EMAIL?.trim() || "civicpermit@gmail.com";
 const FEEDBACK_HREF = `mailto:${encodeURIComponent(FEEDBACK_EMAIL).replace("%40", "@")}?${new URLSearchParams({
   subject: `PermitClear rule report (dataset v${RULES.datasetVersion})`,
   body: [
@@ -351,6 +351,13 @@ export default function Home() {
                 <MessageSquareWarning className="size-4" aria-hidden />
                 Verify or Report a Zoning Rule
               </a>
+              <p className="mt-3 text-[12.5px] text-muted">
+                Maintained by an independent developer, not by Montgomery County or D.C. Contact:{" "}
+                <a href={`mailto:${FEEDBACK_EMAIL}`} className="font-medium text-ink underline decoration-hairline underline-offset-[3px] hover:decoration-ink">
+                  {FEEDBACK_EMAIL}
+                </a>
+                . Montgomery County rules last reviewed {RULES.verification.lastReviewed}.
+              </p>
             </div>
           </div>
           <div>

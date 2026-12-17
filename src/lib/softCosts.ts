@@ -48,7 +48,6 @@ export function softCostsToMarkdown(s: SoftCostSummary): string[] {
     "## Upfront regulatory and soft costs",
     `- **${s.filingFees.title ?? "County and utility filing fees"}:** ${total ? `${total} (${feeBreakdown(s)})` : feeBreakdown(s)}${waived ? `; ${waived}` : ""}. ${s.filingFees.note}`,
     `- **Code-mandated hardware:** ${hardwareRange(s) ? `${hardwareRange(s)}: ${s.hardware.label}` : s.hardware.label}. ${s.hardware.note}`,
-    ...(s.savings ? [`- **Estimated pre-construction savings:** ${savingsRange(s)} in architectural revision fees avoided (estimate). ${s.savings.note}`] : []),
     "",
   ];
 }

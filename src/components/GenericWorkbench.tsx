@@ -257,8 +257,13 @@ export function GenericWorkbench({ view }: { view: GenericRulesetView }) {
       <div className="overflow-hidden rounded-2xl border border-hairline bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-28px_rgba(15,23,42,0.18)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline px-5 py-3.5 sm:px-6">
           <h2 className="text-[15px] font-semibold">Diagnostic workbench · {view.jurisdictionName}</h2>
-          <p className="text-[13px] text-muted">Generic engine over the unified ruleset. No document step: the code itself is the source.</p>
+          <p className="text-[13px] text-muted">Checked against the zoning regulations themselves; no document step.</p>
         </div>
+        <p className="border-b border-hairline bg-[#FFFBEB] px-5 py-2.5 text-[12.5px] leading-snug text-ink-2 sm:px-6" data-testid="secondary-ruleset-note">
+          <span className="font-semibold text-ink">Less detailed than Montgomery County.</span> This rule set checks zoning. It has
+          only the zoning-relief fee, no building-permit fee schedule, whole-project budget or building-code checks yet, and items
+          marked &ldquo;not verified&rdquo; in the report have not been checked against the primary text. Reviewed {view.lastReviewed}.
+        </p>
 
         <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:border-r">

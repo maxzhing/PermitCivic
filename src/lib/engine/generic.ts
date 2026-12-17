@@ -495,7 +495,7 @@ export function runGenericEngine(rawInputs: Partial<GenericInputs> & { jurisdict
   const caughtRuleIds = design ? [...new Set(rows.filter((x) => x.status !== "PASS" && design.designRuleIds.includes(x.ruleId)).map((x) => x.ruleId))] : [];
   const softCostSummary: SoftCostSummary = {
     filingFees: {
-      title: "Filing fees in the code",
+      title: "Known filing fees (partial)",
       unsetValue: "Not in the code",
       lines,
       totalUsd: known.length ? known.reduce((n, l) => n + (l.usd ?? 0), 0) : null,

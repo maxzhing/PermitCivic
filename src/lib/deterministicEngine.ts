@@ -10,7 +10,6 @@ import {
   type AnalysisReport,
   type ChecklistStep,
   type DeterministicFlag,
-  type DocumentContext,
   type FeeLine,
   type HiddenTrap,
   type Municipality,
@@ -124,17 +123,17 @@ export interface Confidence {
   reason: string;
 }
 
-const LOCAL_OCR_CHARS = 100;
 const pts = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
 /**
  * Transparent confidence score, from the weights in confidenceModel of the dataset.
  * It rates how complete and verifiable the inputs are, not the odds of approval:
- * 58 base, then text layer +12 / scanned -10, site geometry +9, ADU size +6,
- * verified zone +7, unincorporated +4, estate well & septic -6; clamped to 52-98.
+ * 60 base, then site geometry +9, ADU size +6, zone read from its DPS sheet +7 (or -6 if
+ * assumed), setbacks computed from entered height and wall +6, unincorporated +4, estate
+ * well & septic -6; clamped to the model's min and max. The document is not scored.
  * Rockville/Gaithersburg (97) and the 2-ADU cap (96) are statutory, so they override.
  */
-export function computeConfidence(raw: Partial<StructuredInputs> | null | undefined, doc?: DocumentContext): Confidence {
+export function computeConfidence(raw: Partial<StructuredInputs> | null | undefined): Confidence {
   const m = RULES.confidenceModel;
   const src = raw ?? {};
   const adj = (id: string) => {
@@ -169,7 +168,7 @@ export function computeConfidence(raw: Partial<StructuredInputs> | null | undefi
     parts.push(`${a.reason} (${pts(a.points)})`);
   };
 
-  apply((doc?.charCount ?? 0) >= LOCAL_OCR_CHARS ? "TEXT_LAYER" : "SCANNED_PDF");
+  // The document is not scored: the zoning check never reads it (only the optional AI summary does).
   // Lot and house sizes earn the geometry bonus only when they are physically possible together.
   if (positive(src.lotSizeSqFt) && positive(src.primaryDwellingSqFt)) {
     const footprint = Number(src.primaryDwellingSqFt) / 2 + (src.aduType !== "ATTACHED" && positive(src.sqft) ? Number(src.sqft) : 0);
@@ -177,8 +176,12 @@ export function computeConfidence(raw: Partial<StructuredInputs> | null | undefi
   }
   if (positive(src.sqft)) apply("ADU_SIZE");
   const zoneKnown = ZONES.includes(src.zone as ZoneId);
-  if (zoneKnown) apply("VERIFIED_ZONE");
+  const zoneVerified = zoneKnown && RULES.zones[src.zone as ZoneId].detachedAdu.verified;
+  if (zoneVerified) apply("VERIFIED_ZONE");
+  const noSetbackCheck = src.aduType === "ATTACHED" || (src.aduType === "GARAGE_CONVERSION" && src.garageBuiltBefore2012 === true);
+  if (noSetbackCheck || (positive(src.aduHeightFt) && positive(src.aduLongestWallFt))) apply("SETBACK_INPUTS");
   if (src.municipality === "UNINCORPORATED") apply("UNINCORPORATED");
+  if (zoneKnown && !zoneVerified) apply("UNVERIFIED_ZONE");
   if (zoneKnown && RULES.zones[src.zone as ZoneId].estateZone) apply("ESTATE_WELL_SEPTIC");
 
   const clamped = Math.max(m.min, Math.min(m.max, score));
@@ -186,8 +189,8 @@ export function computeConfidence(raw: Partial<StructuredInputs> | null | undefi
   return { score: clamped, reason: `Base ${m.base}: ${parts.join(", ")}${clampNote}.` };
 }
 
-export function runDeterministicChecks(raw: Partial<StructuredInputs>, doc?: DocumentContext): AnalysisReport {
-  const confidence = computeConfidence(raw, doc);
+export function runDeterministicChecks(raw: Partial<StructuredInputs>): AnalysisReport {
+  const confidence = computeConfidence(raw);
   const input = normalizeInputs(raw);
   const { municipality, zone, aduType, primaryDwellingSqFt, lotSizeSqFt, nearTransit, sprinklersPlanned, existingAdusOwned } = input;
   const carve = RULES.municipalCarveOuts[municipality];
@@ -850,7 +853,7 @@ function summarize(
     : "";
   const lead =
     verdict === "LIKELY ALLOWED"
-      ? `A ${what} in ${input.zone} (${where}) meets the county's zoning standards on the numbers you entered. That is as far as a screen can go: your plat, survey and design decide the rest.`
+      ? `A ${what} in ${input.zone} (${where}) meets the county's zoning standards on the numbers you entered. A survey and a design confirm it.`
       : verdict === "RESTRICTED"
         ? `A ${what} in ${input.zone} (${where}) does not fit the county rules as proposed.`
         : `A ${what} in ${input.zone} (${where}) can work if the items below are fixed.`;

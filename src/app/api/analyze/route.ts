@@ -48,8 +48,7 @@ export async function POST(request: Request) {
 
   // 1. Deterministic baseline: always computed, always returned if anything below fails.
   // Selectable characters decide the text-layer (+12) or scanned-PDF (-10) confidence adjustment.
-  const charCount = documentText.replace(/\s+/g, "").length;
-  const baseline = runDeterministicChecks(body.structuredInputs ?? {}, { charCount });
+  const baseline = runDeterministicChecks(body.structuredInputs ?? {});
 
   const base = {
     dataset: { datasetVersion: RULES.datasetVersion, ordinance: RULES.ordinance, effectiveDate: RULES.effectiveDate },
@@ -64,9 +63,9 @@ export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   let modeReason: string | undefined;
   if (!apiKey) {
-    modeReason = "No GEMINI_API_KEY is configured; showing the deterministic rule engine report.";
+    modeReason = "The AI summary is turned off. The rule check above is complete without it.";
   } else if (documentText.trim().length < LOCAL_OCR_THRESHOLD) {
-    modeReason = `The document has fewer than ${LOCAL_OCR_THRESHOLD} selectable characters, so there is no text for Gemini to read.`;
+    modeReason = "The document has no readable text, so there was nothing for the AI summary to read. The rule check above is complete without it.";
   } else {
     // Tries each model in geminiModelChain() (default gemini-3.5-flash-lite, then gemini-2.5-flash-lite).
     const enriched = await enrichWithGemini({ apiKey, baseline, documentText, documentTitle, userGoal });
@@ -76,7 +75,7 @@ export async function POST(request: Request) {
       return NextResponse.json(payload);
     }
     console.error(`[analyze] Falling back to the deterministic engine: ${enriched.reason}`);
-    modeReason = `${enriched.reason} Showing the deterministic rule engine report.`;
+    modeReason = "The AI summary was unavailable this time. The rule check above is complete without it.";
   }
 
   const draft = { ...baseline, analysisMode: "DETERMINISTIC_ENGINE" as const, modeReason, ...base };
