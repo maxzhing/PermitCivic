@@ -75,7 +75,9 @@ export async function POST(request: Request) {
       return NextResponse.json(payload);
     }
     console.error(`[analyze] Falling back to the deterministic engine: ${enriched.reason}`);
-    modeReason = "The AI summary was unavailable this time. The rule check above is complete without it.";
+    modeReason = enriched.overclaim
+      ? "The AI summary was left out because it claimed more than a screen can tell you. The rule check above is complete without it."
+      : "The AI summary was unavailable this time. The rule check above is complete without it.";
   }
 
   const draft = { ...baseline, analysisMode: "DETERMINISTIC_ENGINE" as const, modeReason, ...base };
