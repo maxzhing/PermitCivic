@@ -21,6 +21,12 @@ const OVERCLAIM_PATTERNS: readonly RegExp[] = [
   /\bno\s+(?:issues|problems|obstacles|concerns)\b/i,
 ];
 
+/**
+ * Under a stricter verdict a blocker is failing, so "meets the county's zoning standards" (or "fits the
+ * rules") is false even when the rest of the summary lists the blockers.
+ */
+const MEETS_STANDARDS = /\b(?:meets|satisfies|passes|fits|conforms to)\b[^.;:]{0,60}?\b(?:zoning|standards|rules|requirements|code)\b/i;
+
 /** Words that show a "likely allowed" summary still says it is a screen of the numbers entered. */
 const CAVEAT = /\bnumbers (?:you )?entered\b|\bon the numbers\b|\bsurvey\b|\bsite plan\b|\bscreen\b|\bdesign (?:will )?confirms?\b/i;
 
@@ -39,15 +45,19 @@ export function findOverclaim(text: string): string | null {
 export type SummaryCheck = { ok: true; text: string } | { ok: false; reason: string };
 
 /**
- * Decide whether a model-written summary may replace the engine's. Rejects overclaims and a
- * "likely allowed" that contradicts a stricter verdict; adds the screen caveat to a "likely
- * allowed" summary that dropped it.
+ * Decide whether a model-written summary may replace the engine's. Rejects overclaims, and a
+ * "likely allowed" or "meets the standards" under a stricter verdict; adds the screen caveat to a
+ * "likely allowed" summary that dropped it.
  */
 export function checkAiSummary(text: string, verdict: Verdict): SummaryCheck {
   const overclaim = findOverclaim(text);
   if (overclaim) return { ok: false, reason: `it said "${overclaim}"` };
   if (verdict !== "LIKELY ALLOWED" && /\blikely allowed\b/i.test(text)) {
     return { ok: false, reason: `it said "likely allowed" when the verdict is ${verdict}` };
+  }
+  if (verdict !== "LIKELY ALLOWED") {
+    const meets = MEETS_STANDARDS.exec(text);
+    if (meets) return { ok: false, reason: `it said "${meets[0]}" when the verdict is ${verdict}` };
   }
   if (verdict === "LIKELY ALLOWED" && !CAVEAT.test(text)) {
     return { ok: true, text: `${text.replace(/\s+$/, "")} ${SCREEN_CAVEAT}` };
