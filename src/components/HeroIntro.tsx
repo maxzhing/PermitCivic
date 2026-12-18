@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PlayCircle } from "lucide-react";
 import { EASE_OUT } from "@/lib/motion";
 import { MODE_ANCHOR_ID } from "./ModeContext";
 import { ModeTabs } from "./ModeTabs";
@@ -36,6 +37,20 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           The zoning code is online; applying it to one lot is the hard part. Enter your numbers and PermitClear checks setbacks,
           height, coverage and parking, cites each rule, lists the permits in filing order and sketches a whole-project budget.
         </motion.p>
+        <motion.a
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.48, delay: 0.18, ease: EASE_OUT }}
+          href="/demo.mp4"
+          target="_blank"
+          rel="noopener"
+          data-testid="demo-link"
+          className="mt-4 inline-flex items-center gap-2 rounded-full border border-hairline bg-card/80 px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <PlayCircle aria-hidden className="h-4 w-4" />
+          Watch the 1-minute demo
+          <span className="sr-only"> (video, opens in a new tab)</span>
+        </motion.a>
         <motion.ul
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
