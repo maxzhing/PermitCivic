@@ -38,7 +38,13 @@ const CONDITION_LIST: JsonSchema = {
   },
 };
 const nonNeg: JsonSchema = { type: "number", minimum: 0 };
+const nonNegOrNull: JsonSchema = { type: ["number", "null"], minimum: 0 };
 const pct: JsonSchema = { type: "number", minimum: 0, maximum: 100 };
+const pctOrNull: JsonSchema = { type: ["number", "null"], minimum: 0, maximum: 100 };
+const link: JsonSchema = { type: "string", pattern: "^https://" };
+const HOUSE_FORM = { type: "string", enum: ["DETACHED", "SEMI_DETACHED", "ROW"] } as const satisfies JsonSchema;
+/** A figure per structure type, e.g. a permit fee. */
+const BY_TYPE: JsonSchema = { type: "object", additionalProperties: false, properties: { DETACHED: nonNeg, ATTACHED: nonNeg, GARAGE_CONVERSION: nonNeg } };
 
 const ZONE: JsonSchema = {
   type: "object",
@@ -46,13 +52,41 @@ const ZONE: JsonSchema = {
   additionalProperties: false,
   properties: {
     label: text,
-    minLotSqFt: nonNeg,
-    maxLotCoveragePct: pct,
+    minLotSqFt: nonNegOrNull,
+    maxLotCoveragePct: pctOrNull,
+    coverageExcludesUnit: { type: "boolean" },
     rowHouseCoveragePct: pct,
     sideSetbackFt: nonNeg,
+    semiDetachedSideSetbackFt: nonNeg,
     rearSetbackFt: nonNeg,
-    maxHeightFt: { type: "number", minimum: 1 },
-    maxStories: { type: "integer", minimum: 1 },
+    setbackSteps: {
+      type: "array",
+      minItems: 1,
+      items: {
+        type: "object",
+        required: ["upToHeightFt", "sideFt", "rearFt"],
+        additionalProperties: false,
+        properties: {
+          upToHeightFt: { type: ["number", "null"], minimum: 1 },
+          upToStories: { type: "number", minimum: 1 },
+          sideFt: nonNeg,
+          rearFt: { type: ["number", "string"], minimum: 0, pattern: "^HEIGHT$" },
+        },
+      },
+    },
+    setbackGrowth: {
+      type: "object",
+      required: ["aboveHeightFt", "addFtPerFt"],
+      additionalProperties: false,
+      properties: { aboveHeightFt: nonNeg, addFtPerFt: nonNeg },
+    },
+    requiredRearYardFt: nonNeg,
+    accessoryFootprintSqFt: nonNeg,
+    maxHeightFt: { type: ["number", "null"], minimum: 1 },
+    maxStories: { type: "number", minimum: 1 },
+    minLotForAccessoryUnitSqFt: nonNeg,
+    minLotForAccessoryUnitCitation: text,
+    accessOptionIds: { type: "array", minItems: 1, items: text },
     minPrincipalGfaSqFt: nonNeg,
     minPrincipalGfaCitation: text,
     permission: {
@@ -142,12 +176,30 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       required: ["maxPctOfPrimary", "hardCapSqFt", "basis", "appliesTo", "citation"],
       additionalProperties: false,
       properties: {
-        maxPctOfPrimary: { type: "number", minimum: 1, maximum: 100 },
-        hardCapSqFt: { type: ["number", "null"], minimum: 0 },
+        maxPctOfPrimary: { type: ["number", "null"], minimum: 1, maximum: 100 },
+        hardCapSqFt: nonNegOrNull,
+        smallHouse: {
+          type: "object",
+          required: ["underSqFt", "maxPctOfPrimary", "hardCapSqFt"],
+          additionalProperties: false,
+          properties: {
+            underSqFt: nonNeg,
+            maxPctOfPrimary: { type: ["number", "null"], minimum: 1, maximum: 100 },
+            hardCapSqFt: nonNegOrNull,
+            appliesTo: { type: "array", minItems: 1, items: STRUCTURE },
+          },
+        },
+        wholeBasementAllowed: { type: "boolean" },
+        byRightMaxSqFt: nonNeg,
+        byRightCitation: text,
+        overLimit: { type: "string", enum: ["RELIEF", "NOT_PERMITTED"] },
         legacyCapRemoved: { type: "boolean" },
-        basis: { type: "string", enum: ["PRIMARY_DWELLING", "WHOLE_HOUSE"] },
+        basis: { type: "string", enum: ["PRIMARY_DWELLING", "WHOLE_HOUSE", "COMBINED", "HOUSE_FOOTPRINT"] },
+        houseAreaLabel: text,
         appliesTo: { type: "array", minItems: 1, items: STRUCTURE },
         citation: text,
+        note: text,
+        sourceUrl: link,
       },
     },
     accessoryBuilding: {
@@ -155,9 +207,28 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       required: ["maxFootprintSqFt", "maxFootprintPctOfRequiredRearYard", "maxStories", "permanentAccess", "citation"],
       additionalProperties: false,
       properties: {
-        maxFootprintSqFt: { type: ["number", "null"], minimum: 0 },
-        maxFootprintPctOfRequiredRearYard: { type: ["number", "null"], minimum: 0, maximum: 100 },
-        maxStories: { type: ["integer", "null"], minimum: 1 },
+        maxFootprintSqFt: nonNegOrNull,
+        maxFootprintPctOfRequiredRearYard: pctOrNull,
+        maxFootprintPctOfHouseFootprint: pct,
+        footprintCeilingPctOfHouse: pct,
+        footprintCeilingCitation: text,
+        maxRearYardCoveragePct: pct,
+        rearYardCoverageCitation: text,
+        combinedFootprintTiers: {
+          type: "array",
+          minItems: 1,
+          items: {
+            type: "object",
+            required: ["upToLotSqFt", "maxSqFt"],
+            additionalProperties: false,
+            properties: { upToLotSqFt: nonNegOrNull, maxSqFt: nonNeg },
+          },
+        },
+        combinedFootprintCitation: text,
+        minDistanceFromHouseFt: nonNeg,
+        notTallerThanHouse: { type: "boolean" },
+        sourceUrl: link,
+        maxStories: { type: ["number", "null"], minimum: 1 },
         permanentAccess: {
           type: ["object", "null"],
           required: ["options", "otherwise", "citation"],
@@ -181,8 +252,9 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       additionalProperties: false,
       properties: {
         triggerStructures: { type: "array", items: STRUCTURE },
-        estimatedCostRange: { type: "array", minItems: 2, maxItems: 2, items: nonNeg },
+        estimatedCostRange: { type: ["array", "null"], minItems: 2, maxItems: 2, items: nonNeg },
         citation: text,
+        sourceUrl: link,
       },
     },
     parking: {
@@ -191,9 +263,11 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       additionalProperties: false,
       properties: {
         aduSpacesRequired: { type: "integer", minimum: 0 },
-        transitExemptRadiusMiles: { type: ["number", "null"], minimum: 0 },
+        minOnSite: { type: "integer", minimum: 0 },
+        transitExemptRadiusMiles: nonNegOrNull,
         transitLabel: text,
         citation: text,
+        sourceUrl: link,
       },
     },
     licensingAndSequence: {
@@ -215,17 +289,21 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
               waitDays: { type: "integer", minimum: 0 },
               waitDaysMax: { type: "integer", minimum: 0 },
               feeUsd: nonNeg,
+              feeByTypeUsd: BY_TYPE,
               when: { type: "string", enum: ["ALWAYS", "ZONING_RELIEF", "RENTAL"] },
               citation: text,
               agencyShort: text,
               document: text,
               note: { type: "string" },
+              sourceUrl: link,
             },
           },
         },
         ownerOccupancyRequired: { type: "boolean" },
+        ownerOccupancyTiming: { type: "string", enum: ["ALWAYS", "AT_APPROVAL"] },
         ownerOccupancyWaivable: { type: "boolean" },
         ownerOccupancyCitation: text,
+        ownerOccupancySourceUrl: link,
         maxAdusPerOwner: { type: ["integer", "null"], minimum: 1 },
         maxAdusPerOwnerCitation: text,
       },
@@ -251,6 +329,40 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
       },
     },
     disclaimer: text,
+    houseForms: {
+      type: "object",
+      required: ["inDwelling", "accessoryBuilding", "citation"],
+      additionalProperties: false,
+      properties: {
+        inDwelling: { type: "array", items: HOUSE_FORM },
+        accessoryBuilding: { type: "array", items: HOUSE_FORM },
+        citation: text,
+        note: text,
+        sourceUrl: link,
+      },
+    },
+    occupancy: {
+      type: "object",
+      required: ["citation"],
+      additionalProperties: false,
+      properties: { maxBedrooms: { type: "integer", minimum: 1 }, maxPeople: { type: "integer", minimum: 1 }, citation: text, sourceUrl: link },
+    },
+    askAgency: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["ruleId", "rule", "ask", "citation", "when"],
+        additionalProperties: false,
+        properties: { ruleId: text, rule: text, ask: text, citation: text, when: CONDITION_LIST, sourceUrl: link },
+      },
+    },
+    sources: {
+      type: "array",
+      minItems: 1,
+      items: { type: "object", required: ["label", "url"], additionalProperties: false, properties: { label: text, url: link } },
+    },
+    coversPlaces: { type: "array", items: text },
+    drawing: { type: "object", required: ["frontYardFt"], additionalProperties: false, properties: { frontYardFt: nonNeg } },
     shortLabel: text,
     reliefBody: text,
     presets: {
@@ -283,8 +395,11 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
           houseSqFt: nonNeg,
           lotSqFt: nonNeg,
           lotWidthFt: nonNeg,
-          accessoryStories: { type: "integer", minimum: 1, maximum: 2 },
+          accessoryStories: { type: "number", minimum: 1, maximum: 2 },
           accessoryHeightFt: nonNeg,
+          bedrooms: { type: "integer", minimum: 0 },
+          houseFootprintSqFt: nonNeg,
+          wholeBasement: { type: "boolean" },
           access: text,
           ownerOccupied: { type: "boolean" },
           accessoryBuildingExisting: { type: "boolean" },
@@ -298,7 +413,7 @@ export const RULESET_JSON_SCHEMA: JsonSchema = {
         type: "object",
         required: ["title", "explanation", "citation", "costImpact", "when"],
         additionalProperties: false,
-        properties: { title: text, explanation: text, citation: text, costImpact: text, when: CONDITION_LIST },
+        properties: { title: text, explanation: text, citation: text, sourceUrl: link, costImpact: text, when: CONDITION_LIST },
       },
     },
     questions: {

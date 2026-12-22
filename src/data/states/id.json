@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "id",
+  "name": "Idaho",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Idaho Code § 67-6541 (Senate Bill 1354, 2026)",
+    "inForce": "2026-07-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the enacted bill."
+  },
+  "sources": [
+    {
+      "label": "Senate Bill 1354, enacted text",
+      "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1354E1.pdf"
+    },
+    {
+      "label": "Bill history",
+      "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "A city of more than 10,000 people",
+        "covered": "YES",
+        "note": "Cities must update their codes by February 1, 2027."
+      },
+      {
+        "id": "other",
+        "label": "A smaller city or county land",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      },
+      {
+        "id": "hist",
+        "label": "A historic district",
+        "covered": "NO",
+        "note": "The law leaves out historic districts."
+      }
+    ],
+    "citation": "Idaho Code § 67-6541"
+  },
+  "kinds": [
+    "DETACHED",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU by right",
+      "says": "One unit, inside the house or detached.",
+      "citation": "Idaho Code § 67-6541",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Safe up to 75% of the house or 1,000 sq ft, whichever is less. The wording can be read to protect more; ask the city.",
+      "citation": "Idaho Code § 67-6541",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 75,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Height",
+      "says": "The unit may be at least as tall as the house.",
+      "citation": "Idaho Code § 67-6541"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks, lot size and coverage",
+      "says": "No stricter than for the house.",
+      "citation": "Idaho Code § 67-6541"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "Idaho Code § 67-6541"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "None in most cases. The city may ask for a space if the house has none, the street is not paved for parking, or the lot is within a quarter mile of transit, jobs or services.",
+      "citation": "Idaho Code § 67-6541",
+      "status": "WARNING"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "An HOA may not add a new ban without the owner's consent. Older covenants can still apply.",
+      "citation": "Idaho Code § 67-6541",
+      "when": {
+        "hoa": true
+      },
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "How does the city read the size limit in § 67-6541?"
+  ],
+  "cities": [
+    "Boise",
+    "Meridian",
+    "Nampa",
+    "Idaho Falls",
+    "Caldwell",
+    "Pocatello",
+    "Coeur d'Alene",
+    "Twin Falls",
+    "Post Falls",
+    "Lewiston, Idaho"
+  ],
+  "unverified": [
+    "The size sentence is ambiguous, so this check uses the stricter reading."
+  ],
+  "presets": [
+    {
+      "label": "900 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 900,
+        "houseSqFt": 1800,
+        "lotSqFt": 7000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 1000,
+        "houseSqFt": 2400,
+        "lotSqFt": 7000,
+        "place": "city"
+      }
+    }
+  ]
+}

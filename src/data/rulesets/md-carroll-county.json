@@ -1,0 +1,357 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "md-carroll-county",
+  "jurisdictionName": "Carroll County, MD",
+  "state": "MD",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Carroll County Ordinance 2026-11, County Code § 158.177",
+    "enactedDate": "2026-09-17",
+    "effectiveDate": "2026-09-17",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.carrollcountymd.gov/media/q1nnoz4h/ord-no-2026-11-amending-chapters-155-156-and-158-regarding-changes-related-to-accessory-dwelling-units-signed.pdf",
+      "https://www.carrollcountymd.gov/media/15330/chapter-158-bcc-approved-december-2-2021.pdf"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Unit rules read in the signed copy of Ordinance 2026-11, in effect September 17, 2026.",
+      "Accessory building setbacks, heights and lot sizes read in Chapter 158 as approved December 2, 2021."
+    ],
+    "unverified": [
+      {
+        "path": "ordinance.enactedDate",
+        "reason": "The signed copy leaves the adoption date blank, so the effective date is shown."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Fees and review times were not found and are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-40,000": {
+      "label": "R-40,000: lots of about an acre",
+      "minLotSqFt": 40000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 20,
+      "citation": "County Code Chapter 158 (lot size, height); § 158.130(E) (setbacks)",
+      "maxStories": 2,
+      "note": "Lots approved under older rules may be smaller."
+    },
+    "R-20,000": {
+      "label": "R-20,000: half-acre lots",
+      "minLotSqFt": 20000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 20,
+      "citation": "County Code Chapter 158 (lot size, height); § 158.130(E) (setbacks)",
+      "maxStories": 2,
+      "note": "Lots approved under older rules may be smaller."
+    },
+    "R-10,000": {
+      "label": "R-10,000: quarter-acre lots",
+      "minLotSqFt": 10000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 20,
+      "citation": "County Code Chapter 158 (lot size, height); § 158.130(E) (setbacks)",
+      "maxStories": 2,
+      "note": "Lots approved under older rules may be smaller."
+    },
+    "R-7,500": {
+      "label": "R-7,500: smaller lots",
+      "minLotSqFt": 7500,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "County Code Chapter 158 (lot size, height); § 158.130(E) (setbacks)",
+      "maxStories": 1.5,
+      "note": "Lots approved under older rules may be smaller."
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 75,
+    "hardCapSqFt": null,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "County Code § 158.177",
+    "houseAreaLabel": "House living area above ground"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": 2,
+    "permanentAccess": null,
+    "citation": "County Code § 158.177; § 158.130(E)",
+    "footprintCeilingPctOfHouse": 75,
+    "footprintCeilingCitation": "County Code § 158.177"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 0,
+    "transitLabel": "The ordinance sets no separate parking for the unit.",
+    "citation": "County Code § 158.177"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Bureau of Permits and Inspections",
+        "action": "File the building permit; zoning staff check § 158.177",
+        "when": "ALWAYS",
+        "citation": "County Code § 158.177",
+        "agencyShort": "Permits"
+      },
+      {
+        "order": 2,
+        "agency": "Board of Zoning Appeals",
+        "action": "Ask for a variance for the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "County Code § 158.133",
+        "agencyShort": "BZA"
+      },
+      {
+        "order": 3,
+        "agency": "Bureau of Permits and Inspections",
+        "action": "Pass inspections and get the certificate of use",
+        "when": "ALWAYS",
+        "citation": "County Code Chapter 158",
+        "agencyShort": "Permits"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "County Code § 158.177",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [
+    {
+      "name": "Westminster",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Sykesville",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Hampstead",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Manchester",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Mount Airy",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Taneytown",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "New Windsor",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Union Bridge",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    }
+  ],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Zoning Administrator decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "Ord. 2026-11 • Sept 2026",
+  "reliefBody": "Board of Zoning Appeals",
+  "presets": [
+    {
+      "label": "Cottage behind an R-20,000 house",
+      "zone": "R-20,000",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2400,
+      "lotSqFt": 21780,
+      "lotWidthFt": 100,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 16,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "houseFootprintSqFt": 1300,
+      "bedrooms": 2
+    },
+    {
+      "label": "Basement apartment, R-10,000",
+      "zone": "R-10,000",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1000,
+      "houseSqFt": 2000,
+      "lotSqFt": 10500,
+      "lotWidthFt": 80,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    },
+    {
+      "label": "Four-bedroom unit, R-40,000",
+      "zone": "R-40,000",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1500,
+      "houseSqFt": 3200,
+      "lotSqFt": 45000,
+      "lotWidthFt": 150,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 20,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "houseFootprintSqFt": 1800,
+      "bedrooms": 4
+    },
+    {
+      "label": "Tall garage apartment, R-10,000",
+      "zone": "R-10,000",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2200,
+      "lotSqFt": 11000,
+      "lotWidthFt": 85,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 24,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 1
+    }
+  ],
+  "traps": [
+    {
+      "title": "Stay within 50 ft of the house",
+      "explanation": "A separate unit may be no more than 50 ft from the house, and never closer to a neighbor's house than to yours.",
+      "citation": "County Code § 158.177",
+      "costImpact": "Moving the building on the plan",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "5 ft setbacks only in the rear yard",
+      "explanation": "The 5 ft setback is for buildings entirely in the rear yard. Elsewhere the house's own setbacks apply.",
+      "citation": "County Code § 158.130(E)",
+      "costImpact": "Less room beside the house",
+      "when": [
+        "DETACHED"
+      ],
+      "sourceUrl": "https://www.carrollcountymd.gov/media/15330/chapter-158-bcc-approved-december-2-2021.pdf"
+    },
+    {
+      "title": "The county can stop new permits",
+      "explanation": "Where schools, roads or water cannot keep up, the county may limit ADU permits.",
+      "citation": "County Code § 158.177",
+      "costImpact": "Ask before you pay for plans",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "Farm preservation lots are out",
+      "explanation": "A lot under an agricultural preservation easement may not have a unit.",
+      "citation": "County Code § 158.177",
+      "costImpact": "Check your deed first",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Is my lot under an agricultural preservation easement?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Are ADU permits limited in my area right now?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "What does the State tax record show as my above-grade living area?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ordinance 2026-11, signed",
+      "url": "https://www.carrollcountymd.gov/media/q1nnoz4h/ord-no-2026-11-amending-chapters-155-156-and-158-regarding-changes-related-to-accessory-dwelling-units-signed.pdf"
+    },
+    {
+      "label": "Chapter 158, Zoning, December 2021",
+      "url": "https://www.carrollcountymd.gov/media/15330/chapter-158-bcc-approved-december-2-2021.pdf"
+    }
+  ],
+  "coversPlaces": [
+    "Eldersburg",
+    "Sykesville area",
+    "Finksburg",
+    "Westminster area",
+    "Hampstead area",
+    "Manchester area",
+    "Winfield",
+    "Gamber"
+  ],
+  "drawing": {
+    "frontYardFt": 40
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "County Code § 158.177"
+  },
+  "occupancy": {
+    "maxBedrooms": 3,
+    "citation": "County Code § 158.177"
+  }
+}

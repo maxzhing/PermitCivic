@@ -2,6 +2,7 @@ import { RULESET_FILES } from "@/data/rulesets";
 import type { Ruleset, StructureType } from "@/types/ruleset";
 import { validateAgainstSchema } from "./rulesetSchema";
 import { RULESET_TEMPLATE } from "./rulesetTemplate";
+import { STATE_LAWS } from "./stateLaws";
 
 /**
  * The bundled jurisdiction rulesets, from the registry in src/data/rulesets/index.ts. Each file is
@@ -77,9 +78,15 @@ export function rulesetTelemetry() {
   for (const r of Object.values(RULESETS)) {
     const z = Object.keys(r.zones).length;
     zones += z;
-    // A zone contributes its lot, coverage, setback and height rules (5) plus a permission rule
-    // when the code states one; the jurisdiction-wide rules are counted once each.
-    const zoneRules = Object.values(r.zones).reduce((n, zone) => n + 5 + (zone.permission ? 1 : 0) + (zone.minPrincipalGfaSqFt !== undefined ? 1 : 0), 0);
+    // Count only what a file really states: a null means the code sets no such rule.
+    const zoneRules = Object.values(r.zones).reduce(
+      (n, zone) =>
+        n +
+        1 + // setbacks
+        [zone.minLotSqFt, zone.maxLotCoveragePct, zone.maxHeightFt].filter((x) => x !== null).length +
+        [zone.permission, zone.minPrincipalGfaSqFt, zone.minLotForAccessoryUnitSqFt].filter((x) => x !== undefined).length,
+      0,
+    );
     const wide =
       1 + // floor area
       (r.accessoryBuilding ? 1 : 0) +
@@ -89,9 +96,16 @@ export function rulesetTelemetry() {
       1 + // owner occupancy
       (r.licensingAndSequence.maxAdusPerOwner !== null ? 1 : 0) +
       (r.affordabilityWaiver ? 1 : 0) +
-      r.municipalCarveOuts.length;
+      r.municipalCarveOuts.length +
+      (r.occupancy ? 1 : 0) +
+      (r.houseForms ? 1 : 0);
     citedRules += zoneRules + wide;
     unverified += r.verification.unverified.length;
   }
-  return { jurisdictions: JURISDICTION_IDS.length, zones, citedRules, unverified };
+  const states = Object.values(STATE_LAWS);
+  for (const s of states) {
+    citedRules += s.rules.length;
+    unverified += s.unverified.length;
+  }
+  return { jurisdictions: JURISDICTION_IDS.length, states: states.length, zones, citedRules, unverified };
 }

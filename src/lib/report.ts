@@ -1,7 +1,7 @@
 import { softCostsToMarkdown } from "./softCosts";
 import type { ReportView } from "./types";
 
-const STATUS_MARK = { PASS: "PASS", WARNING: "WARNING", BLOCKER: "BLOCKER" } as const;
+const STATUS_MARK = { PASS: "PASS", WARNING: "WARNING", BLOCKER: "BLOCKER", ASK: "ASK" } as const;
 
 /** Full report as Markdown, for the clipboard. */
 export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new Set()): string {
@@ -13,19 +13,21 @@ export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new 
     ...(r.documentTitle ? [`**Source document:** ${r.documentTitle}`] : []),
     `**Analysis mode:** ${
       r.analysisMode === "GEMINI_ENRICHED"
-        ? `Deterministic engine + Gemini enrichment (${r.geminiModel ?? "Gemini"})`
+        ? `Rule check + AI summary (${r.geminiModel ?? "Gemini"})`
         : r.analysisMode === "GENERIC_ENGINE"
-          ? "Deterministic engine (generic ruleset engine)"
-          : "Deterministic engine"
+          ? "Rule check"
+          : r.analysisMode === "STATE_LAW"
+            ? "State law check"
+            : "Rule check"
     }`,
-    `**Screen confidence:** ${r.confidenceScore}% (${r.confidenceReason})`,
+    ...(r.confidenceScore === null ? [] : [`**Screen confidence:** ${r.confidenceScore}% (${r.confidenceReason})`]),
     "",
     "## Summary",
     r.plainEnglishSummary,
     "",
     `**Estimated timeline:** ${r.estimatedTimeline}`,
     "",
-    ...softCostsToMarkdown(r.softCostSummary),
+    ...(r.softCostSummary ? softCostsToMarkdown(r.softCostSummary) : []),
     ...(r.projectBudget
       ? [
           "## Whole-project budget (planning ranges)",
@@ -42,9 +44,9 @@ export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new 
     "## Rule audit",
     "| Rule | Status | Finding | Citation |",
     "| --- | --- | --- | --- |",
-    ...r.deterministicFlags.map((f) => `| ${f.ruleId} | ${STATUS_MARK[f.status]} | ${esc(f.label)} | ${esc(f.citation)} |`),
+    ...r.deterministicFlags.map((f) => `| ${f.ruleId} | ${STATUS_MARK[f.status]} | ${esc(f.label)}${f.fix ? ` **Fix:** ${esc(f.fix)}` : ""} | ${f.sourceUrl ? `[${esc(f.citation)}](${f.sourceUrl})` : esc(f.citation)} |`),
     "",
-    "## Hidden bureaucratic traps",
+    ...(r.hiddenTraps.length ? ["## Easy to miss"] : []),
     ...r.hiddenTraps.flatMap((t) => [
       `### ${t.title}`,
       t.explanation,
@@ -57,7 +59,7 @@ export function reportToMarkdown(r: ReportView, done: ReadonlySet<number> = new 
     ...r.questionsToAskInspector.map((q, n) => `${n + 1}. ${q}`),
     "",
     ...(r.unverified.length
-      ? ["## Ruleset values not verified against the primary text", ...r.unverified.map((u) => `- \`${u.path}\`: ${u.reason}`), ""]
+      ? ["## Not checked against the official text", ...r.unverified.map((u) => `- \`${u.path}\`: ${u.reason}`), ""]
       : []),
     `_Generated ${r.generatedAt} by PermitClear. Not legal advice; confirm with the issuing agency._`,
   ];

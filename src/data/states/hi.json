@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hi",
+  "name": "Hawaii",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "HRS § 46-4.8",
+    "inForce": "2024-05-28",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "HRS § 46-4.8",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0004_0008.htm"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "urban",
+        "label": "A residentially zoned lot in the State Urban District",
+        "covered": "YES",
+        "note": "Each county must adopt rules by December 31, 2026."
+      },
+      {
+        "id": "hazard",
+        "label": "In a special management or hazard area",
+        "covered": "ASK",
+        "note": "The county may leave these areas out."
+      },
+      {
+        "id": "other",
+        "label": "Rural, agricultural or conservation land",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "HRS § 46-4.8"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "Two ADUs per lot",
+      "says": "Counties must allow at least two ADUs on residential lots.",
+      "citation": "HRS § 46-4.8",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 2
+      }
+    },
+    {
+      "id": "AREA-01",
+      "rule": "Where it applies",
+      "says": "A county may instead allow two units only in chosen districts and near transit. Ask if the lot is in one.",
+      "citation": "HRS § 46-4.8",
+      "status": "ASK"
+    },
+    {
+      "id": "STD-01",
+      "rule": "Size, height and setbacks",
+      "says": "County standards apply. State law gives no numbers.",
+      "citation": "HRS § 46-4.8",
+      "status": "ASK"
+    },
+    {
+      "id": "LATE-01",
+      "rule": "If the county misses the deadline",
+      "says": "It may not deny a permit because of the number of units.",
+      "citation": "HRS § 46-4.8"
+    },
+    {
+      "id": "INFRA-01",
+      "rule": "Water, sewer and roads",
+      "says": "The county may check that services can carry the unit.",
+      "citation": "HRS § 46-4.8",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has the county adopted its rules under Act 39?",
+    "Is sewer capacity available for the lot?"
+  ],
+  "cities": [
+    "Honolulu",
+    "Hilo",
+    "Kailua",
+    "Pearl City",
+    "Waipahu",
+    "Kaneohe",
+    "Mililani",
+    "Kahului",
+    "Kihei",
+    "Lihue",
+    "Kapolei"
+  ],
+  "unverified": [
+    "The start date was not in the text read. The law was passed in 2024."
+  ],
+  "presets": [
+    {
+      "label": "750 sq ft ohana unit",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 750,
+        "houseSqFt": 1800,
+        "lotSqFt": 5000,
+        "place": "urban"
+      }
+    },
+    {
+      "label": "Second ADU on the lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 600,
+        "houseSqFt": 2000,
+        "lotSqFt": 7500,
+        "place": "urban",
+        "adusAlready": 1
+      }
+    }
+  ]
+}

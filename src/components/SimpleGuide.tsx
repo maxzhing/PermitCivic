@@ -34,83 +34,83 @@ interface Concept {
 const CONCEPTS: readonly Concept[] = [
   {
     term: "ADU (Accessory Dwelling Unit)",
-    body: "A second, smaller home on the same lot as your main house—like a tiny cottage in your backyard, a finished basement apartment with its own door, or a garage turned into a studio apartment.",
+    body: "A second, smaller home on your lot: a backyard cottage, a basement apartment or a converted garage.",
     keywords: "granny flat in-law suite cottage second unit",
     Icon: House,
   },
   {
     term: "ZTA 26-06 & Ordinance 20-36 (Oct 2026 Law)",
-    body: "The Montgomery County rule update that started on October 5, 2026. It dropped the old 1,200 sq ft size cap, so an ADU can now be up to 75% as big as your main house. A backyard ADU now follows the same spacing, height and coverage rules as any other backyard building in your zone, like a garage or shed.",
+    body: "Montgomery County's update of October 5, 2026. It dropped the 1,200 sq ft cap: an ADU can be up to 75% of the size of your main house. Backyard ADUs follow your zone's setback, height and coverage rules for garages and sheds.",
     keywords: "zoning text amendment law size limit 75 percent",
     Icon: ScrollText,
   },
   {
     term: "Bill 41-26 (passed over a veto Dec 1, 2026)",
-    body: "A new county law that will let owners rent out both the house and the ADU without living there, with a limit of 2 ADUs per owner. It is not in effect yet: until it is (likely early 2027), an owner still has to live in the house or the ADU.",
+    body: "A new county law that ends the rule that an owner must live there, and limits each owner to 2 ADUs. It is not in effect yet (likely early 2027). Until then, an owner must live in the house or the ADU.",
     keywords: "owner occupancy veto council landlord cap",
     Icon: Gavel,
   },
   {
     term: "Setbacks (5 ft is only the starting point)",
-    body: "The distance your backyard building must keep from the property line. In R-60 and R-90 it starts at 5 feet, but it grows as the building gets taller or longer: a 20-foot-tall cottage needs at least 15 feet. Easements, trees and the design itself often push it farther.",
+    body: "How far a building must sit from the property line. In R-60 and R-90 it starts at 5 feet and grows with height and length: a 20-foot-tall cottage needs at least 15 feet.",
     keywords: "distance property line yard spacing variance",
     Icon: Ruler,
   },
   {
     term: "Lot Coverage (15% to 35%)",
-    body: "How much of your yard is allowed to have a roof over it. If you have a 10,000 sq ft yard with a 35% limit, your main house + backyard cottage combined can't cover more than 3,500 sq ft of grass.",
+    body: "How much of your lot buildings can cover. On a 10,000 sq ft lot with a 35% limit, the house and cottage together can cover 3,500 sq ft.",
     keywords: "footprint roof yard percent",
     Icon: LayoutGrid,
   },
   {
     term: "DHCA (Dept. of Housing & Community Affairs)",
-    body: "The county's housing licensing office. You apply to them first ($615), put their notice sign in your yard for at least 30 days, and they inspect. Their inspection report goes with your building permit application. They inspect again at the end and issue the license.",
+    body: "The county's rental licensing office. Apply here first ($615), post their sign for at least 30 days, and get inspected. They inspect again at the end and issue the license.",
     keywords: "license rental sign notice landlord fee",
     Icon: Building2,
   },
   {
     term: "DPS (Dept. of Permitting Services)",
-    body: "The county's building safety inspectors. They check your blueprints to make sure the walls, wiring, plumbing, and setbacks are safe and legal.",
+    body: "The county office that reviews plans, issues building permits and inspects the work.",
     keywords: "building permit inspection inspector blueprints well septic",
     Icon: HardHat,
   },
   {
     term: "WSSC Water",
-    body: "The local water and sewer utility. Before you build a backyard cottage, they check if the underground water pipe coming from the street is wide enough to handle a second kitchen, bathroom, and fire sprinklers.",
+    body: "The water and sewer utility. It issues plumbing permits and decides whether your water line can serve a second unit.",
     keywords: "water sewer pipe meter utility",
     Icon: Droplets,
   },
   {
     term: "NFPA 13D Fire Sprinklers",
-    body: "Indoor ceiling water sprinklers (like in hotels, but smaller for houses). Montgomery County requires them in every detached ADU. A basement or attached ADU needs them only if the main house already has them.",
+    body: "Home fire sprinklers. The county requires them in every detached ADU. A basement or attached ADU needs them only if the house has them.",
     keywords: "sprinkler fire safety",
     Icon: ShowerHead,
   },
   {
     term: "65% AMI Affordable Fee Waiver",
-    body: "AMI means 'Area Median Income.' Once Bill 41-26 takes effect, if you promise to rent your ADU at an affordable rate for 10 years to someone making 65% or less of the local median income, the county waives the $615 DHCA fee and the DPS building permit fee.",
+    body: "AMI is Area Median Income. Once Bill 41-26 takes effect, renting to a household at or below 65% of AMI for 10 years waives the DHCA and DPS fees.",
     keywords: "affordable rent income fee waiver discount",
     Icon: BadgePercent,
   },
   {
-    term: "Municipal Carve-Outs (Rockville, Gaithersburg, Takoma Park)",
-    body: "Even though these cities sit inside Montgomery County, Rockville and Gaithersburg write their own completely separate zoning laws. Takoma Park uses county zoning rules, but handles its own rental licenses.",
-    keywords: "city jurisdiction municipality",
+    term: "Cities with their own rules",
+    body: "Rockville and Gaithersburg have their own zoning. Rockville has its own check here. Takoma Park uses county zoning but issues its own rental licenses. Barnesville, Brookeville, Laytonsville, Poolesville and Washington Grove also run their own zoning.",
+    keywords: "city jurisdiction municipality carve-out",
     Icon: Landmark,
   },
   {
     term: "OCR (Optical Character Recognition)",
-    body: "Software that reads text out of photos or scanned PDFs. Many Board of Appeals rulings are posted as scans, so PermitClear ran them through OCR (Tesseract, on an ordinary computer) to make them readable.",
+    body: "Software that reads text from scanned pages. Many Board of Appeals rulings are scans, so we read them this way.",
     keywords: "scan scanned pdf tesseract variance",
     Icon: ScanText,
   },
 ];
 
 const STEPS = [
-  { title: "Survey & Design", detail: "Get a survey, then an architect and engineers draw it. Construction is the biggest cost.", time: "6–12 weeks" },
-  { title: "DHCA Application, Sign & Inspection", detail: "Apply to DHCA ($615), post the yard sign for 30+ days, get their preliminary inspection report.", time: "6–8 weeks" },
-  { title: "DPS & WSSC Permits", detail: "File the building permit with DHCA's report; get WSSC plumbing permits.", time: "6–10 weeks" },
-  { title: "Build, Inspect, License", detail: "Build, pass DPS inspections, then DHCA inspects again and issues the license.", time: "Months" },
+  { title: "Survey & Design", detail: "A survey, then drawings.", time: "6–12 weeks" },
+  { title: "DHCA Application, Sign & Inspection", detail: "Apply ($615), post the sign for 30 days, get the inspection report.", time: "6–8 weeks" },
+  { title: "DPS & WSSC Permits", detail: "File for the building permit with DHCA's report.", time: "6–10 weeks" },
+  { title: "Build, Inspect, License", detail: "Pass DPS inspections, then DHCA issues the license.", time: "Months" },
 ] as const;
 
 const grid: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.065 } } };
@@ -154,12 +154,12 @@ export function SimpleGuide() {
       <section className="overflow-hidden rounded-2xl border border-hairline bg-card">
         <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_320px] md:items-end">
           <div>
-            <p className="text-[13px] font-medium text-pass">Simple Guide</p>
+            <p className="text-[13px] font-medium text-[#047857]">Simple Guide</p>
             <h2 className="mt-2 max-w-[22ch] text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
               No confusing legal words.
             </h2>
             <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-ink-2">
-              Here is what every term on this website actually means in plain English.
+              Every term on this site, in plain English.
             </p>
           </div>
           <label className="relative block">
@@ -262,7 +262,7 @@ function Timeline({ onDone }: { onDone: () => void }) {
         The 4 big steps, in order
       </h2>
       <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-        DHCA comes before DPS, and no construction starts before DHCA&apos;s first inspection. Times are rough planning figures.
+        DHCA comes before DPS. Times are rough estimates.
       </p>
 
       <div className="relative mt-8">
@@ -307,7 +307,7 @@ function Timeline({ onDone }: { onDone: () => void }) {
           {...PRESS}
           className="inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 text-[15px] font-semibold text-white hover:bg-ink-2"
         >
-          Got it — Take Me to the Diagnostic Tool
+          Check my lot
           <ArrowRight className="size-4" aria-hidden />
         </motion.button>
       </div>

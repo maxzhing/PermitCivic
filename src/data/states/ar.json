@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ar",
+  "name": "Arkansas",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Ark. Code § 14-56-205 (Act 313 of 2025)",
+    "inForce": "2026-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the enacted act."
+  },
+  "sources": [
+    {
+      "label": "Act 313 of 2025",
+      "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT313.pdf"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city or town",
+        "covered": "YES",
+        "note": "Local rules that conflict have been invalid since January 1, 2026."
+      },
+      {
+        "id": "county",
+        "label": "Outside city limits",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "Ark. Code § 14-56-205"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU by right",
+      "says": "At least one ADU on a lot with a single-family home.",
+      "citation": "Ark. Code § 14-56-205",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Up to 75% of the house or 1,000 sq ft, whichever is less.",
+      "citation": "Ark. Code § 14-56-205",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION",
+          "CONVERSION"
+        ]
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 75,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space.",
+      "citation": "Ark. Code § 14-56-205"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "Ark. Code § 14-56-205"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Height, setbacks, lot size and coverage",
+      "says": "No stricter than for the house.",
+      "citation": "Ark. Code § 14-56-205"
+    },
+    {
+      "id": "DESIGN-01",
+      "rule": "Matching the house",
+      "says": "It may not be required.",
+      "citation": "Ark. Code § 14-56-205"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Fees",
+      "says": "Impact fees and the application fee are at most $250 each.",
+      "citation": "Ark. Code § 14-56-205"
+    },
+    {
+      "id": "UTIL-01",
+      "rule": "Water and sewer",
+      "says": "The city may ask for letters from both systems, or Health Department approval.",
+      "citation": "Ark. Code § 14-56-205",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has the city updated its code for Act 313?"
+  ],
+  "cities": [
+    "Little Rock",
+    "Fayetteville, Arkansas",
+    "Fort Smith",
+    "Springdale",
+    "Jonesboro",
+    "Rogers",
+    "Conway",
+    "North Little Rock",
+    "Bentonville",
+    "Hot Springs"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "800 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1500,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 900,
+        "houseSqFt": 2000,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Garage conversion",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 500,
+        "houseSqFt": 1400,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    }
+  ]
+}

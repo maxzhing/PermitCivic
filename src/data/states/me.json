@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "me",
+  "name": "Maine",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "30-A M.R.S. § 4364-B",
+    "inForce": "2024-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online, as posted October 5, 2026."
+  },
+  "sources": [
+    {
+      "label": "30-A M.R.S. § 4364-B",
+      "url": "https://www.mainelegislature.org/legis/statutes/30-a/title30-Asec4364-B.html"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "home",
+        "label": "Where homes are allowed",
+        "covered": "YES",
+        "note": "The lot needs a single-family home or a building with two or three units."
+      },
+      {
+        "id": "coast",
+        "label": "In a flood hazard, dune or coastal barrier area",
+        "covered": "ASK",
+        "note": "The town may leave these lots out."
+      },
+      {
+        "id": "none",
+        "label": "Where homes are not allowed",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "30-A M.R.S. § 4364-B"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU per lot",
+      "says": "At least one ADU must be allowed.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "MIN-01",
+      "rule": "Smallest unit",
+      "says": "The unit must be at least 190 sq ft.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "test": {
+        "type": "MIN_SIZE",
+        "sqFt": 190
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Largest unit",
+      "says": "The town may set a maximum.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "status": "ASK"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No space beyond what the house needs.",
+      "citation": "30-A M.R.S. § 4364-B"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "30-A M.R.S. § 4364-B"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks",
+      "says": "For a unit inside or attached to the house, the house's own setbacks apply.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "when": {
+        "kinds": [
+          "INSIDE",
+          "ADDITION"
+        ]
+      }
+    },
+    {
+      "id": "DENSITY-01",
+      "rule": "Density",
+      "says": "The unit does not count toward density limits.",
+      "citation": "30-A M.R.S. § 4364-B"
+    },
+    {
+      "id": "WATER-01",
+      "rule": "Water and wastewater",
+      "says": "You must show in writing that water and wastewater service is adequate.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "status": "WARNING"
+    },
+    {
+      "id": "SHORE-01",
+      "rule": "Shoreland zones",
+      "says": "Shoreland zoning still applies.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "status": "WARNING"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "Private covenants still apply.",
+      "citation": "30-A M.R.S. § 4364-B",
+      "when": {
+        "hoa": true
+      },
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "What is the town's maximum ADU size?",
+    "When did the town start applying the 2025 changes?"
+  ],
+  "cities": [
+    "Portland, Maine",
+    "Lewiston",
+    "Bangor",
+    "South Portland",
+    "Auburn",
+    "Biddeford",
+    "Scarborough",
+    "Brunswick",
+    "Saco",
+    "Augusta"
+  ],
+  "unverified": [
+    "The dates on which the 2025 amendments apply to each town were not read. The start date shown is approximate.",
+    "Lewiston and Auburn have a watershed exception."
+  ],
+  "presets": [
+    {
+      "label": "600 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 600,
+        "houseSqFt": 1700,
+        "lotSqFt": 10000,
+        "place": "home"
+      }
+    },
+    {
+      "label": "Attached in-law suite in an HOA",
+      "inputs": {
+        "kind": "ADDITION",
+        "aduSqFt": 700,
+        "houseSqFt": 2100,
+        "lotSqFt": 20000,
+        "place": "home",
+        "hoa": true
+      }
+    }
+  ]
+}

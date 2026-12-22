@@ -1,0 +1,373 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "md-howard-county",
+  "jurisdictionName": "Howard County, MD",
+  "state": "MD",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Howard County Zoning Regulations, as amended by Council Bill 3-2026",
+    "enactedDate": "2026-02-06",
+    "effectiveDate": "2026-04-08",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://apps.howardcountymd.gov/olis/api/Documents/LegislationDocument/42671",
+      "https://www.howardcountymd.gov/planning-zoning/accessory-dwelling-units-adus",
+      "https://www.howardcountymd.gov/sites/default/files/media/2019-05/04_Regs.pdf",
+      "https://apps.howardcountymd.gov/olis/LegislationDetail/14950/CB3-2026"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "ADU rules read in the final text of Council Bill 3-2026, in effect April 8, 2026.",
+      "Heights, setbacks and lot sizes come from the 2013 edition the county posts. Later changes to those tables were not checked, except that Board orders confirm R-20's 10 ft setback."
+    ],
+    "unverified": [
+      {
+        "path": "zones",
+        "reason": "Heights, setbacks and lot sizes are from the 2013 edition of the Zoning Regulations."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Permit fees and review times were not found in a county source and are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-20": {
+      "label": "R-20: single homes",
+      "minLotSqFt": 20000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 10,
+      "rearSetbackFt": 10,
+      "maxHeightFt": 15,
+      "citation": "Zoning Regulations § 108.0 (2013 edition); § 128.0.A.13"
+    },
+    "R-12": {
+      "label": "R-12: single homes on smaller lots",
+      "minLotSqFt": 12000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 7.5,
+      "rearSetbackFt": 10,
+      "maxHeightFt": 15,
+      "citation": "Zoning Regulations § 109.0 (2013 edition); § 128.0.A.13"
+    },
+    "R-SC": {
+      "label": "R-SC: single cluster",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 7.5,
+      "rearSetbackFt": 10,
+      "maxHeightFt": 15,
+      "citation": "Zoning Regulations § 110.0 (2013 edition); § 128.0.A.13"
+    },
+    "R-ED": {
+      "label": "R-ED: environmental development",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 7.5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 15,
+      "citation": "Zoning Regulations § 107.0 (2013 edition); § 128.0.A.13"
+    },
+    "RC or RR, under 3 acres": {
+      "label": "Rural districts, lots under 3 acres",
+      "minLotSqFt": null,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 10,
+      "rearSetbackFt": 10,
+      "maxHeightFt": 25,
+      "citation": "Zoning Regulations § 104.0, § 105.0 (2013 edition); § 128.0.A.13"
+    },
+    "RC or RR, 3 acres or more": {
+      "label": "Rural districts, larger lots",
+      "minLotSqFt": null,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 30,
+      "rearSetbackFt": 10,
+      "maxHeightFt": 25,
+      "citation": "Zoning Regulations § 104.0, § 105.0 (2013 edition); § 128.0.A.13"
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 75,
+    "hardCapSqFt": null,
+    "basis": "HOUSE_FOOTPRINT",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "Zoning Regulations § 128.0.A.13",
+    "note": "The county counts 75% of the footprint of the house.",
+    "houseAreaLabel": "House floor area"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": null,
+    "permanentAccess": null,
+    "citation": "Zoning Regulations § 128.0.A.12–13",
+    "combinedFootprintTiers": [
+      {
+        "upToLotSqFt": 21780,
+        "maxSqFt": 800
+      },
+      {
+        "upToLotSqFt": 43560,
+        "maxSqFt": 1000
+      },
+      {
+        "upToLotSqFt": 87120,
+        "maxSqFt": 1500
+      },
+      {
+        "upToLotSqFt": 653400,
+        "maxSqFt": 2500
+      },
+      {
+        "upToLotSqFt": null,
+        "maxSqFt": 5000
+      }
+    ],
+    "combinedFootprintCitation": "Zoning Regulations § 128.0.A.12"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 3,
+    "minOnSite": 1,
+    "transitLabel": "Street frontage can count for all but one of the three.",
+    "citation": "Zoning Regulations § 133.0.D (Council Bill 3-2026)"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Department of Planning and Zoning",
+        "action": "Apply for the ADU permit with a floor plan and a plot plan that shows setbacks and drainage",
+        "when": "ALWAYS",
+        "citation": "Zoning Regulations § 128.0.A.13",
+        "sourceUrl": "https://www.howardcountymd.gov/planning-zoning/accessory-dwelling-units-adus",
+        "agencyShort": "DPZ"
+      },
+      {
+        "order": 2,
+        "agency": "Board of Appeals or its Hearing Examiner",
+        "action": "Ask for a variance for the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "Zoning Regulations § 130.0",
+        "agencyShort": "BOA"
+      },
+      {
+        "order": 3,
+        "agency": "Department of Inspections, Licenses and Permits",
+        "action": "Get the building permit and pass inspections",
+        "when": "ALWAYS",
+        "citation": "County ADU page",
+        "sourceUrl": "https://www.howardcountymd.gov/planning-zoning/accessory-dwelling-units-adus",
+        "note": "Phone 410-313-1830.",
+        "agencyShort": "DILP"
+      },
+      {
+        "order": 4,
+        "agency": "Department of Inspections, Licenses and Permits",
+        "action": "Get the rental housing license",
+        "when": "RENTAL",
+        "citation": "Zoning Regulations § 128.0.A.13",
+        "agencyShort": "DILP"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "Zoning Regulations § 128.0.A.13",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Department of Planning and Zoning decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "CB3-2026 • Apr 2026",
+  "reliefBody": "Board of Appeals",
+  "presets": [
+    {
+      "label": "700 sq ft cottage behind an R-20 house",
+      "zone": "R-20",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 700,
+      "houseSqFt": 2800,
+      "lotSqFt": 20000,
+      "lotWidthFt": 100,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 14,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    },
+    {
+      "label": "Garage apartment that breaks the shed limit, R-12",
+      "zone": "R-12",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2600,
+      "lotSqFt": 12000,
+      "lotWidthFt": 80,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 15,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    },
+    {
+      "label": "Basement apartment in Columbia, R-SC",
+      "zone": "R-SC",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 800,
+      "houseSqFt": 2400,
+      "lotSqFt": 6500,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 1
+    },
+    {
+      "label": "Three-bedroom unit on a rural lot",
+      "zone": "RC or RR, 3 acres or more",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1200,
+      "houseSqFt": 3600,
+      "lotSqFt": 174240,
+      "lotWidthFt": 300,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 20,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 3
+    }
+  ],
+  "traps": [
+    {
+      "title": "Sheds count too",
+      "explanation": "The unit shares one footprint limit with every shed and detached garage on the lot: 800 sq ft on a lot up to half an acre.",
+      "citation": "Zoning Regulations § 128.0.A.12",
+      "costImpact": "A smaller unit, or a shed to remove",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "No rentals under 30 days",
+      "explanation": "Neither short stays nor vacation rentals are allowed in the unit.",
+      "citation": "Zoning Regulations § 128.0.A.13",
+      "costImpact": "No short-stay income",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "Front yards are mostly out",
+      "explanation": "On a lot under 10 acres, a unit may stand in front of the house only in a building that was there before March 31, 2026.",
+      "citation": "Zoning Regulations § 128.0.A.13",
+      "costImpact": "Moving the building on the plan",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "New Town has its own numbers",
+      "explanation": "In Columbia's New Town district the Final Development Plan sets the setbacks and coverage.",
+      "citation": "County ADU questions and answers",
+      "costImpact": "Different limits from the ones here",
+      "when": [
+        "ALWAYS"
+      ],
+      "sourceUrl": "https://www.howardcountymd.gov/planning-zoning/accessory-dwelling-units-adus"
+    }
+  ],
+  "questions": [
+    {
+      "text": "How do you measure the 75% limit for a unit with two floors?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "How many street spaces in front of my lot count toward the three?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot in New Town, and what does its Final Development Plan say?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Council Bill 3-2026, final text",
+      "url": "https://apps.howardcountymd.gov/olis/api/Documents/LegislationDocument/42671"
+    },
+    {
+      "label": "County page on ADUs",
+      "url": "https://www.howardcountymd.gov/planning-zoning/accessory-dwelling-units-adus"
+    },
+    {
+      "label": "Zoning Regulations, 2013 edition",
+      "url": "https://www.howardcountymd.gov/sites/default/files/media/2019-05/04_Regs.pdf"
+    },
+    {
+      "label": "Bill history",
+      "url": "https://apps.howardcountymd.gov/olis/LegislationDetail/14950/CB3-2026"
+    }
+  ],
+  "coversPlaces": [
+    "Columbia",
+    "Ellicott City",
+    "Elkridge",
+    "Laurel (Howard County side)",
+    "Clarksville",
+    "Fulton",
+    "Savage",
+    "Jessup",
+    "Glenwood",
+    "Woodstock"
+  ],
+  "drawing": {
+    "frontYardFt": 40
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED",
+      "SEMI_DETACHED",
+      "ROW"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "Zoning Regulations § 128.0.A.13",
+    "note": "An attached or semi-detached house may have one unit, attached only."
+  },
+  "occupancy": {
+    "maxBedrooms": 2,
+    "citation": "Zoning Regulations § 128.0.A.13"
+  }
+}

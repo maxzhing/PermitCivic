@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mt",
+  "name": "Montana",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "MCA 76-2-345",
+    "inForce": "2024-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the Montana Code online."
+  },
+  "sources": [
+    {
+      "label": "MCA 76-2-345",
+      "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0450/0760-0020-0030-0450.html"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city or town",
+        "covered": "YES",
+        "note": "Every municipality is covered."
+      },
+      {
+        "id": "county",
+        "label": "Outside city limits",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "MCA 76-2-345"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU by right",
+      "says": "The city must allow at least one ADU on a lot with a single-family home, without a hearing.",
+      "citation": "MCA 76-2-345",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Protected up to 75% of the house or 1,000 sq ft, whichever is less.",
+      "citation": "MCA 76-2-345",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION",
+          "CONVERSION"
+        ]
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 75,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space and no fee in its place.",
+      "citation": "MCA 76-2-345"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "The city may not require it.",
+      "citation": "MCA 76-2-345"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Height, setbacks, lot size and coverage",
+      "says": "No stricter than for the house.",
+      "citation": "MCA 76-2-345"
+    },
+    {
+      "id": "DESIGN-01",
+      "rule": "Matching the house",
+      "says": "The city may not require matching design or materials.",
+      "citation": "MCA 76-2-345"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Fees",
+      "says": "No impact fees. The application fee is at most $250.",
+      "citation": "MCA 76-2-345"
+    },
+    {
+      "id": "UTIL-01",
+      "rule": "Water and sewer",
+      "says": "The city may ask for proof that water and sewer service can carry the unit.",
+      "citation": "MCA 76-2-345",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "What proof of water and sewer service do you need?"
+  ],
+  "cities": [
+    "Billings",
+    "Missoula",
+    "Great Falls",
+    "Bozeman",
+    "Butte",
+    "Helena",
+    "Kalispell",
+    "Whitefish"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "800 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1600,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 1100,
+        "houseSqFt": 2200,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "1,000 sq ft unit, small house",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 1100,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    }
+  ]
+}

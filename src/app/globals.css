@@ -255,3 +255,8 @@
   font-size: 8pt;
   color: #334155;
 }
+
+/* Set by the inline script in layout.tsx, cleared once the linked place is on screen. */
+html[data-linked-place] [data-first-place] {
+  visibility: hidden;
+}

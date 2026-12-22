@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wa",
+  "name": "Washington",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "RCW 36.70A.680, .681 and .696",
+    "inForce": "2023-07-23",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state code online."
+  },
+  "sources": [
+    {
+      "label": "RCW 36.70A.681: limits on local rules",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.681"
+    },
+    {
+      "label": "RCW 36.70A.680: who must allow ADUs",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.680"
+    },
+    {
+      "label": "RCW 36.70A.696: definitions",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.696"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "urban",
+        "label": "Inside an urban growth area",
+        "covered": "YES",
+        "note": "Applies to cities and counties that plan under the Growth Management Act. Most cities are in an urban growth area."
+      },
+      {
+        "id": "rural",
+        "label": "Rural land outside an urban growth area",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      },
+      {
+        "id": "unsure",
+        "label": "I do not know",
+        "covered": "ASK",
+        "note": "Ask the planning office if the lot is in an urban growth area."
+      }
+    ],
+    "citation": "RCW 36.70A.680(1)"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "Two ADUs per lot",
+      "says": "The city must allow at least two ADUs on every lot that allows single-family homes: attached, detached or one of each.",
+      "citation": "RCW 36.70A.681",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 2
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "The city may not set a maximum below 1,000 sq ft of floor area.",
+      "citation": "RCW 36.70A.681",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Roof height",
+      "says": "The city may not set a height limit below 24 ft, unless its limit for the house is lower.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "CONVERSION"
+        ]
+      },
+      "test": {
+        "type": "MAX_HEIGHT",
+        "ft": 24
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks, coverage and design",
+      "says": "Rules for the unit may not be stricter than the rules for the house. A detached unit may sit on a lot line that meets a public alley, unless the city plows that alley.",
+      "citation": "RCW 36.70A.681"
+    },
+    {
+      "id": "CONV-01",
+      "rule": "Converting a garage",
+      "says": "The city must let you convert an existing building, even if it breaks current setback or coverage rules.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "kinds": [
+          "CONVERSION"
+        ]
+      }
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "The city may not require it.",
+      "citation": "RCW 36.70A.681"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "None may be required within a half-mile walk of a major transit stop.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "nearTransit": true
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "The city may ask for at most one space per unit on a lot under 6,000 sq ft.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "nearTransit": false,
+        "lotUnderSqFt": 6000
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "The city may ask for at most two spaces per unit on a lot this size.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "nearTransit": false,
+        "lotAtLeastSqFt": 6000
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Impact fees",
+      "says": "At most half of the fee charged on the house.",
+      "citation": "RCW 36.70A.681"
+    },
+    {
+      "id": "SEWER-01",
+      "rule": "No public sewer",
+      "says": "The city may refuse ADUs on lots without public sewer.",
+      "citation": "RCW 36.70A.681",
+      "when": {
+        "septic": true
+      },
+      "status": "CITY"
+    },
+    {
+      "id": "CRIT-01",
+      "rule": "Critical areas",
+      "says": "The protections do not cover wetlands, flood plains, steep slopes and other critical areas.",
+      "citation": "RCW 36.70A.680–.681",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Is the lot in a critical area or on its buffer?",
+    "Does the city plow the alley behind the lot?"
+  ],
+  "cities": [
+    "Seattle",
+    "Spokane",
+    "Tacoma",
+    "Vancouver",
+    "Bellevue",
+    "Kent",
+    "Everett",
+    "Renton",
+    "Bellingham",
+    "Olympia",
+    "Yakima",
+    "Kirkland",
+    "Redmond"
+  ],
+  "unverified": [
+    "Within a mile of SeaTac airport, parking rules differ."
+  ],
+  "presets": [
+    {
+      "label": "950 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 950,
+        "houseSqFt": 2000,
+        "lotSqFt": 5000,
+        "place": "urban",
+        "heightFt": 22,
+        "nearTransit": true
+      }
+    },
+    {
+      "label": "Garage conversion near transit",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 480,
+        "houseSqFt": 1800,
+        "lotSqFt": 4800,
+        "place": "urban",
+        "heightFt": 14,
+        "nearTransit": true
+      }
+    },
+    {
+      "label": "1,300 sq ft cottage on a big lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1300,
+        "houseSqFt": 2800,
+        "lotSqFt": 12000,
+        "place": "urban",
+        "heightFt": 26
+      }
+    },
+    {
+      "label": "Cottage on a septic lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 900,
+        "houseSqFt": 2200,
+        "lotSqFt": 20000,
+        "place": "urban",
+        "heightFt": 20,
+        "septic": true
+      }
+    }
+  ]
+}

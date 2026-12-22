@@ -8,7 +8,7 @@ import { ModeTabs } from "./ModeTabs";
 import { ModeViews } from "./ModeViews";
 
 /** The one orchestrated page-load moment: eyebrow, headline, subtitle, then the view tabs and the workbench directly below. */
-export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
+export function HeroIntro({ workbench, locals, states }: { workbench: React.ReactNode; locals: number; states: number }) {
   return (
     <>
       <div className="max-w-[860px]">
@@ -18,7 +18,7 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           transition={{ duration: 0.4, delay: 0, ease: EASE_OUT }}
           className="inline-flex items-center rounded-full border border-hairline bg-card/80 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2 sm:text-[11.5px]"
         >
-          FOR HOMEOWNERS CONSIDERING AN ADU • MONTGOMERY COUNTY, MD &amp; WASHINGTON, D.C.
+          {locals} LOCAL ZONING CODES • {states} STATE ADU LAWS
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
@@ -32,10 +32,9 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.16, ease: EASE_OUT }}
-          className="mt-5 max-w-[64ch] text-[17px] leading-relaxed text-ink-2"
+          className="mt-5 max-w-[64ch] text-[17px] leading-relaxed text-ink-2 text-balance"
         >
-          The zoning code is online; applying it to one lot is the hard part. Enter your numbers and PermitClear checks setbacks,
-          height, coverage and parking, cites each rule, lists the permits in filing order and sketches a whole-project budget.
+          Enter your numbers. See what fits, how to fix what does not, and which permits come first.
         </motion.p>
         <motion.a
           initial={{ opacity: 0, y: 12 }}
@@ -55,19 +54,19 @@ export function HeroIntro({ workbench }: { workbench: React.ReactNode }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.2, ease: EASE_OUT }}
-          className="mt-6 grid max-w-[860px] gap-3 text-[14px] leading-relaxed text-ink-2 sm:grid-cols-3"
+          className="mt-6 grid max-w-[860px] gap-2 text-[14px] sm:gap-3 leading-relaxed text-ink-2 sm:grid-cols-3"
         >
-          <li className="rounded-xl border border-hairline bg-card/80 px-4 py-3">
+          <li className="border-l-2 border-hairline pl-3 sm:rounded-xl sm:border sm:bg-card/80 sm:px-4 sm:py-3">
             <span className="block font-semibold text-ink">Who it is for</span>
-            Homeowners deciding whether an ADU is worth pursuing, before hiring an architect.
+            Homeowners, before hiring an architect.
           </li>
-          <li className="rounded-xl border border-hairline bg-card/80 px-4 py-3">
+          <li className="border-l-2 border-hairline pl-3 sm:rounded-xl sm:border sm:bg-card/80 sm:px-4 sm:py-3">
             <span className="block font-semibold text-ink">What you get</span>
-            A rule-by-rule check with citations, the filing order, fees, and planning ranges for design and construction.
+            A cited rule check, permit steps and the fees we could confirm.
           </li>
-          <li className="rounded-xl border border-hairline bg-card/80 px-4 py-3">
+          <li className="border-l-2 border-hairline pl-3 sm:rounded-xl sm:border sm:bg-card/80 sm:px-4 sm:py-3">
             <span className="block font-semibold text-ink">What it is not</span>
-            A site plan, a design or a permit. A survey, an architect and the county&apos;s review make the real call.
+            A design or a permit. Your permit office makes the final call.
           </li>
         </motion.ul>
       </div>

@@ -1,0 +1,505 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "md-rockville",
+  "jurisdictionName": "Rockville, MD",
+  "state": "MD",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "City of Rockville Zoning Ordinance, in effect August 1, 2026, § 25.6.3.6",
+    "enactedDate": "2026-08-01",
+    "effectiveDate": "2026-08-01",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.rockvillemd.gov/wp-content/uploads/2026/08/City-of-Rockville-Zoning-Ordinance-Effective-August-1-2026.pdf",
+      "https://www.rockvillemd.gov/?p=61097"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Read in the city's new Zoning Ordinance, in effect August 1, 2026, and on its ADU page."
+    ],
+    "unverified": [
+      {
+        "path": "ordinance.enactedDate",
+        "reason": "The effective date is shown; the adoption date is not printed in the copy read."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Fees are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-60": {
+      "label": "R-60: homes on 6,000 sq ft lots",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": 35,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-75": {
+      "label": "R-75: homes on 7,500 sq ft lots",
+      "minLotSqFt": 7500,
+      "maxLotCoveragePct": 35,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-90": {
+      "label": "R-90: homes on 9,000 sq ft lots",
+      "minLotSqFt": 9000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-150": {
+      "label": "R-150: homes on 15,000 sq ft lots",
+      "minLotSqFt": 15000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-200": {
+      "label": "R-200: homes on 20,000 sq ft lots",
+      "minLotSqFt": 20000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-400": {
+      "label": "R-400: homes on 40,000 sq ft lots",
+      "minLotSqFt": 40000,
+      "maxLotCoveragePct": 15,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    },
+    "R-40": {
+      "label": "R-40: detached houses follow R-60",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": 35,
+      "sideSetbackFt": 3,
+      "rearSetbackFt": 3,
+      "maxHeightFt": 20,
+      "citation": "City Code Article 7 tables (lot size, coverage); Table 8.1.3-1 (accessory building)",
+      "coverageExcludesUnit": true,
+      "setbackSteps": [
+        {
+          "upToHeightFt": 12,
+          "sideFt": 3,
+          "rearFt": 3
+        },
+        {
+          "upToHeightFt": 13,
+          "sideFt": 6,
+          "rearFt": 6
+        },
+        {
+          "upToHeightFt": 14,
+          "sideFt": 9,
+          "rearFt": 9
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": 12
+        }
+      ]
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 75,
+    "hardCapSqFt": null,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "City Code § 25.6.3.6",
+    "smallHouse": {
+      "underSqFt": 800,
+      "maxPctOfPrimary": null,
+      "hardCapSqFt": 600,
+      "appliesTo": [
+        "DETACHED"
+      ]
+    },
+    "wholeBasementAllowed": true
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": null,
+    "permanentAccess": null,
+    "citation": "City Code § 25.6.3.6; § 25.8.1.3, Table 8.1.3-1",
+    "notTallerThanHouse": true
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 0,
+    "transitLabel": "The parking table asks for no space for an ADU.",
+    "citation": "City Code § 25.8.2.4, Table 8.2.4-1"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Board of Appeals",
+        "action": "Ask for a variance for the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "City Code § 25.4.5.1",
+        "agencyShort": "BOA"
+      },
+      {
+        "order": 2,
+        "agency": "Community Planning and Development Services",
+        "action": "File the building permit in MGO Connect",
+        "when": "ALWAYS",
+        "citation": "City ADU page",
+        "sourceUrl": "https://www.rockvillemd.gov/?p=61097",
+        "agencyShort": "CPDS"
+      },
+      {
+        "order": 3,
+        "agency": "Community Planning and Development Services",
+        "action": "Pass inspections",
+        "when": "ALWAYS",
+        "citation": "City ADU page",
+        "sourceUrl": "https://www.rockvillemd.gov/?p=61097",
+        "agencyShort": "CPDS"
+      },
+      {
+        "order": 4,
+        "agency": "Community Planning and Development Services",
+        "action": "Get a rental license in MGO Connect",
+        "when": "RENTAL",
+        "citation": "City Code Chapter 18; city ADU page",
+        "sourceUrl": "https://www.rockvillemd.gov/?p=61097",
+        "note": "One rental license per property, so you can rent the house or the unit, not both.",
+        "agencyShort": "CPDS"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "City ADU page; City Code § 25.6.3.6",
+    "maxAdusPerOwner": null,
+    "ownerOccupancySourceUrl": "https://www.rockvillemd.gov/?p=61097"
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [],
+  "disclaimer": "A pre-filing check, not a zoning decision. The city's zoning staff decide. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "§ 25.6.3.6 • Aug 2026",
+  "reliefBody": "Board of Appeals",
+  "presets": [
+    {
+      "label": "Cottage behind an R-60 house",
+      "zone": "R-60",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 750,
+      "houseSqFt": 1800,
+      "lotSqFt": 7000,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 12,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Whole basement apartment, R-90",
+      "zone": "R-90",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1200,
+      "houseSqFt": 2600,
+      "lotSqFt": 9500,
+      "lotWidthFt": 80,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "wholeBasement": true
+    },
+    {
+      "label": "Two-story garage apartment, R-60",
+      "zone": "R-60",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2000,
+      "lotSqFt": 7000,
+      "lotWidthFt": 60,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 22,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Taller cottage close to the line, R-75",
+      "zone": "R-75",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 800,
+      "houseSqFt": 2100,
+      "lotSqFt": 8000,
+      "lotWidthFt": 70,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 16,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "One rental license per property",
+      "explanation": "You may rent the house or the unit, but not both.",
+      "citation": "City Code § 25.6.3.6; Chapter 18",
+      "costImpact": "One rent, not two",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "Every foot above 12 pushes it in",
+      "explanation": "At 12 ft tall the building can be 3 ft from the line. At 15 ft tall it must be 12 ft away.",
+      "citation": "City Code Table 8.1.3-1",
+      "costImpact": "A lower roof keeps the yard",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Corner lots need more room",
+      "explanation": "Along a side street the building must stand 20 ft back in R-90, R-75, R-60 and R-40, 25 ft in R-200, and 30 ft in R-150 and R-400.",
+      "citation": "City Code Table 8.1.3-1",
+      "costImpact": "Less room on corner lots",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Live there six months a year",
+      "explanation": "The city counts you as living there if you are in the house or the unit at least six months of the year.",
+      "citation": "City ADU page",
+      "costImpact": "Plan long trips around it",
+      "when": [
+        "RENTAL"
+      ],
+      "sourceUrl": "https://www.rockvillemd.gov/?p=61097"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Is my lot in a historic district? Article 11 sets extra reviews there.",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Which side counts as the street side on my lot?",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "text": "Can the unit share the house's water and sewer connection?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Rockville Zoning Ordinance, August 1, 2026",
+      "url": "https://www.rockvillemd.gov/wp-content/uploads/2026/08/City-of-Rockville-Zoning-Ordinance-Effective-August-1-2026.pdf"
+    },
+    {
+      "label": "City page on ADUs",
+      "url": "https://www.rockvillemd.gov/?p=61097"
+    }
+  ],
+  "coversPlaces": [
+    "Rockville",
+    "Twinbrook",
+    "West End Rockville",
+    "King Farm",
+    "Fallsgrove",
+    "Hungerford",
+    "Lincoln Park"
+  ],
+  "drawing": {
+    "frontYardFt": 25
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "City Code § 25.6.3.6"
+  }
+}

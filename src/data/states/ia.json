@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ia",
+  "name": "Iowa",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Iowa Code § 364.3(23) (cities) and § 331.301(29) (counties)",
+    "inForce": "2025-07-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state code online."
+  },
+  "sources": [
+    {
+      "label": "Iowa Code § 364.3: cities",
+      "url": "https://www.legis.iowa.gov/docs/code/364.3.pdf"
+    },
+    {
+      "label": "Iowa Code § 331.301: counties",
+      "url": "https://www.legis.iowa.gov/docs/code/331.301.pdf"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city",
+        "covered": "YES"
+      },
+      {
+        "id": "county",
+        "label": "In a county, outside any city",
+        "covered": "YES"
+      }
+    ],
+    "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU per lot",
+      "says": "At least one ADU must be allowed on any lot with a single-family home, without a hearing.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Protected up to 1,000 sq ft or 50% of the house, whichever is larger.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 50,
+        "pick": "GREATER"
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Placement",
+      "says": "No stricter than for the house.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "The law does not override private covenants. Read yours.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)",
+      "when": {
+        "hoa": true
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "HIST-01",
+      "rule": "Historic districts",
+      "says": "Historic district rules can still limit the unit.",
+      "citation": "Iowa Code § 364.3(23); Iowa Code § 331.301(29)",
+      "when": {
+        "historic": true
+      },
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Which building code applies to an ADU here?"
+  ],
+  "cities": [
+    "Des Moines",
+    "Cedar Rapids",
+    "Davenport",
+    "Sioux City",
+    "Iowa City",
+    "Ankeny",
+    "West Des Moines",
+    "Ames",
+    "Waterloo",
+    "Council Bluffs",
+    "Dubuque"
+  ],
+  "unverified": [
+    "The start date was not in the text read. July 1, 2025 is the usual date for acts of that year."
+  ],
+  "presets": [
+    {
+      "label": "1,000 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 1500,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Garage apartment in an HOA",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 600,
+        "houseSqFt": 2200,
+        "lotSqFt": 7500,
+        "place": "city",
+        "hoa": true
+      }
+    },
+    {
+      "label": "1,400 sq ft unit on a farm lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1400,
+        "houseSqFt": 2400,
+        "lotSqFt": 87120,
+        "place": "county"
+      }
+    }
+  ]
+}

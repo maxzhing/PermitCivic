@@ -103,7 +103,7 @@ export function SchemaValidator({ compact = false }: { compact?: boolean }) {
         }}
         spellCheck={false}
         rows={compact ? 8 : 12}
-        placeholder='{ "schemaVersion": "1.0.0", "jurisdictionId": "xx-your-city", … }'
+        placeholder='{ "schemaVersion": "1.2.0", "jurisdictionId": "xx-your-city", … }'
         className="w-full resize-y rounded-lg border border-hairline bg-white px-3 py-2 font-mono text-[12px] leading-relaxed text-ink outline-none placeholder:text-[#94A3B8] focus:border-ink"
       />
       <div className="flex flex-wrap items-center gap-3">

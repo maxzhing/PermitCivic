@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { Check, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, Receipt } from "lucide-react";
+import { Check, ChevronDown, ClipboardCopy, Download, FireExtinguisher, HelpCircle, Link2, Receipt, Wrench } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
 import type { AuditData } from "@/lib/audit";
 import { ExportAuditButton } from "./AuditSheet";
@@ -12,16 +12,29 @@ import type { ProjectBudget, ReportView, RuleStatus, SoftCostSummary, Verdict } 
 
 const VERDICT_TONE: Record<Verdict, { color: string; tint: string; note: string }> = {
   "LIKELY ALLOWED": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "" },
-  "CONDITIONAL / NEEDS VARIANCE": { color: "#D97706", tint: "rgba(217,119,6,0.08)", note: "Can work once the blockers are resolved" },
+  "CONDITIONAL / NEEDS VARIANCE": { color: "#B45309", tint: "rgba(217,119,6,0.08)", note: "Can work once the blockers are resolved" },
   RESTRICTED: { color: "#E11D48", tint: "rgba(225,29,72,0.06)", note: "Does not fit this pathway as proposed" },
   "INSUFFICIENT INFO": { color: "#475569", tint: "rgba(71,85,105,0.07)", note: "More project detail is needed" },
+  "PROTECTED BY STATE LAW": { color: "#059669", tint: "rgba(5,150,105,0.07)", note: "Inside what the law protects" },
+  "YOUR CITY DECIDES": { color: "#B45309", tint: "rgba(217,119,6,0.08)", note: "Partly outside what the law protects" },
+  "NOT IN EFFECT YET": { color: "#475569", tint: "rgba(71,85,105,0.07)", note: "Protected once the law starts" },
+  "NOT COVERED": { color: "#475569", tint: "rgba(71,85,105,0.07)", note: "The law does not reach this location" },
 };
 
 const STATUS_STYLE: Record<RuleStatus, string> = {
   PASS: "bg-pass/10 text-[#047857] ring-pass/25",
   WARNING: "bg-warn/10 text-[#B45309] ring-warn/30",
   BLOCKER: "bg-block/10 text-[#BE123C] ring-block/25",
+  ASK: "bg-ink/5 text-ink-2 ring-ink/15",
 };
+
+/** Rules are listed problems first; what passed folds away. */
+const GROUPS: { status: RuleStatus; heading: string }[] = [
+  { status: "BLOCKER", heading: "In the way" },
+  { status: "WARNING", heading: "Check before you file" },
+  { status: "ASK", heading: "Ask about these" },
+  { status: "PASS", heading: "Passed" },
+];
 
 /** Keep zone names like "R-60" on one line. */
 const nb = (s: string) => s.replace(/\bR-(\d+)/g, "R\u2011$1");
@@ -51,10 +64,6 @@ const trap: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.36, ease: EASE_OUT } },
 };
 
-/**
- * Counts 0 -> value over 550ms. Writes straight to the DOM node, so the 30-odd frames of the
- * count do not re-render the report. Screen readers get the final value from the sr-only copy.
- */
 /** Clipboard write with a fallback for browsers or frames where the async API is blocked. */
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -151,7 +160,7 @@ function SoftCostStrip({ s }: { s: SoftCostSummary }) {
         <h3 id="costs-h" className="text-[15px] font-semibold">
           Permit and license fees
         </h3>
-        <p className="text-[12.5px] text-muted">Not the full cost of filing: some permits are listed without amounts. Confirm each fee with the agency.</p>
+        <p className="text-[12.5px] text-muted">Some permits have no listed amount. Confirm fees with the agency.</p>
       </header>
       <dl className={`grid divide-y divide-hairline md:divide-x md:divide-y-0 ${cells.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {cells.map(({ Icon, label, value, tone, detail, extra, note }) => (
@@ -242,9 +251,12 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
   const tone = VERDICT_TONE[report.verdict];
   const counts = report.deterministicFlags.reduce(
     (acc, f) => ({ ...acc, [f.status]: acc[f.status] + 1 }),
-    { PASS: 0, WARNING: 0, BLOCKER: 0 } as Record<RuleStatus, number>,
+    { PASS: 0, WARNING: 0, BLOCKER: 0, ASK: 0 } as Record<RuleStatus, number>,
   );
   const total = report.actionChecklist.length;
+  const isState = report.analysisMode === "STATE_LAW";
+  // The audit rows are built one per flag, in the same order, and carry each rule's plain name.
+  const findings = report.deterministicFlags.map((f, i) => ({ ...f, title: report.audit.rows[i]?.rule ?? f.ruleId }));
 
   const toggle = (n: number) =>
     setDone((prev) => {
@@ -293,7 +305,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
           <div className="min-w-0">
             <p className="text-[13px] text-muted">
               {report.verdict === "LIKELY ALLOWED" ? report.allowedNote : tone.note}
-              {report.analysisMode === "GENERIC_ENGINE" ? ` · ${report.jurisdictionName}` : ""}
+              {isState ? ` · ${report.jurisdictionName}` : ""}
             </p>
             <h2 className="mt-1 text-[clamp(1.75rem,4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.025em]" style={{ color: tone.color }}>
               {report.verdict}
@@ -315,6 +327,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
             ) : null}
           </div>
           <aside className="grid content-start gap-4 rounded-xl p-4 ring-1 ring-hairline" style={{ backgroundColor: tone.tint }}>
+            {report.confidenceScore === null ? null : (
             <div>
               <div className="flex items-baseline justify-between text-[12.5px] text-ink-2">
                 <span title="How complete and checkable your inputs are, not the odds of approval">Screen confidence</span>
@@ -333,63 +346,111 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
               </div>
               <p className="mt-2 text-[11.5px] leading-snug text-ink-2">{nb(report.confidenceReason)}</p>
             </div>
+            )}
             <dl className="grid gap-1.5 text-[12.5px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Rules</dt>
+                <dt className="text-ink-2">Rules</dt>
                 <dd className="font-mono text-ink tabular">
                   <span className="text-[#047857]">{counts.PASS} pass</span>, <span className="text-[#B45309]">{counts.WARNING} warn</span>,{" "}
                   <span className="text-[#BE123C]">{counts.BLOCKER} block</span>
+                  {counts.ASK ? <>, {counts.ASK} ask</> : null}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Dataset</dt>
+                <dt className="text-ink-2">{isState ? "Law file" : "Dataset"}</dt>
                 <dd className="font-mono text-ink">v{report.dataset.datasetVersion}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Effective</dt>
+                <dt className="text-ink-2">Effective</dt>
                 <dd className="font-mono text-ink">{report.dataset.effectiveDate}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Mode</dt>
+                <dt className="text-ink-2">Mode</dt>
                 <dd className="text-right font-medium text-ink">
-                  {report.analysisMode === "GEMINI_ENRICHED" ? "Rule check + AI summary" : "Rule check"}
+                  {report.analysisMode === "GEMINI_ENRICHED" ? "Rule check + AI summary" : isState ? "State law only" : "Rule check"}
                 </dd>
               </div>
             </dl>
-            {report.modeReason ? <p className="text-[11.5px] leading-snug text-muted">{report.modeReason}</p> : null}
+            {report.modeReason ? <p className="text-[11.5px] leading-snug text-ink-2">{report.modeReason}</p> : null}
           </aside>
         </div>
       </motion.article>
-
-      <SoftCostStrip s={report.softCostSummary} />
-      {report.projectBudget ? <ProjectBudgetCard b={report.projectBudget} /> : null}
 
       <motion.div variants={cascade} initial="hidden" animate="show" className="grid gap-5">
         {/* 1. Deterministic rule audit ------------------------------------------- */}
         <motion.section variants={item} className="rounded-2xl border border-hairline bg-card" aria-labelledby="audit-h">
           <header className="flex flex-wrap items-baseline gap-x-3 border-b border-hairline px-5 py-3.5 sm:px-6">
             <h3 id="audit-h" className="text-[15px] font-semibold">
-              Deterministic rule audit
+              {isState ? "What the law says about your plan" : "Rule by rule"}
             </h3>
             <p className="text-[12.5px] text-muted">{report.dataset.ordinance}</p>
           </header>
-          <motion.ul variants={pillList} className="divide-y divide-hairline">
-            {report.deterministicFlags.map((f) => (
-              <motion.li variants={pill} key={f.ruleId + f.label} className="grid gap-x-4 gap-y-1 px-5 py-3 sm:grid-cols-[92px_72px_1fr] sm:px-6 lg:grid-cols-[92px_72px_1fr_minmax(0,300px)]">
-                <span className={`inline-flex h-6 w-fit items-center rounded-md px-2 font-mono text-[11px] font-semibold ring-1 ${STATUS_STYLE[f.status]}`}>{f.status}</span>
-                <span className="font-mono text-[12px] leading-6 text-muted">{f.ruleId}</span>
-                <span className="text-[13.5px] leading-6 text-ink">{nb(f.label)}</span>
-                <span className="font-mono text-[11.5px] leading-6 text-ink-2 sm:col-start-3 lg:col-start-auto lg:text-right">{f.citation}</span>
-              </motion.li>
-            ))}
-          </motion.ul>
+          {GROUPS.map(({ status, heading }) => {
+            const list = findings.filter((f) => f.status === status);
+            if (!list.length) return null;
+            const rows = (
+              <motion.ul variants={pillList} className="divide-y divide-hairline">
+                {list.map((f) => (
+                  <motion.li variants={pill} key={f.ruleId + f.label} className="grid gap-x-6 gap-y-1 px-5 py-3.5 sm:px-6 lg:grid-cols-[1fr_minmax(0,300px)]">
+                    <div className="min-w-0">
+                      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className={`inline-flex h-[22px] items-center rounded-md px-2 font-mono text-[11px] font-semibold ring-1 ${STATUS_STYLE[f.status]}`}>{f.status}</span>
+                        <span className="text-[14px] font-semibold text-ink">{nb(f.title)}</span>
+                        <span className="font-mono text-[11.5px] text-muted">{f.ruleId}</span>
+                      </p>
+                      <p className="mt-1.5 max-w-[72ch] text-[13.5px] leading-relaxed text-ink-2">{nb(f.detail ?? f.label)}</p>
+                      {f.fix ? (
+                        <p className="mt-1.5 flex max-w-[72ch] items-start gap-2 text-[13.5px] font-medium leading-relaxed text-ink">
+                          <Wrench className="mt-[4px] size-3.5 shrink-0 text-pass" aria-hidden />
+                          {nb(f.fix)}
+                        </p>
+                      ) : null}
+                    </div>
+                    <p className="text-[12px] leading-[22px] text-ink-2 lg:text-right">
+                      {f.sourceUrl ? (
+                        <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#CBD5E1] underline-offset-[3px] hover:text-ink hover:decoration-ink">
+                          {f.citation}
+                          <span className="sr-only"> (opens the source)</span>
+                        </a>
+                      ) : (
+                        f.citation
+                      )}
+                    </p>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            );
+            if (status === "PASS") {
+              return (
+                <details key={status} className="group/pass border-b border-hairline last:border-b-0" open={list.length === findings.length} data-testid="passed-rules">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-[13px] font-medium text-[#047857] hover:bg-canvas/60 sm:px-6 [&::-webkit-details-marker]:hidden">
+                    <Check className="size-4" strokeWidth={2.5} aria-hidden />
+                    {list.length} rule{list.length === 1 ? "" : "s"} passed
+                    <ChevronDown className="ml-auto size-4 text-muted transition-transform group-open/pass:rotate-180" aria-hidden />
+                  </summary>
+                  <div className="border-t border-hairline">{rows}</div>
+                </details>
+              );
+            }
+            return (
+              <div key={status} className="border-b border-hairline last:border-b-0">
+                <h4 className="bg-canvas/60 px-5 py-2 text-[12.5px] font-semibold text-ink-2 sm:px-6">
+                  {heading} <span className="font-normal text-muted">({list.length})</span>
+                </h4>
+                {rows}
+              </div>
+            );
+          })}
         </motion.section>
+
+        {report.softCostSummary ? <SoftCostStrip s={report.softCostSummary} /> : null}
+        {report.projectBudget ? <ProjectBudgetCard b={report.projectBudget} /> : null}
 
         {/* 2. Hidden traps ---------------------------------------------------------- */}
         {report.hiddenTraps.length > 0 ? (
           <motion.section variants={item} aria-labelledby="traps-h">
             <h3 id="traps-h" className="mb-3 text-[15px] font-semibold">
-              Hidden bureaucratic traps
+              Easy to miss
             </h3>
             <motion.div variants={trapList} className="grid gap-3 md:grid-cols-2">
               {report.hiddenTraps.map((t) => (
@@ -408,7 +469,15 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
                   <h4 className="text-[14.5px] font-semibold leading-snug">{t.title}</h4>
                   <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-ink-2">{t.explanation}</p>
                   <div className="mt-3 grid gap-1 border-t border-dashed border-hairline pt-3 text-[12px]">
-                    <p className="font-mono text-muted">{t.ruleCitation}</p>
+                    <p className="text-muted">
+                      {t.sourceUrl ? (
+                        <a href={t.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-[#CBD5E1] underline-offset-[3px] hover:text-ink">
+                          {t.ruleCitation}
+                        </a>
+                      ) : (
+                        t.ruleCitation
+                      )}
+                    </p>
                     <p className="font-medium text-[#B45309]">{t.estimatedCostImpact}</p>
                   </div>
                 </motion.article>
@@ -496,7 +565,7 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
         <motion.section variants={item} className="rounded-2xl border border-hairline bg-card p-5 sm:p-6" aria-labelledby="q-h">
           <h3 id="q-h" className="flex items-center gap-2 text-[15px] font-semibold">
             <HelpCircle className="size-4 text-muted" aria-hidden />
-            Ask the inspector
+            Ask the office
           </h3>
           <ol className="mt-3 grid gap-2.5">
             {report.questionsToAskInspector.map((q, i) => (
@@ -524,11 +593,12 @@ export function ResultsReport({ report, getShareUrl }: { report: ReportView; get
           <motion.section variants={item} className="rounded-2xl border border-dashed border-hairline px-5 py-4 sm:px-6" aria-label="Ruleset caveats">
             {report.unverified.length ? (
               <>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">Not verified against the primary text</p>
+                <p className="text-[13px] font-semibold text-ink-2">Not checked against the official text</p>
                 <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-snug text-ink-2">
                   {report.unverified.map((u) => (
                     <li key={u.path}>
-                      <span className="font-mono text-[11.5px] break-all">{u.path}</span>: {u.reason}
+                      
+                      {u.reason}
                     </li>
                   ))}
                 </ul>
@@ -557,10 +627,10 @@ export function AuditBar({ audit }: { audit: AuditData }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-card px-5 py-4 sm:flex-row sm:items-center">
       <div className="min-w-0 text-[13px] leading-snug">
-        <p className="font-semibold text-ink">Pre-Filing Zoning &amp; Sequence Audit Sheet</p>
+        <p className="font-semibold text-ink">Printable audit sheet</p>
         <p className="mt-0.5 font-mono text-[11.5px] text-muted">
-          {audit.jurisdictionId} v{audit.rulesetVersion} · {audit.rows.length} rule{audit.rows.length === 1 ? "" : "s"} · {audit.sequence.length} filing step{audit.sequence.length === 1 ? "" : "s"} ·{" "}
-          {audit.precedents.length} matching ruling{audit.precedents.length === 1 ? "" : "s"}
+          {audit.rows.length} rule{audit.rows.length === 1 ? "" : "s"} · {audit.sequence.length} step{audit.sequence.length === 1 ? "" : "s"}
+          {audit.precedents.length ? ` · ${audit.precedents.length} matching ruling${audit.precedents.length === 1 ? "" : "s"}` : ""} · v{audit.rulesetVersion}
         </p>
       </div>
       <div className="sm:ml-auto">

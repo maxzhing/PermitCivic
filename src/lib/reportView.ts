@@ -1,5 +1,6 @@
-import type { HouseForm } from "./engine/generic";
-import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse, type GenericAnalysisResponse, type ReportView } from "./types";
+import { HOUSE_FORM_LABELS } from "./engine/local";
+import { STATE_UNIT_LABELS } from "@/types/stateLaw";
+import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse, type GenericAnalysisResponse, type ReportView, type StateAnalysisResponse } from "./types";
 
 /**
  * Both engines map to one ReportView, so every jurisdiction gets the same results report:
@@ -7,8 +8,6 @@ import { ADU_TYPE_LABELS, MUNICIPALITY_LABELS, type AnalysisResponse, type Gener
  * Markdown export, shareable link and printed audit sheet.
  */
 
-// Kept here rather than imported from the engine, which loads every ruleset and stays on the server.
-const HOUSE_FORM_LABELS: Record<HouseForm, string> = { DETACHED: "Detached house", SEMI_DETACHED: "Semi-detached house", ROW: "Row house" };
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const n = (v: number) => v.toLocaleString("en-US");
 
@@ -56,6 +55,35 @@ export function genericReportView(r: GenericAnalysisResponse): ReportView {
     ],
     documentTitle: null,
     fileSlug: `${r.jurisdictionId}-${slug(i.zone)}-${slug(i.aduType)}`,
+    generatedAt: r.generatedAt,
+    audit: r.audit,
+    unverified: r.unverified,
+    disclaimer: r.disclaimer,
+  };
+}
+
+export function stateReportView(r: StateAnalysisResponse): ReportView {
+  const i = r.inputs;
+  return {
+    verdict: r.verdict,
+    confidenceScore: null,
+    confidenceReason: "",
+    plainEnglishSummary: r.plainEnglishSummary,
+    estimatedTimeline: r.estimatedTimeline,
+    deterministicFlags: r.deterministicFlags,
+    hiddenTraps: [],
+    actionChecklist: r.actionChecklist,
+    questionsToAskInspector: r.questionsToAskInspector,
+    softCostSummary: null,
+    projectBudget: null,
+    limits: r.limits,
+    analysisMode: r.analysisMode,
+    jurisdictionName: r.stateName,
+    allowedNote: "",
+    dataset: { datasetVersion: r.dataVersion, ordinance: r.code, effectiveDate: r.inForce },
+    projectLines: [`**Project:** ${n(i.aduSqFt)} sq ft ${STATE_UNIT_LABELS[i.kind].toLowerCase()}, ${r.placeLabel}, ${r.stateName}`],
+    documentTitle: null,
+    fileSlug: `${r.stateId}-${slug(i.kind)}`,
     generatedAt: r.generatedAt,
     audit: r.audit,
     unverified: r.unverified,

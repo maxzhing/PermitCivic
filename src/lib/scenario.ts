@@ -60,7 +60,7 @@ function parseEnum<T extends string>(raw: string | null, values: readonly T[]): 
 function parseCount(raw: string | null, max: number): number | undefined {
   if (raw === null || raw.trim() === "") return raw === null ? undefined : 0;
   const n = Number(raw.replace(/[,\s]/g, ""));
-  return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n) : undefined;
+  return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n * 100) / 100 : undefined;
 }
 
 function parseBool(raw: string | null): boolean | undefined {

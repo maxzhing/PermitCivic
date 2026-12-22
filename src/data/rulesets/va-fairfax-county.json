@@ -1,0 +1,508 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "va-fairfax-county",
+  "jurisdictionName": "Fairfax County, VA",
+  "state": "VA",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Fairfax County Zoning Ordinance § 4102.7.B, Accessory Living Units, as amended November 17, 2026",
+    "enactedDate": "2026-11-17",
+    "effectiveDate": "2026-11-18",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit",
+      "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/amendments/accessory-living-units",
+      "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zoning%20ordinance/adopted%20amendments/zo-112_1-2023-7.pdf",
+      "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zmod/zmod-adopted-ordinance-footnotes.pdf",
+      "https://www.fairfaxcounty.gov/planning-development/zoning/faqs"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Unit rules read on the county's page and amendment page after the Board's November 17, 2026 vote.",
+      "The 30% rear yard rule and the 50% rule for freestanding buildings were read in the county's October 2026 questions and answers and in § 4102.7.A.",
+      "District lot sizes and side setbacks come from the ordinance adopted in 2021, conventional lots."
+    ],
+    "unverified": [
+      {
+        "path": "zones",
+        "reason": "District tables read in the 2021 adopted ordinance. Cluster subdivisions use other numbers."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Fees are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-E": {
+      "label": "R-E: lots from 75,000 sq ft",
+      "minLotSqFt": 75000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 20,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 20,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    },
+    "R-1": {
+      "label": "R-1: lots from 36,000 sq ft",
+      "minLotSqFt": 36000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 20,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 20,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    },
+    "R-2": {
+      "label": "R-2: lots from 15,000 sq ft",
+      "minLotSqFt": 15000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 15,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 15,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    },
+    "R-3": {
+      "label": "R-3: lots from 10,500 sq ft",
+      "minLotSqFt": 10500,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 12,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 12,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    },
+    "R-4": {
+      "label": "R-4: lots from 8,400 sq ft",
+      "minLotSqFt": 8400,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 10,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 10,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    },
+    "R-5": {
+      "label": "R-5: lots from 5,000 sq ft",
+      "minLotSqFt": 5000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 25,
+      "maxHeightFt": null,
+      "citation": "Zoning Ordinance § 2102 (lot size), Table 4102.3 (setbacks)",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 8.5,
+          "sideFt": 0,
+          "rearFt": 0
+        },
+        {
+          "upToHeightFt": 12,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 8,
+          "rearFt": "HEIGHT"
+        }
+      ],
+      "requiredRearYardFt": 25,
+      "minLotForAccessoryUnitSqFt": 15000,
+      "minLotForAccessoryUnitCitation": "Zoning Ordinance § 4102.7.B",
+      "note": "Lot sizes are for conventional subdivisions. Cluster lots are smaller."
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 40,
+    "hardCapSqFt": 1200,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "Zoning Ordinance § 4102.7.B",
+    "note": "A larger unit needs a special permit.",
+    "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": null,
+    "permanentAccess": null,
+    "citation": "Zoning Ordinance § 4102.7.A, Table 4102.3",
+    "maxRearYardCoveragePct": 30,
+    "rearYardCoverageCitation": "Zoning Ordinance § 4102.7.A(5)",
+    "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zoning%20ordinance/adopted%20amendments/zo-112_1-2023-7.pdf"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 0,
+    "transitLabel": "The house's own parking must be on the lot. The unit adds none.",
+    "citation": "Zoning Ordinance § 4102.7.B",
+    "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Board of Zoning Appeals",
+        "action": "Ask for a special permit for the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "Zoning Ordinance § 4102.7.B",
+        "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit",
+        "agencyShort": "BZA"
+      },
+      {
+        "order": 2,
+        "agency": "Department of Planning and Development",
+        "action": "Confirm zoning with the Planner of the Day",
+        "when": "ALWAYS",
+        "citation": "County ALU page",
+        "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit",
+        "note": "No separate zoning permit is needed. Phone 703-324-1314.",
+        "agencyShort": "DPD"
+      },
+      {
+        "order": 3,
+        "agency": "Land Development Services",
+        "action": "Get the building permit, and a grading plan if the work disturbs more than 2,500 sq ft",
+        "when": "ALWAYS",
+        "citation": "County ALU questions and answers",
+        "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/amendments/accessory-living-units",
+        "agencyShort": "LDS"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "AT_APPROVAL",
+    "ownerOccupancyCitation": "Zoning Ordinance § 4102.7.B",
+    "maxAdusPerOwner": null,
+    "ownerOccupancySourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [
+    {
+      "name": "City of Fairfax",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Falls Church",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Vienna",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Herndon",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    }
+  ],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Zoning Administrator decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "§ 4102.7.B • Nov 2026",
+  "reliefBody": "Board of Zoning Appeals",
+  "presets": [
+    {
+      "label": "900 sq ft cottage on a half-acre R-2 lot",
+      "zone": "R-2",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2600,
+      "lotSqFt": 21780,
+      "lotWidthFt": 110,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 12,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    },
+    {
+      "label": "Basement apartment in an R-3 house",
+      "zone": "R-3",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1000,
+      "houseSqFt": 2800,
+      "lotSqFt": 10500,
+      "lotWidthFt": 80,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    },
+    {
+      "label": "Backyard cottage on a small R-4 lot",
+      "zone": "R-4",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 700,
+      "houseSqFt": 2200,
+      "lotSqFt": 8400,
+      "lotWidthFt": 70,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 12,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 1
+    },
+    {
+      "label": "1,300 sq ft in-law suite",
+      "zone": "R-1",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1300,
+      "houseSqFt": 4200,
+      "lotSqFt": 36000,
+      "lotWidthFt": 150,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "bedrooms": 2
+    }
+  ],
+  "traps": [
+    {
+      "title": "Height sets the distance",
+      "explanation": "Up to 12 ft tall, 5 ft from the lines is enough. An inch taller and the building must stand as far from the rear line as it is tall, and meet the district's side setback.",
+      "citation": "Zoning Ordinance Table 4102.3",
+      "costImpact": "A lower roof can save the yard",
+      "when": [
+        "DETACHED"
+      ],
+      "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zoning%20ordinance/adopted%20amendments/zo-112_1-2023-7.pdf"
+    },
+    {
+      "title": "All freestanding buildings share a limit",
+      "explanation": "On lots of 36,000 sq ft or less, the enclosed freestanding buildings together may not exceed half the size of the house.",
+      "citation": "Zoning Ordinance § 4102.7.A",
+      "costImpact": "An existing garage uses up part of it",
+      "when": [
+        "DETACHED"
+      ],
+      "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/amendments/accessory-living-units"
+    },
+    {
+      "title": "No new front door or driveway",
+      "explanation": "A new entrance goes on the side or rear. A new door on the front needs a special permit, and a new curb cut is not allowed.",
+      "citation": "Zoning Ordinance § 4102.7.B",
+      "costImpact": "Redrawing the entry",
+      "when": [
+        "ALWAYS"
+      ],
+      "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+    },
+    {
+      "title": "Covenants still apply",
+      "explanation": "Many subdivisions have covenants stricter than the zoning rules. County approval does not change them.",
+      "citation": "County zoning questions and answers",
+      "costImpact": "Read your deed first",
+      "when": [
+        "ALWAYS"
+      ],
+      "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/faqs"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Is my lot conventional or part of a cluster subdivision?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Does my house still have the parking its approval required?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot in a planned district with its own development conditions?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "County page: accessory living units",
+      "url": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+    },
+    {
+      "label": "The November 2026 amendment",
+      "url": "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/amendments/accessory-living-units"
+    },
+    {
+      "label": "Accessory structure setbacks, Table 4102.3",
+      "url": "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zoning%20ordinance/adopted%20amendments/zo-112_1-2023-7.pdf"
+    },
+    {
+      "label": "Zoning Ordinance district tables, 2021",
+      "url": "https://www.fairfaxcounty.gov/planning-development/sites/planning-development/files/assets/documents/zmod/zmod-adopted-ordinance-footnotes.pdf"
+    },
+    {
+      "label": "County zoning questions and answers",
+      "url": "https://www.fairfaxcounty.gov/planning-development/zoning/faqs"
+    }
+  ],
+  "coversPlaces": [
+    "Reston",
+    "McLean",
+    "Annandale",
+    "Springfield",
+    "Burke",
+    "Centreville",
+    "Chantilly",
+    "Great Falls",
+    "Tysons",
+    "Lorton",
+    "Mount Vernon",
+    "Fort Hunt",
+    "Merrifield",
+    "Franconia",
+    "Bailey's Crossroads"
+  ],
+  "drawing": {
+    "frontYardFt": 35
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "Zoning Ordinance § 4102.7.B",
+    "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+  },
+  "occupancy": {
+    "maxBedrooms": 2,
+    "maxPeople": 3,
+    "citation": "Zoning Ordinance § 4102.7.B",
+    "sourceUrl": "https://www.fairfaxcounty.gov/planning-development/zoning/accessory-living-unit"
+  }
+}

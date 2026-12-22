@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "va",
+  "name": "Virginia",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Va. Code § 15.2-2292.3 (2026 Acts, chapter 895)",
+    "inForce": "2027-07-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the enacted chapter."
+  },
+  "sources": [
+    {
+      "label": "2026 Acts of Assembly, chapter 895",
+      "url": "https://lis.blob.core.windows.net/files/1223191.PDF"
+    },
+    {
+      "label": "Senate Bill 531 history",
+      "url": "https://lis.virginia.gov/bill-details/20261/SB531"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "sf",
+        "label": "A single-family zoning district",
+        "covered": "YES",
+        "note": "Starts July 1, 2027, unless the city or county had an ADU ordinance before January 1, 2026."
+      },
+      {
+        "id": "had",
+        "label": "A place with an ADU ordinance adopted before 2026",
+        "covered": "NO",
+        "note": "The law does not apply there. The local ordinance decides."
+      },
+      {
+        "id": "other",
+        "label": "Another district",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "Va. Code § 15.2-2292.3"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "USE-01",
+      "rule": "ADUs are a permitted use",
+      "says": "An ADU must be a permitted accessory use in single-family districts.",
+      "citation": "Va. Code § 15.2-2292.3"
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "A local limit may not go below 350 sq ft on a lot under 2,500 sq ft.",
+      "citation": "Va. Code § 15.2-2292.3",
+      "when": {
+        "lotUnderSqFt": 2500
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 350
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "A local limit may not go below 500 sq ft.",
+      "citation": "Va. Code § 15.2-2292.3",
+      "when": {
+        "lotAtLeastSqFt": 2500
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 500
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "No larger than the smaller of the house's and an accessory building's.",
+      "citation": "Va. Code § 15.2-2292.3"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Permit fee",
+      "says": "At most $500.",
+      "citation": "Va. Code § 15.2-2292.3"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may be required only when you apply.",
+      "citation": "Va. Code § 15.2-2292.3",
+      "status": "WARNING"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "The city or county may require parking.",
+      "citation": "Va. Code § 15.2-2292.3",
+      "status": "WARNING"
+    },
+    {
+      "id": "DIST-01",
+      "rule": "Distance from the house",
+      "says": "The unit may be required to stand within 500 ft of the house.",
+      "citation": "Va. Code § 15.2-2292.3",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Did the city or county adopt an ADU ordinance before January 1, 2026?"
+  ],
+  "cities": [
+    "Virginia Beach",
+    "Chesapeake",
+    "Norfolk",
+    "Richmond",
+    "Newport News",
+    "Alexandria",
+    "Hampton",
+    "Roanoke",
+    "Lynchburg",
+    "Loudoun County",
+    "Leesburg",
+    "Prince William County",
+    "Manassas",
+    "City of Fairfax",
+    "Vienna",
+    "Herndon",
+    "Charlottesville",
+    "Fredericksburg",
+    "Harrisonburg"
+  ],
+  "unverified": [
+    "Which places had an ADU ordinance before 2026 was not compiled."
+  ],
+  "presets": [
+    {
+      "label": "500 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 500,
+        "houseSqFt": 1800,
+        "lotSqFt": 8000,
+        "place": "sf"
+      }
+    },
+    {
+      "label": "800 sq ft cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 2200,
+        "lotSqFt": 10000,
+        "place": "sf"
+      }
+    },
+    {
+      "label": "Studio on a small city lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 340,
+        "houseSqFt": 1100,
+        "lotSqFt": 2200,
+        "place": "sf"
+      }
+    }
+  ]
+}

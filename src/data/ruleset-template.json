@@ -1,6 +1,6 @@
 {
   "$schema": "/schemas/ruleset.schema.json",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "jurisdictionId": "xx-your-city",
   "jurisdictionName": "Your City, State",
   "state": "XX",

@@ -57,6 +57,7 @@ const STATUS_CLS: Record<string, string> = {
   PASS: "audit-pass",
   WARNING: "audit-warn",
   BLOCKER: "audit-block",
+  ASK: "audit-warn",
 };
 
 export function AuditSheet({ data }: { data: AuditData }) {
@@ -91,15 +92,17 @@ export function AuditSheet({ data }: { data: AuditData }) {
         <p className="audit-label">Verdict</p>
         <p className="audit-verdict-text">{data.verdict}</p>
         <p>{data.summary}</p>
-        <p className="audit-small">
-          <strong>Confidence {data.confidence.score}%</strong> ({data.confidence.reason}) This measures how complete and verifiable the
-          inputs and rules are, not the odds of approval.
-        </p>
+        {data.confidence ? (
+          <p className="audit-small">
+            <strong>Confidence {data.confidence.score}%</strong> ({data.confidence.reason}) This measures how complete and verifiable the
+            inputs and rules are, not the odds of approval.
+          </p>
+        ) : null}
         <p className="audit-small">
           <strong>Timeline.</strong> {data.timeline}
         </p>
         <p className="audit-small">
-          {data.rows.length} rule{data.rows.length === 1 ? "" : "s"} evaluated · {flagged} flagged (WARNING or BLOCKER)
+          {data.rows.length} rule{data.rows.length === 1 ? "" : "s"} evaluated · {flagged} to check or fix
         </p>
       </section>
 
@@ -173,9 +176,9 @@ export function AuditSheet({ data }: { data: AuditData }) {
         </table>
       </section>
 
-      <section>
-        <h2>Matching Board rulings for flagged rules</h2>
-        {data.precedents.length ? (
+      {data.precedents.length ? (
+        <section>
+          <h2>Matching Board rulings for flagged rules</h2>
           <ol className="audit-precedents">
             {data.precedents.map((p) => (
               <li key={p.caseNumber}>
@@ -193,18 +196,12 @@ export function AuditSheet({ data }: { data: AuditData }) {
               </li>
             ))}
           </ol>
-        ) : (
-          <p className="audit-small">
-            {flagged
-              ? "No ruling in the compiled archive for this jurisdiction matches the flagged rules."
-              : "No rule was flagged, so no rulings are attached."}
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
 
       {data.unverified.length ? (
         <section>
-          <h2>Ruleset values not verified against the primary text</h2>
+          <h2>Not checked against the official text</h2>
           <ul className="audit-small audit-list">
             {data.unverified.map((u) => (
               <li key={u}>{u}</li>

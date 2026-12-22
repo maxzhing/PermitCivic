@@ -28,8 +28,17 @@ interface Props {
   lotSqFt: number;
   sideSetbackFt: number;
   rearSetbackFt: number;
-  maxCoveragePct: number;
+  /** null when the zone sets no lot coverage cap. */
+  maxCoveragePct: number | null;
   legacyGarageSetbackFt: number;
+  /** Real lot width, when known; the drawing then has the lot's true proportions. */
+  lotWidthFt?: number;
+  /** Real house footprint, when known; half the floor area otherwise. */
+  houseFootprintSqFt?: number;
+  /** The code leaves the unit out of lot coverage. */
+  coverageExcludesUnit?: boolean;
+  /** Longest name the unit gets in the drawing. */
+  unitLabel?: string;
 }
 
 interface Box {
@@ -69,14 +78,16 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   const reduce = useReducedMotion();
 
   const lot = Math.max(p.lotSqFt, 1500);
-  const frontage = Math.sqrt(lot / 2);
-  const depth = frontage * 2;
+  // A lot wider than 1.6 times its depth, or narrower than an eighth, is drawn at that limit.
+  const known = p.lotWidthFt && p.lotWidthFt > 0 ? Math.min(Math.max(p.lotWidthFt, Math.sqrt(lot / 8)), Math.sqrt(lot * 1.6)) : 0;
+  const frontage = known || Math.sqrt(lot / 2);
+  const depth = lot / frontage;
   const t = Math.min(1, Math.max(0, (Math.log(lot) - Math.log(LOT_MIN)) / (Math.log(LOT_MAX) - Math.log(LOT_MIN))));
-  const fill = 0.62 + 0.38 * t; // share of the drawing box the lot occupies
+  const fill = known ? 0.82 + 0.18 * t : 0.62 + 0.38 * t; // share of the drawing box the lot occupies
   const maxH = H - PAD * 2 - 16;
-  const ld = maxH * fill;
-  const lw = ld / 2;
-  const scale = ld / depth; // px per ft
+  const scale = Math.min((maxH * fill) / depth, ((W - PAD * 2) * (known ? 0.55 + 0.45 * t : fill)) / frontage); // px per ft
+  const ld = depth * scale;
+  const lw = frontage * scale;
   const x0 = (W - lw) / 2;
   const y0 = PAD + (maxH - ld) / 2;
   const ft = (n: number) => n * scale;
@@ -84,11 +95,12 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   // COV-01, same estimate as the engine. The warning margin only matters for the audit text, so the
   // drawing reacts to the two over-limit states alone.
   const cov = estimateCoverage({
-    aduType: p.aduType,
+    aduType: p.coverageExcludesUnit ? "ATTACHED" : p.aduType,
     aduSqFt: p.aduSqFt,
     primarySqFt: p.primarySqFt,
+    houseFootprintSqFt: p.houseFootprintSqFt,
     lotSqFt: p.lotSqFt,
-    maxCoveragePct: p.maxCoveragePct,
+    maxCoveragePct: p.maxCoveragePct ?? 100,
     warningMarginPctPoints: 0,
   });
   const exceedsLot = cov.state === "EXCEEDS_LOT";
@@ -97,8 +109,8 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   // Principal dwelling: two-story assumption, footprint = area / 2, 1:0.8 proportion. Width stops
   // short of the side lot lines and depth at the front setback, so an oversized house fills the
   // lot instead of spilling out of the drawing.
-  const houseFoot = Math.max(p.primarySqFt / 2, 400);
-  const hw = Math.min(Math.sqrt(houseFoot / 0.8), frontage - 16);
+  const houseFoot = Math.max(p.houseFootprintSqFt || p.primarySqFt / 2, 400);
+  const hw = Math.min(Math.sqrt(houseFoot / 0.8), frontage < 30 ? frontage : frontage - 16);
   const front = p.frontSetbackFt ?? FRONT_SETBACK[p.zone as ZoneId] ?? 20;
   const hd = Math.min(houseFoot / hw, Math.max(depth - front - 4, 8));
   const house = box(x0 + (lw - ft(hw)) / 2, y0 + ld - ft(front) - ft(hd), ft(hw), ft(hd));
@@ -177,7 +189,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full overflow-visible"
         role="img"
-        aria-label={`Schematic site plan, ${p.zone} lot of ${Math.round(p.lotSqFt).toLocaleString()} square feet, estimated coverage ${pctText.replace("%", " percent")} of a ${p.maxCoveragePct} percent limit${exceedsLot ? `. ${COVERAGE_EXCEEDS_LOT}` : ""}`}
+        aria-label={`Schematic site plan, ${p.zone} lot of ${Math.round(p.lotSqFt).toLocaleString()} square feet, estimated coverage ${pctText.replace("%", " percent")}${p.maxCoveragePct === null ? "" : ` of a ${p.maxCoveragePct} percent limit`}${exceedsLot ? `. ${COVERAGE_EXCEEDS_LOT}` : ""}`}
       >
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
@@ -258,7 +270,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
                 animate={{ attrX: adu.x + adu.width / 2, attrY: adu.y + adu.height / 2 + 3, fill: aduStroke }}
                 transition={{ default: spring, fill: color }}
               >
-                ADU
+                {p.unitLabel ?? "ADU"}
               </motion.text>
             ) : null}
           </>
@@ -267,7 +279,7 @@ export const SitePlan = memo(function SitePlan(p: Props) {
         {/* Setback label, above the lot so it never collides with the envelope or the ADU */}
         {!isAttached ? (
           <text x={r1(x0)} y={r1(y0 - 5)} className="font-mono" fontSize="7.5" fill="#64748B">
-            ADU setbacks: {p.sideSetbackFt}′ side, {p.rearSetbackFt}′ rear
+            ADU setbacks: {r1(p.sideSetbackFt)}′ side, {r1(p.rearSetbackFt)}′ rear
           </text>
         ) : null}
 
@@ -280,14 +292,20 @@ export const SitePlan = memo(function SitePlan(p: Props) {
 
       <figcaption className="mt-2 grid gap-1 text-[11.5px] leading-snug text-muted">
         <span className={`font-mono tabular ${overCoverage ? "font-semibold text-[#BE123C]" : ""}`}>
-          Coverage {pctText} of {p.maxCoveragePct}% allowed
+          {p.maxCoveragePct === null
+            ? `Covers ${pctText} of the lot; this zone sets no cap`
+            : `Coverage ${pctText} of ${p.maxCoveragePct}% allowed${p.coverageExcludesUnit ? ", unit not counted" : ""}`}
         </span>
         {exceedsLot ? (
           <span className="font-mono tabular font-semibold text-[#BE123C]">
             Footprint {sq(cov.footprintSqFt)} on a {sq(cov.lotSqFt)} lot
           </span>
         ) : null}
-        <span>Schematic only. Assumes a 1:2 lot and a two-story house; dashed line is the {p.zone} ADU setback envelope.</span>
+        <span>
+          Sketch only. {known ? "" : "Assumes a lot twice as deep as it is wide. "}
+          {p.houseFootprintSqFt ? "" : "Assumes a two-story house. "}
+          {isAttached ? "" : `Dashed line: where ${p.zone} setbacks let the unit stand.`}
+        </span>
       </figcaption>
     </figure>
   );

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nc",
+  "name": "North Carolina",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "G.S. 160D-917 (S.L. 2026-59, section 44)",
+    "inForce": "2027-01-15",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the ratified bill."
+  },
+  "sources": [
+    {
+      "label": "Senate Bill 445, ratified text",
+      "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "A city of 50,000 or more outside the coastal counties",
+        "covered": "YES",
+        "note": "Cities must update their rules by July 1, 2027."
+      },
+      {
+        "id": "hist",
+        "label": "A historic district or landmark",
+        "covered": "NO",
+        "note": "The law leaves these out."
+      },
+      {
+        "id": "other",
+        "label": "A smaller city, a county or the coast",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "G.S. 160D-917"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU per house",
+      "says": "At least one ADU for each detached single-family home.",
+      "citation": "G.S. 160D-917",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "The city's maximum must be between 800 and 1,000 sq ft, so 800 is safe everywhere.",
+      "citation": "G.S. 160D-917",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 800
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks",
+      "says": "At most 10 ft, or the zone's own setback if that is less.",
+      "citation": "G.S. 160D-917",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ]
+      },
+      "test": {
+        "type": "MIN_SETBACK",
+        "ft": 10
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space.",
+      "citation": "G.S. 160D-917"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Fees",
+      "says": "No higher than for a single-family home.",
+      "citation": "G.S. 160D-917"
+    },
+    {
+      "id": "SITE-01",
+      "rule": "Placement",
+      "says": "The city may keep the unit to the side or rear, and smaller than the house.",
+      "citation": "G.S. 160D-917",
+      "status": "WARNING"
+    },
+    {
+      "id": "UTIL-01",
+      "rule": "Water and sewer",
+      "says": "The unit must connect to water and sewer, or to an approved well and septic system.",
+      "citation": "G.S. 160D-917",
+      "status": "WARNING"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "Private covenants still apply.",
+      "citation": "G.S. 160D-917",
+      "when": {
+        "hoa": true
+      },
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "What does the city allow before the state law starts?"
+  ],
+  "cities": [
+    "Charlotte",
+    "Raleigh",
+    "Greensboro",
+    "Durham",
+    "Winston-Salem",
+    "Fayetteville",
+    "Cary",
+    "High Point",
+    "Asheville",
+    "Concord",
+    "Greenville, North Carolina",
+    "Gastonia"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "800 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1900,
+        "lotSqFt": 9000,
+        "place": "city",
+        "setbackFt": 10
+      }
+    },
+    {
+      "label": "1,000 sq ft cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 2400,
+        "lotSqFt": 12000,
+        "place": "city",
+        "setbackFt": 12
+      }
+    },
+    {
+      "label": "Attached suite in an HOA",
+      "inputs": {
+        "kind": "ADDITION",
+        "aduSqFt": 700,
+        "houseSqFt": 2200,
+        "lotSqFt": 8000,
+        "place": "city",
+        "setbackFt": 10,
+        "hoa": true
+      }
+    }
+  ]
+}

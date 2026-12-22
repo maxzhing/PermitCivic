@@ -18,7 +18,7 @@ export interface SampleDoc {
 
 const ZTA_26_06_TEXT = `PERMITCLEAR SUMMARY (not an official document)
 Montgomery County ADU zoning and permits after Ordinance 20-36 (ZTA 26-06), effective October 5, 2026
-Summarized from the DPS Guidelines for Accessory Dwelling Units (revised Oct 2026) and the DPS Development Standards sheets for each zone. Read the originals before relying on any line.
+Summarized from the DPS Guidelines for Accessory Dwelling Units (revised Oct 2026) DHCA's application steps and the DPS Development Standards sheets for each zone. Read the originals before relying on any line.
 
 1. SIZE AND NUMBER
 1.1 An ADU may not be greater than 75 percent of the size of the principal single-family detached dwelling. The former 1,200 sq ft cap no longer applies.
@@ -29,12 +29,12 @@ Summarized from the DPS Guidelines for Accessory Dwelling Units (revised Oct 202
 2.2 Accessory structures are allowed in the rear yard only. Minimum side and rear setbacks: 5 ft (R-60, R-90); 12 ft side and 7 ft rear (R-200); 15 ft side and 10 ft rear (RE-1, RE-2).
 2.3 In R-60 and R-90, the side and rear setback increases 2 ft for each foot of height over 15 ft, and 2 ft for every 2 ft that a wall along a side or rear lot line exceeds 24 ft.
 2.4 Maximum accessory structure height: 20 ft (R-60, R-90), 35 ft (R-200), 50 ft (RE-1, RE-2), measured to the highest point of the roof.
-2.5 The footprint of an accessory building may not exceed 50 percent of the footprint of the main building or 600 sq ft, whichever is greater.
+2.5 The footprint cap for accessory buildings (50 percent of the main building's footprint or 600 sq ft) does not apply to a detached ADU.
 2.6 Lot coverage, including accessory buildings: 35% (R-60), 30% (R-90), 25% (R-200), 15% (RE-1), 25% (RE-2).
-2.7 Certain detached structures legally built before May 31, 2012 may qualify for an exception from setback and floor-area requirements if not increased in size or height and no new windows are installed on the wall nearest an abutting property.
+2.7 Certain detached structures legally built before May 31, 2012 may qualify for an exception from setback and floor-area requirements if not increased in size or height and no new windows are installed on a wall nearest an abutting property.
 
 3. PARKING
-3.1 Within one mile of a Metrorail, Purple Line or MARC Rail station, no additional parking space is required. Elsewhere, one on-site space is generally required; a waiver may be available through the Hearing Examiner.
+3.1 Within one mile of a Metrorail, Purple Line or MARC Rail station, no additional parking space is required. Elsewhere, one on-site space is required for the ADU in addition to the spaces the house must have; if the house has none, only the ADU space is needed. A Hearing Examiner may grant a waiver.
 
 4. FIRE PROTECTION
 4.1 A detached ADU must have an NFPA 13D sprinkler system. An attached ADU needs one only if the existing house is sprinklered. Check with WSSC on pipe and meter size.

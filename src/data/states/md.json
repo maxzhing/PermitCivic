@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "md",
+  "name": "Maryland",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Md. Land Use §§ 4-501 to 4-504 (Chapter 197 of 2025)",
+    "inForce": "2026-10-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the enacted chapter law and the state's questions and answers."
+  },
+  "sources": [
+    {
+      "label": "Chapter 197 of 2025 (HB 1466)",
+      "url": "https://mgaleg.maryland.gov/2025RS/chapters_noln/Ch_197_hb1466T.pdf"
+    },
+    {
+      "label": "State questions and answers for local governments",
+      "url": "https://planning.maryland.gov/Pages/OurWork/PBP/ADUTF/ADU-FAQ-for-Local-Governments-HB-1466.aspx"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "house",
+        "label": "A lot with a detached single-family house",
+        "covered": "YES",
+        "note": "Every city and county with zoning had to adopt ADU rules by October 1, 2026."
+      },
+      {
+        "id": "other",
+        "label": "A townhouse, duplex or empty lot",
+        "covered": "NO",
+        "note": "The law covers lots with a detached single-family house. Local rules may allow more."
+      }
+    ],
+    "citation": "Md. Land Use §§ 4-501 to 4-504"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "An ADU under this law is up to 75% of the size of the house.",
+      "citation": "Md. Land Use § 4-501",
+      "test": {
+        "type": "MAX_SIZE",
+        "pctOfHouse": 75
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "No larger than for other accessory structures on the lot.",
+      "citation": "Md. Land Use § 4-504",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "CONVERSION"
+        ]
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "A space may be required only after a local parking study, and there must be a way to waive it.",
+      "citation": "Md. Land Use § 4-504",
+      "status": "WARNING"
+    },
+    {
+      "id": "DENSITY-01",
+      "rule": "Density",
+      "says": "The unit does not count toward density limits.",
+      "citation": "Md. Land Use § 4-504"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "An HOA or deed may not ban or unreasonably limit the unit. Short-term rental limits are allowed.",
+      "citation": "Md. Real Property § 2-126",
+      "when": {
+        "hoa": true
+      }
+    },
+    {
+      "id": "ALLEY-01",
+      "rule": "Buildings reached only by an alley",
+      "says": "The city or county may bar converting them.",
+      "citation": "Md. Land Use § 4-504",
+      "when": {
+        "kinds": [
+          "CONVERSION"
+        ]
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "Ask. Many Maryland counties require it.",
+      "citation": "Md. Land Use § 4-504",
+      "status": "ASK"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has my city or county adopted its rules under § 4-504?",
+    "What local size limit applies?"
+  ],
+  "cities": [
+    "Baltimore",
+    "Annapolis",
+    "City of Frederick",
+    "Gaithersburg",
+    "Bowie",
+    "Hagerstown",
+    "College Park",
+    "Hyattsville",
+    "Greenbelt",
+    "Laurel",
+    "Salisbury",
+    "Bel Air",
+    "Towson",
+    "Upper Marlboro",
+    "Prince George's County",
+    "Baltimore County",
+    "Harford County",
+    "Charles County",
+    "Calvert County",
+    "St. Mary's County",
+    "Washington County",
+    "Waldorf"
+  ],
+  "unverified": [
+    "What each city and county adopted by the deadline was not compiled, except for those with a full check here."
+  ],
+  "presets": [
+    {
+      "label": "900 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 900,
+        "houseSqFt": 1800,
+        "lotSqFt": 9000,
+        "place": "house"
+      }
+    },
+    {
+      "label": "Garage conversion in an HOA",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 500,
+        "houseSqFt": 2100,
+        "lotSqFt": 8000,
+        "place": "house",
+        "hoa": true
+      }
+    },
+    {
+      "label": "1,400 sq ft attached unit",
+      "inputs": {
+        "kind": "ADDITION",
+        "aduSqFt": 1400,
+        "houseSqFt": 1600,
+        "lotSqFt": 12000,
+        "place": "house"
+      }
+    }
+  ]
+}

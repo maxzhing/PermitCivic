@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nv",
+  "name": "Nevada",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "NRS 278.257",
+    "inForce": "2024-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "NRS chapter 278",
+      "url": "https://www.leg.state.nv.us/nrs/nrs-278.html"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "A city of 60,000 or more",
+        "covered": "YES"
+      },
+      {
+        "id": "county",
+        "label": "Unincorporated land in a county of 100,000 or more",
+        "covered": "YES",
+        "note": "Clark and Washoe counties are that size."
+      },
+      {
+        "id": "tahoe",
+        "label": "The Lake Tahoe planning area",
+        "covered": "NO",
+        "note": "The law leaves out the Tahoe region."
+      },
+      {
+        "id": "other",
+        "label": "Anywhere else",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "NRS 278.257"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "ADOPT-01",
+      "rule": "ADUs must be allowed",
+      "says": "The city or county must have an ordinance that allows ADUs.",
+      "citation": "NRS 278.257"
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Size, height and lot size",
+      "says": "State law gives no numbers. The local ordinance sets them.",
+      "citation": "NRS 278.257",
+      "status": "ASK"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "No stricter than for the house.",
+      "citation": "NRS 278.257"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "At most one extra space.",
+      "citation": "NRS 278.257",
+      "status": "WARNING"
+    },
+    {
+      "id": "KITCHEN-01",
+      "rule": "Kitchen",
+      "says": "The unit may have a full kitchen.",
+      "citation": "NRS 278.257"
+    },
+    {
+      "id": "RENT-01",
+      "rule": "Renting it out",
+      "says": "Long-term rental must be allowed. Short stays may be banned.",
+      "citation": "NRS 278.257"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has the city adopted its ADU ordinance, and what size does it allow?"
+  ],
+  "cities": [
+    "Las Vegas",
+    "Henderson",
+    "Reno",
+    "North Las Vegas",
+    "Sparks",
+    "Paradise",
+    "Spring Valley",
+    "Enterprise"
+  ],
+  "unverified": [
+    "The start date was not in the text read."
+  ],
+  "presets": [
+    {
+      "label": "800 sq ft casita",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 2000,
+        "lotSqFt": 7000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Garage conversion",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 450,
+        "houseSqFt": 1700,
+        "lotSqFt": 6500,
+        "place": "county"
+      }
+    }
+  ]
+}
