@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "co",
+  "name": "Colorado",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "C.R.S. §§ 29-35-101 to 29-35-105 (HB24-1152)",
+    "inForce": "2025-06-30",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the signed act."
+  },
+  "sources": [
+    {
+      "label": "HB24-1152, signed act",
+      "url": "https://leg.colorado.gov/bill_files/42079/download"
+    },
+    {
+      "label": "HB24-1152 bill page",
+      "url": "https://leg.colorado.gov/bills/hb24-1152"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "A city of 1,000 or more in a metropolitan planning area",
+        "covered": "YES",
+        "note": "Covers most of the Front Range, Grand Junction and Pueblo."
+      },
+      {
+        "id": "cdp",
+        "label": "A large unincorporated community (40,000 or more) in one",
+        "covered": "YES"
+      },
+      {
+        "id": "other",
+        "label": "Anywhere else",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      },
+      {
+        "id": "unsure",
+        "label": "I do not know",
+        "covered": "ASK",
+        "note": "Ask the planning office if it is a subject jurisdiction under HB24-1152."
+      }
+    ],
+    "citation": "C.R.S. § 29-35-102"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU per house",
+      "says": "One ADU must be allowed wherever a detached single-unit home is allowed.",
+      "citation": "C.R.S. § 29-35-103",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Sizes from 500 to 750 sq ft must be allowed. The city may allow more.",
+      "citation": "C.R.S. § 29-35-103",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 750
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "The side setback may not exceed the house's. The rear may not exceed 5 ft, or the setback for other accessory buildings if that is larger.",
+      "citation": "C.R.S. § 29-35-103"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "None, unless the lot has no off-street space, the zone required parking on January 1, 2024, and street parking is banned. Then at most one.",
+      "citation": "C.R.S. § 29-35-103"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may be required only when you apply.",
+      "citation": "C.R.S. § 29-35-103",
+      "status": "WARNING"
+    },
+    {
+      "id": "LOT-01",
+      "rule": "Lot size",
+      "says": "No larger than for the house.",
+      "citation": "C.R.S. § 29-35-103"
+    },
+    {
+      "id": "UTIL-01",
+      "rule": "Water and sewer",
+      "says": "The city may ask for a letter that service can carry the unit.",
+      "citation": "C.R.S. § 29-35-103",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Is this place a subject jurisdiction under HB24-1152?",
+    "Does the city allow more than 750 sq ft?"
+  ],
+  "cities": [
+    "Denver",
+    "Colorado Springs",
+    "Aurora",
+    "Fort Collins",
+    "Lakewood",
+    "Thornton",
+    "Arvada",
+    "Westminster, Colorado",
+    "Pueblo",
+    "Greeley",
+    "Boulder",
+    "Longmont",
+    "Grand Junction",
+    "Highlands Ranch"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "700 sq ft carriage house",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 700,
+        "houseSqFt": 1700,
+        "lotSqFt": 6000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 750,
+        "houseSqFt": 2200,
+        "lotSqFt": 6000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "1,000 sq ft cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 2400,
+        "lotSqFt": 9000,
+        "place": "city"
+      }
+    }
+  ]
+}

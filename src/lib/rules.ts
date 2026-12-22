@@ -27,7 +27,8 @@ interface ZoneRules {
     heightSetbackIncrease: SetbackIncrease | null;
     /** A side or rear setback grows with the length of the wall along that lot line. */
     lengthSetbackIncrease: SetbackIncrease | null;
-    footprintCap: { pctOfMainFootprint: number; orSqFt: number };
+    footprintCap: { pctOfMainFootprint: number; orSqFt: number; appliesToAdu: boolean };
+    cornerLot: { rearWhereAbuttingLotFrontsSideStreetFt: number; sideStreetWhereAbuttingLotFrontsFt: number; sideStreetOtherwiseFt: number } | null;
     verified: boolean;
     source: string;
     sourceUrl: string | null;
@@ -107,7 +108,7 @@ export interface MocoAduRules {
       typicalLegacySetbackFt: number;
       citation: string;
       preexistingException: { builtBefore: string; conditions: string; citation: string };
-      variance: { agency: string; filingFeeUsd: number; typicalTimelineWeeks: number[] };
+      variance: { agency: string; filingFeeUsd: number; signFeeUsd: number; signRefundUsd: number; typicalTimelineWeeks: number[]; timelineBasis: string; citation: string };
     };
   };
   fireSuppression: {
@@ -121,6 +122,7 @@ export interface MocoAduRules {
     estimatedCostUsd: UsdRange;
     relatedWsscImpact: string;
     attachedRule: string;
+    garageNote: string;
   };
   licensing: {
     ruleId: string;
@@ -130,6 +132,8 @@ export interface MocoAduRules {
       name: string;
       agency: string;
       feeUsd: number;
+      /** Takoma Park issues its own rental license, so DHCA charges only filing and sign. */
+      takomaParkFeeUsd: number;
       citation: string;
       ownerOccupancyRequired: boolean;
       ownerOccupancyNote: string;
@@ -145,7 +149,9 @@ export interface MocoAduRules {
       feeSchedule: {
         label: string;
         url: string;
+        /** First 5,000 sq ft. */
         newPerSqFt: number;
+        newOver5000PerSqFt: number;
         newFilingMinUsd: number;
         additionPerSqFt: number;
         alterationPerSqFt: number;
@@ -161,13 +167,14 @@ export interface MocoAduRules {
     transitExemption: { radiusMiles: number; qualifyingStations: string; result: string; citation: string };
     garageConversionReplacement: { ruleId: string; issue: string; estimatedCostUsd: UsdRange };
     waiver: string;
-    newDrivewayNote: string;
+    noExistingParkingNote: string;
   };
   wellSeptic: {
     ruleId: string;
     appliesToZones: string[];
     status: string;
     label: string;
+    labelAttached: string;
     agency: string;
     citation: string;
     estimatedCostUsd: UsdRange;
@@ -183,7 +190,9 @@ export interface MocoAduRules {
     overrides: { id: string; score: number; when: string; reason: string }[];
   };
   utilities: { ruleId: string; agency: string; detachedServiceReview: string; estimatedCostUsd: UsdRange; citation: string };
-  municipalCarveOuts: { ruleId: string } & Record<Municipality, CarveOut>;
+  municipalCarveOuts: { ruleId: string; otherTowns: { names: string[]; note: string } } & Record<Municipality, CarveOut>;
+  drainage: { detachedAdu: string; addition: string; citation: string };
+  infillCoverage: { note: string; citation: string };
   ownerOccupancy: { ruleId: string; required: boolean; removedBy: string; citation: string };
   ownershipCap: { ruleId: string; maxAdusPerOwner: number; severityIfExceeded: string; curable: boolean; citation: string };
   affordabilityFeeWaiver: {

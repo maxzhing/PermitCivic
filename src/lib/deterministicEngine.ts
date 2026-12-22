@@ -1,3 +1,4 @@
+import { mocoRuleSource } from "./ruleSources";
 import { COVERAGE_EXCEEDS_LOT, estimateCoverage, formatCoveragePct, type CoverageEstimate } from "./coverage";
 import { RULES } from "./rules";
 import { SCREEN_LIMITS } from "./limits";
@@ -61,8 +62,14 @@ export function normalizeInputs(raw: Partial<StructuredInputs> | null | undefine
     aduLongestWallFt: Math.min(num(src.aduLongestWallFt, 0), 500),
     houseSprinklered: Boolean(src.houseSprinklered),
     garageBuiltBefore2012: Boolean(src.garageBuiltBefore2012),
+    // Links made before the stories field existed: over 15 ft tall was read as two stories.
+    aduStories: Number(src.aduStories) === 2 ? 2 : Number(src.aduStories) === 1 ? 1 : num(src.aduHeightFt, 0) > 15 ? 2 : 1,
   };
 }
+
+/** Ground area the ADU covers: its floor area over its stories. */
+export const aduFootprint = (input: Required<StructuredInputs>): number =>
+  input.aduType === "DETACHED" ? input.sqft / input.aduStories : input.sqft;
 
 export interface RequiredSetbacks {
   sideFt: number;
@@ -85,14 +92,12 @@ export interface RequiredSetbacks {
  * length of a wall along a side or rear lot line past 24 ft (2 ft per 2 ft). These are minimums:
  * the site plan and design usually decide the real distance.
  */
-export function requiredSetbacks(zone: ZoneId, aduSqFt: number, heightFt: number, wallFt: number): RequiredSetbacks {
+export function requiredSetbacks(zone: ZoneId, footprintSqFt: number, heightFt: number, wallFt: number): RequiredSetbacks {
   const sb = RULES.zones[zone].detachedAdu;
   const heightEntered = heightFt > 0;
   const wallEntered = wallFt > 0;
   const h = heightEntered ? heightFt : 15;
-  // A two-story ADU (over 15 ft) puts half its floor area on the ground, as FP-01 assumes.
-  const footprint = h > 15 ? aduSqFt / 2 : aduSqFt;
-  const w = wallEntered ? wallFt : Math.sqrt(Math.max(footprint, 0));
+  const w = wallEntered ? wallFt : Math.sqrt(Math.max(footprintSqFt, 0));
   const hi = sb.heightSetbackIncrease;
   const li = sb.lengthSetbackIncrease;
   const heightExtraFt = hi && h > hi.aboveFt ? Math.ceil((h - hi.aboveFt) * (hi.extraFtPerFtOver ?? 0)) : 0;
@@ -217,9 +222,9 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     });
     traps.push({
       title: "County-drawn plans are rejected at the city counter",
-      explanation: `${carve.note ?? ""} Plans, fee payments and sign notices prepared for the county process are not transferable; the city reviews against its own setbacks, size limits and parking rules.`.trim(),
+      explanation: `The city uses its own setbacks, size limits and parking rules. County plans and fees do not transfer.`,
       ruleCitation: carve.citation ?? "Md. Code, Land Use § 20-101",
-      estimatedCostImpact: "$2,500–$6,000 in architect redraws, plus the $615 DHCA fee if it was already paid",
+      estimatedCostImpact: "Redrawn plans, plus the $615 DHCA fee if it was already paid",
     });
     return finalize(input, flags, traps, buildMunicipalChecklist(input), confidence);
   }
@@ -228,15 +233,15 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     flags.push({
       ruleId: RULES.municipalCarveOuts.ruleId,
       status: "WARNING",
-      label: `${carve.label}: county zoning and DPS permits apply, but rental licensing and tree permits are issued by the city.`,
+      label: `${carve.label}: county zoning, DPS permits and the DHCA application apply. The city also issues its own rental license and tree permits.`,
       citation: carve.citation ?? "",
     });
     traps.push({
-      title: "DHCA licensing does not cover Takoma Park",
+      title: "Takoma Park adds a city license on top of DHCA",
       explanation:
-        "Takoma Park issues its own rental housing license. Applicants who pay DHCA's Class 3 fee lose it and still need the city license, and city tree permits are required before any footing work near a protected tree.",
+        "You pay DHCA $490 instead of $615, then get the city's own rental license. Ask about a tree permit before digging near a large tree.",
       ruleCitation: carve.citation ?? "",
-      estimatedCostImpact: "$615 duplicated license fee; tree-permit replanting fees can exceed $1,000 per tree",
+      estimatedCostImpact: "$490 to DHCA, plus the city license fee set by Takoma Park",
     });
   }
 
@@ -256,7 +261,15 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     (primaryDwellingSqFt * fa.legacyPercentOfPrimaryDwelling) / 100,
     fa.legacyAbsoluteCapSqFt,
   );
-  if (input.sqft > maxAdu) {
+  const preexistingGarage = aduType === "GARAGE_CONVERSION" && input.garageBuiltBefore2012;
+  if (input.sqft > maxAdu && preexistingGarage) {
+    flags.push({
+      ruleId: fa.ruleId,
+      status: "WARNING",
+      label: `${sqft(input.sqft)} is over 75% of a ${sqft(primaryDwellingSqFt)} home (${sqft(maxAdu)}). A detached structure legally built before May 31, 2012 may be exempt if it is not enlarged. Confirm with DPS.`,
+      citation: `${fa.citation}; ${RULES.setbacks.garageConversion.preexistingException.citation}`,
+    });
+  } else if (input.sqft > maxAdu) {
     flags.push({
       ruleId: fa.ruleId,
       status: "BLOCKER",
@@ -265,10 +278,10 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
       curable: false,
     });
     traps.push({
-      title: "Floor area is measured differently than your listing says",
-      explanation: `DPS counts gross floor area from the outside face of walls and excludes cellars. A home advertised at ${sqft(primaryDwellingSqFt)} can measure smaller on the worksheet, shrinking the ${fa.maxPercentOfPrimaryDwelling}% ceiling. Redesign to ${sqft(maxAdu)} or less before filing.`,
+      title: "Ask how the county measures your house",
+      explanation: `The ordinance caps an ADU at ${fa.maxPercentOfPrimaryDwelling}% of the size of the main house but does not say how size is measured. On your numbers, that is ${sqft(maxAdu)}. Tax records and plans may differ.`,
       ruleCitation: fa.citation,
-      estimatedCostImpact: "$1,500–$4,000 in redesign fees if caught after plans are drawn",
+      estimatedCostImpact: "A redesign if it is caught after plans are drawn",
     });
   } else {
     const legacyNote = input.sqft > legacyMax ? ` It would have failed the old ${sqft(legacyMax)} limit.` : "";
@@ -302,8 +315,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
 
   // SB-01 / SB-02: setbacks -----------------------------------------------------
   const sb = zoneRules.detachedAdu;
-  const req = requiredSetbacks(zone, input.sqft, input.aduHeightFt, input.aduLongestWallFt);
-  const preexistingGarage = aduType === "GARAGE_CONVERSION" && input.garageBuiltBefore2012;
+  const req = requiredSetbacks(zone, aduFootprint(input), input.aduHeightFt, input.aduLongestWallFt);
   if (aduType === "DETACHED" || (aduType === "GARAGE_CONVERSION" && !preexistingGarage)) {
     // HT-01: accessory structure height
     if (req.heightEntered) {
@@ -336,27 +348,21 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
         `, rear yard only.` +
         (assumed.length ? ` Based on ${assumed.join(" and ")}.` : "") +
         (sb.heightSetbackIncrease ? ` Each foot above ${sb.heightSetbackIncrease.aboveFt} ft adds ${sb.heightSetbackIncrease.extraFtPerFtOver} ft to both.` : "") +
-        " These are minimums; the site plan decides the real distance.",
+        " Corner lots need more. These are minimums; the site plan decides the real distance.",
       citation: zoneRules.citations.setbacks,
     });
-    // FP-01: accessory building footprint cap
+    // FP-01: the accessory building footprint cap does not bind a detached ADU.
     const fp = sb.footprintCap;
-    const houseFootprint = primaryDwellingSqFt / 2;
-    const capSqFt = Math.max((houseFootprint * fp.pctOfMainFootprint) / 100, fp.orSqFt);
-    const aduFootprint = req.heightFt > 15 && req.heightEntered ? input.sqft / 2 : input.sqft;
-    const overCap = aduFootprint > capSqFt;
     flags.push({
       ruleId: "FP-01",
-      status: overCap ? "WARNING" : "PASS",
-      label: overCap
-        ? `Estimated footprint ${sqft(aduFootprint)} is over the accessory building cap of ${sqft(capSqFt)} (${fp.pctOfMainFootprint}% of a ${sqft(houseFootprint)} house footprint, or ${sqft(fp.orSqFt)}, whichever is greater). Ask DPS zoning whether the cap applies to an ADU; a two-story design halves the footprint.`
-        : `Estimated footprint ${sqft(aduFootprint)} is within the accessory building cap of ${sqft(capSqFt)}.`,
-      citation: zoneRules.citations.setbacks,
+      status: "PASS",
+      label: `The footprint cap for sheds and garages (${fp.pctOfMainFootprint}% of the house footprint or ${sqft(fp.orSqFt)}) does not apply to a detached ADU.`,
+      citation: "MoCo Zoning Code § 59.3.7.4.A.2 and the § 59.4.4 zone tables (exception for § 3.3.3.C)",
     });
     if (grown) {
       traps.push({
         title: "Taller and longer buildings sit farther from the lot line",
-        explanation: `The ${sb.sideSetbackFt} ft side and ${sb.rearSetbackFt} ft rear setbacks in ${zone} are the starting point, not the answer. ${RULES.setbacks.basis} ${RULES.setbacks.minimumsNote}`,
+        explanation: `The ${sb.sideSetbackFt} ft side and ${sb.rearSetbackFt} ft rear setbacks in ${zone} grow 2 ft for each foot of height over 15 ft, and more for a wall over 24 ft. This check adds the wall increase to both setbacks.`,
         ruleCitation: zoneRules.citations.setbacks,
         estimatedCostImpact: "A smaller or shorter building, or a redesign if found after drawings",
       });
@@ -369,7 +375,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
       ruleId: gc.ruleId,
       status: "WARNING",
       label: preexistingGarage
-        ? `A garage legally built before May 31, 2012 can be converted without meeting today's setbacks or size limit, if it is not enlarged or raised and gets no new windows on the wall nearest the neighbor. Bring proof of the build date.`
+        ? `A garage legally built before May 31, 2012 can keep its setbacks if it is not enlarged or raised and gets no new windows on the wall nearest a neighbor. Bring proof of the build date.`
         : `A garage built after May 31, 2012 (or of unknown date) must meet today's ${req.sideFt} ft side and ${req.rearFt} ft rear minimums. Older garages often sit about ${gc.typicalLegacySetbackFt} ft from the line; measure on your plat.`,
       citation: ex.citation,
       curable: true,
@@ -382,7 +388,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
       ruleCitation: ex.citation,
       estimatedCostImpact: preexistingGarage
         ? "A redesign, or a Board of Appeals variance if the change is essential"
-        : `If it does not qualify: a smaller footprint, or a Board of Appeals variance (${gc.variance.typicalTimelineWeeks[0]}–${gc.variance.typicalTimelineWeeks[1]} weeks)`,
+        : `If it does not qualify: a smaller footprint, or a Board of Appeals variance (${varianceCost()})`,
     });
   }
 
@@ -396,7 +402,7 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
         ? `${fire.standard} included, as required for a ${ADU_TYPE_PHRASES[aduType]}.`
         : aduType === "ATTACHED"
           ? `The house is sprinklered, so the attached ADU needs an ${fire.standard} too; none is planned.`
-          : `${ADU_TYPE_LABELS[aduType]} requires an ${fire.standard}; none is planned.`,
+          : `A ${ADU_TYPE_LABELS[aduType].toLowerCase()} requires an ${fire.standard}; none is planned.`,
       citation: fire.citation,
       curable: true,
     });
@@ -407,8 +413,8 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
         : `DPS Fire Protection reviews ${fire.standard} shop drawings before the building permit is released. ${fire.relatedWsscImpact}`,
       ruleCitation: fire.citation,
       estimatedCostImpact: sprinklersPlanned
-        ? "$1,500–$4,000 for a meter and service line upsize"
-        : `${usdRange(fire.estimatedCostUsd)} for the system, plus a possible $1,500–$4,000 meter upsize`,
+        ? "WSSC sets the charge for a larger meter or service line"
+        : `About ${usdRange(fire.estimatedCostUsd)} for the system (planning estimate), plus any meter or service line WSSC requires`,
     });
   } else {
     flags.push({
@@ -421,11 +427,11 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
 
   // LIC-01: strict licensing order -----------------------------------------------
   const lic = RULES.licensing;
-  if (carve.carveOut === "NONE") {
+  {
     flags.push({
       ruleId: lic.ruleId,
       status: "WARNING",
-      label: `Order matters: DHCA Class 3 application (${usd(lic.dhcaClass3.feeUsd)}), ${lic.yardSignNotice.days}-day yard sign, DHCA preliminary inspection, then the DPS building permit with DHCA's report and stamped floor plan.`,
+      label: `Order matters: DHCA Class 3 application (${usd(takoma ? lic.dhcaClass3.takomaParkFeeUsd : lic.dhcaClass3.feeUsd)}), ${lic.yardSignNotice.days}-day yard sign, DHCA preliminary inspection, then the DPS building permit with DHCA's report and stamped floor plan.`,
       citation: lic.dhcaClass3.citation,
     });
     traps.push({
@@ -463,25 +469,25 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
   if (adusAfter > cap.maxAdusPerOwner) {
     traps.push({
       title: "The per-owner cap counts every ADU you hold",
-      explanation: `Removing owner occupancy came with a ${cap.maxAdusPerOwner}-ADU cap per owner. Plans and fees spent on a third unit are lost unless an existing ADU license is surrendered first.`,
+      explanation: `Once Bill 41-26 takes effect, each owner is limited to ${cap.maxAdusPerOwner} ADUs.`,
       ruleCitation: cap.citation,
-      estimatedCostImpact: "Design and application costs for the third unit are unrecoverable ($3,000–$10,000 typical)",
+      estimatedCostImpact: "Design and application costs for the extra unit",
     });
   }
   const waiver = RULES.affordabilityFeeWaiver;
   if (affordable) {
-    const waived = dpsBuildingFee(input).totalUsd + (takoma ? 0 : lic.dhcaClass3.feeUsd);
+    const waived = dpsBuildingFee(input).totalUsd + (takoma ? lic.dhcaClass3.takomaParkFeeUsd : lic.dhcaClass3.feeUsd);
     flags.push({
       ruleId: waiver.ruleId,
       status: "WARNING",
       label: takoma
-        ? `Affordable ADU (≤${waiver.maxAmiPct}% AMI for ${waiver.termYears} years): DPS permit fees waived once Bill 41-26 takes effect. The City of Takoma Park license fee is not covered.`
+        ? `Affordable ADU (≤${waiver.maxAmiPct}% AMI for ${waiver.termYears} years): DHCA and DPS fees waived once Bill 41-26 takes effect. The City of Takoma Park license fee is not covered.`
         : `Affordable ADU (≤${waiver.maxAmiPct}% AMI for ${waiver.termYears} years): DHCA license and DPS permit fees waived once Bill 41-26 takes effect.`,
       citation: waiver.citation,
     });
     traps.push({
       title: "The fee waiver is a 10-year rent commitment",
-      explanation: `${waiver.commitment} The waiver saves fees once, but the rent limit runs for the full term, and WSSC charges are not waived. It is not available until Bill 41-26 takes effect.`,
+      explanation: `${waiver.commitment} WSSC charges are not waived. Not available until Bill 41-26 takes effect.`,
       ruleCitation: waiver.citation,
       estimatedCostImpact: `Saves about ${usd(Math.round(waived))} in fees; weigh against ${waiver.termYears} years of below-market rent`,
     });
@@ -499,20 +505,20 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
   } else {
     flags.push({
       ruleId: park.ruleId,
-      status: aduType === "GARAGE_CONVERSION" ? "BLOCKER" : "WARNING",
+      status: "WARNING",
       label:
         aduType === "GARAGE_CONVERSION"
-          ? `Converting the garage removes a parking space, and the lot is more than ${park.transitExemption.radiusMiles} mile from a Metrorail, Purple Line or MARC station. Show a replacement space on the site plan, or seek a waiver from OZAH.`
-          : `More than ${park.transitExemption.radiusMiles} mile from a Metrorail, Purple Line or MARC station: ${park.requiredSpacesOutsideTransitArea} additional on-site space required, or a waiver from OZAH. If a new driveway is needed, DHCA asks for two spaces.`,
+          ? `Converting the garage removes parking, and the lot is more than ${park.transitExemption.radiusMiles} mile from a Metrorail, Purple Line or MARC station. The site plan must show ${park.requiredSpacesOutsideTransitArea} space for the ADU plus any the house is required to keep, or you need a Hearing Examiner waiver.`
+          : `More than ${park.transitExemption.radiusMiles} mile from a Metrorail, Purple Line or MARC station: ${park.requiredSpacesOutsideTransitArea} on-site space for the ADU, on top of any the house must have. If the house has no on-site parking, only the ADU space is needed. A Hearing Examiner can waive it.`,
       citation: park.transitExemption.citation,
       curable: true,
     });
     if (aduType === "GARAGE_CONVERSION") {
       traps.push({
-        title: "The garage you convert was your required parking",
-        explanation: `${park.garageConversionReplacement.issue} A new pad may also need a driveway apron permit if the curb cut changes.`,
+        title: "The garage you convert may be your required parking",
+        explanation: `${park.garageConversionReplacement.issue} A new pad may also need a right-of-way permit if the curb cut changes. ${park.waiver}`,
         ruleCitation: park.transitExemption.citation,
-        estimatedCostImpact: `${usdRange(park.garageConversionReplacement.estimatedCostUsd)} for a new pad and driveway permit`,
+        estimatedCostImpact: `${usdRange(park.garageConversionReplacement.estimatedCostUsd)} for a new parking pad (planning estimate)`,
       });
     }
   }
@@ -521,12 +527,14 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
   const ws = RULES.wellSeptic;
   const estate = zoneRules.estateZone;
   if (ws.appliesToZones.includes(zone)) {
-    flags.push({ ruleId: ws.ruleId, status: "WARNING", label: ws.label, citation: ws.citation });
+    flags.push({ ruleId: ws.ruleId, status: "WARNING", label: isDetachedLike ? ws.label : ws.labelAttached, citation: ws.citation });
     traps.push({
-      title: "The septic field decides how big your ADU can be",
-      explanation: `A second unit adds bedrooms and wastewater. On a private system, DPS sizes the drainfield and its reserve area from a percolation test, so the soil can cap the ADU before zoning does. ${ws.costNote}`,
+      title: isDetachedLike ? "On septic, a detached ADU needs its own system" : "The septic system may cap the added unit",
+      explanation: isDetachedLike
+        ? `A detached ADU needs a new septic system and reserve area. The first soil test usually runs only February 1 to April 15. ${ws.costNote}`
+        : `A second unit adds wastewater, so DPS Well & Septic checks whether the existing system can take it. ${ws.costNote}`,
       ruleCitation: ws.citation,
-      estimatedCostImpact: `${usdRange(ws.estimatedCostUsd)} for testing and design; ${usdRange(ws.expansionCostUsd)} if the drainfield must grow`,
+      estimatedCostImpact: `${usdRange(ws.estimatedCostUsd)} for testing and design; ${usdRange(ws.expansionCostUsd)} for a new system (planning estimates)`,
     });
   }
 
@@ -542,12 +550,24 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
     });
     if (aduType === "DETACHED") {
       traps.push({
-        title: "A new sewer lateral is the budget line nobody quotes",
-        explanation: `${RULES.utilities.detachedServiceReview} Backyard ADUs downhill of the main sewer line may need an ejector pump.`,
+        title: "Budget for water and sewer connections",
+        explanation: `${RULES.utilities.detachedServiceReview}`,
         ruleCitation: RULES.utilities.citation,
-        estimatedCostImpact: `${usdRange(RULES.utilities.estimatedCostUsd)} for SDC and service connection; ejector pumps $3,000–$6,000`,
+        estimatedCostImpact: `${usdRange(RULES.utilities.estimatedCostUsd)} for charges and connection (planning estimate; WSSC sets the charges)`,
       });
     }
+  }
+
+  // DRAIN-01: drainage plan ------------------------------------------------------------
+  if (aduType === "DETACHED") {
+    flags.push({ ruleId: "DRAIN-01", status: "WARNING", label: `${RULES.drainage.detachedAdu}`, citation: RULES.drainage.citation });
+  } else if (aduType === "ATTACHED") {
+    flags.push({
+      ruleId: "DRAIN-01",
+      status: "WARNING",
+      label: `Work inside the existing walls needs no drainage plan. If you are adding on: ${lowerFirst(RULES.drainage.addition)} ${RULES.infillCoverage.note}`,
+      citation: `${RULES.drainage.citation}; ${RULES.infillCoverage.citation}`,
+    });
   }
 
   const use = RULES.useStandards;
@@ -561,6 +581,14 @@ export function runDeterministicChecks(raw: Partial<StructuredInputs>): Analysis
   return finalize(input, flags, traps, buildCountyChecklist(input), confidence);
 }
 
+const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** "$440 filing fee + $220 sign deposit, half refunded; hearing at least 35 days after filing". */
+function varianceCost(): string {
+  const v = RULES.setbacks.garageConversion.variance;
+  return `${usd(v.filingFeeUsd)} filing fee plus a ${usd(v.signFeeUsd)} sign deposit, half refunded; the hearing is at least 35 days after filing`;
+}
+
 function fmtDate(iso: string): string {
   const d = new Date(`${iso}T12:00:00Z`);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -571,7 +599,7 @@ export function dpsBuildingFee(input: Required<StructuredInputs>): { permitUsd: 
   const f = RULES.licensing.dpsBuildingPermit.feeSchedule;
   const area = Math.max(input.sqft, 0);
   if (input.aduType === "DETACHED") {
-    const permit = area * f.newPerSqFt;
+    const permit = Math.min(area, 5000) * f.newPerSqFt + Math.max(area - 5000, 0) * f.newOver5000PerSqFt;
     const filing = Math.max((permit * f.filingPctOfPermit) / 100, f.newFilingMinUsd);
     return { permitUsd: permit, filingUsd: filing, totalUsd: permit + filing, kind: "new building" };
   }
@@ -603,7 +631,7 @@ export function buildProjectBudget(input: Required<StructuredInputs>, feesUsd: n
     lines.push({ label: "Septic testing and design", lowUsd: RULES.wellSeptic.estimatedCostUsd.low, highUsd: RULES.wellSeptic.estimatedCostUsd.high, basis: "PermitClear planning estimate" });
   }
   if (feesUsd !== null) {
-    lines.push({ label: "County license and building permit fees (other permits extra)", lowUsd: feesUsd, highUsd: feesUsd, basis: "DHCA fee and DPS FY2026 fee schedule" });
+    lines.push({ label: "County license and building permit fees (other permits extra)", lowUsd: feesUsd, highUsd: feesUsd, basis: "DHCA fee and DPS FY2027 fee schedule" });
   }
   let maxIdx = 0;
   lines.forEach((l, i) => {
@@ -643,7 +671,7 @@ function insufficientInfo(input: Required<StructuredInputs>, confidence: Confide
     hiddenTraps: [],
     actionChecklist: input.municipality === "UNINCORPORATED" ? buildCountyChecklist(input) : buildMunicipalChecklist(input),
     questionsToAskInspector: [
-      "How do you measure gross floor area for an ADU on my lot: outside face of walls, and is my basement a cellar?",
+      "How do you measure the size of my house for the 75% limit, and does my basement count?",
     ],
     softCostSummary: buildSoftCosts(input),
     projectBudget: null,
@@ -656,7 +684,7 @@ export function checkCoverage(input: Required<StructuredInputs>): { estimate: Co
   const zoneRules = RULES.zones[input.zone];
   const estimate = estimateCoverage({
     aduType: input.aduType,
-    aduSqFt: input.sqft,
+    aduSqFt: aduFootprint(input),
     primarySqFt: input.primaryDwellingSqFt,
     lotSqFt: input.lotSizeSqFt,
     maxCoveragePct: zoneRules.maxLotCoveragePct,
@@ -670,7 +698,7 @@ export function checkCoverage(input: Required<StructuredInputs>): { estimate: Co
   const parts = aduFootprintSqFt > 0
     ? `${sqft(houseFootprintSqFt)} house + ${sqft(aduFootprintSqFt)} ADU`
     : `${sqft(houseFootprintSqFt)} house; the ${input.aduType === "ATTACHED" ? "attached or basement ADU" : "ADU"} adds no ground footprint`;
-  const assumption = aduFootprintSqFt > 0 ? "assumes a two-story home and a one-story ADU" : "assumes a two-story home";
+  const assumption = aduFootprintSqFt > 0 ? `assumes a two-story home and a ${input.aduType === "DETACHED" && input.aduStories === 2 ? "two" : "one"}-story ADU` : "assumes a two-story home";
 
   if (state === "EXCEEDS_LOT") {
     return {
@@ -684,9 +712,9 @@ export function checkCoverage(input: Required<StructuredInputs>): { estimate: Co
       },
       trap: {
         title: "Check the house and lot areas before anything else",
-        explanation: `No building can cover more than its whole lot, so one of the numbers is probably off: a lot entered in acres instead of square feet (1 acre is 43,560 sq ft), or a house area that includes the basement and every floor. Take the lot area from the SDAT record or plat and the finished area from the tax record, then run the check again.`,
+        explanation: `One number is probably off. Is the lot in acres (1 acre is 43,560 sq ft)? Check both against your tax record.`,
         ruleCitation: citation,
-        estimatedCostImpact: "No permit can issue on these figures; $900–$1,800 for a boundary survey if the records disagree",
+        estimatedCostImpact: "No permit can issue on these figures",
       },
     };
   }
@@ -709,18 +737,18 @@ export function checkCoverage(input: Required<StructuredInputs>): { estimate: Co
           title: existing ? "The existing house is already over the coverage limit" : "Over the coverage cap means a variance or a smaller footprint",
           explanation: existing
             ? `At ${pct} against ${limit}%, the house footprint alone is over the ${input.zone} cap. If it was built legally it may be nonconforming, which lets an interior or basement ADU proceed, but DPS will ask for a surveyed coverage table; any addition needs a Board of Appeals variance.`
-            : `At ${pct} against ${limit}%, the plan needs a Board of Appeals variance, which is rarely granted for coverage on a standard lot. Building up instead of out (a two-story ADU) roughly halves the added footprint for the same floor area.`,
+            : `At ${pct} against ${limit}%, the plan needs a smaller footprint or a Board of Appeals variance, and a variance has to rest on something unusual about the lot itself.${input.aduStories === 1 && input.aduType === "DETACHED" ? " A two-story ADU halves the added footprint for the same floor area." : ""}`,
           ruleCitation: citation,
           estimatedCostImpact: existing
-            ? "$900–$1,800 for a boundary and coverage survey"
-            : "$1,500–$4,000 in redesign fees, or a variance petition and 3–5 months",
+            ? "A boundary and coverage survey"
+            : `A redesign, or a variance (${varianceCost()})`,
         }
       : state === "NEAR_LIMIT"
         ? {
-            title: "Decks, sheds and patios count toward coverage",
-            explanation: `You are within ${Math.max(0, limit - coveragePct).toFixed(1)} percentage points of the ${limit}% cap. Existing sheds and covered porches count, so a surveyor's coverage table often comes in higher than a back-of-envelope estimate. A two-story ADU uses less footprint for the same floor area.`,
+            title: "Sheds and covered porches count toward coverage",
+            explanation: `You are within ${Math.max(0, limit - coveragePct).toFixed(1)} percentage points of the ${limit}% cap. A survey may come in higher.`,
             ruleCitation: citation,
-            estimatedCostImpact: "$900–$1,800 for a boundary and coverage survey; shed removal $500–$2,500",
+            estimatedCostImpact: "A coverage survey before design",
           }
         : null,
   };
@@ -751,7 +779,7 @@ function finalize(
     estimatedTimeline: blockers.some((b) => b.ruleId === RULES.lotCoverage.ruleId && !b.curable)
       ? "Not estimated: no permit can issue on the house and lot areas as entered."
       : estimateTimeline(input, blockers.length > 0),
-    deterministicFlags: findings.map((f): DeterministicFlag => ({ ruleId: f.ruleId, status: f.status, label: f.label, citation: f.citation })),
+    deterministicFlags: findings.map((f): DeterministicFlag => ({ ruleId: f.ruleId, status: f.status, label: f.label, citation: f.citation, sourceUrl: mocoRuleSource(f.ruleId, input.zone) })),
     hiddenTraps: traps,
     actionChecklist: checklist,
     questionsToAskInspector: inspectorQuestions(input, findings),
@@ -783,9 +811,11 @@ export function buildSoftCosts(input: Required<StructuredInputs>): SoftCostSumma
     note = `${carve.label} sets its own permit and license fees; county DHCA and DPS fees do not apply, and the county affordable-ADU waiver cannot reduce them.`;
   } else {
     lines = [];
-    if (!takoma) {
-      lines.push({ agency: "DHCA", label: "DHCA Class 3 ADU license ($260 filing, $230 sign, $125 first year)", usd: RULES.licensing.dhcaClass3.feeUsd, approximate: false, waived: affordable });
-    }
+    lines.push(
+      takoma
+        ? { agency: "DHCA", label: "DHCA Class 3 ADU application ($260 filing, $230 sign; the city issues the license)", usd: RULES.licensing.dhcaClass3.takomaParkFeeUsd, approximate: false, waived: affordable }
+        : { agency: "DHCA", label: "DHCA Class 3 ADU license ($260 filing, $230 sign, $125 first year)", usd: RULES.licensing.dhcaClass3.feeUsd, approximate: false, waived: affordable },
+    );
     lines.push({ agency: "DPS", label: `DPS building permit and filing fee (${dps.kind})`, usd: Math.round(dps.totalUsd), approximate: true, waived: affordable });
     lines.push({
       agency: "DPS",
@@ -800,7 +830,7 @@ export function buildSoftCosts(input: Required<StructuredInputs>): SoftCostSumma
       lines.push({ agency: "Municipality", label: "City of Takoma Park rental license", usd: null, approximate: false, waived: false });
     }
     note = affordable
-      ? `${waiver}, once Bill 41-26 takes effect: ${takoma ? "the DPS permit fee is" : "DHCA and DPS fees are"} waived; WSSC charges are not.`
+      ? `${waiver}, once Bill 41-26 takes effect: DHCA and DPS fees are waived; WSSC charges${takoma ? " and the city license" : ""} are not.`
       : `DPS fee computed from the ${sched.label}. ${sched.note}`;
   }
   const payable = lines.filter((l) => !l.waived && l.usd !== null);
@@ -835,21 +865,21 @@ function summarize(
   blockers: Finding[],
   warnings: Finding[],
 ): string {
-  const where = MUNICIPALITY_LABELS[input.municipality];
+  const where = input.municipality === "UNINCORPORATED" ? "Montgomery County" : MUNICIPALITY_LABELS[input.municipality];
   const what = `${sqft(input.sqft)} ${ADU_TYPE_PHRASES[input.aduType]}`;
   const carve = RULES.municipalCarveOuts[input.municipality];
 
   if (carve.carveOut === "FULL") {
-    return `This is not a "no"; it is "not here." ${carve.label} runs its own zoning, building permits and rental licensing, so the county's ZTA 26-06 rules, DPS and DHCA have no say over a ${what} there. Start with the city's planning staff and do not pay county fees.`;
+    return `${carve.label} runs its own zoning, permits and rental licensing, so county rules do not apply to a ${what} there. Start with the city's planning staff and do not pay county fees.`;
   }
   const impossible = blockers.find((b) => b.ruleId === RULES.lotCoverage.ruleId && !b.curable);
   if (impossible) {
     return `${COVERAGE_EXCEEDS_LOT}. The ${sqft(input.primaryDwellingSqFt)} house${input.aduType === "ATTACHED" ? "" : ` plus the ${sqft(input.sqft)} ADU`} would need at least ${sqft(
-      input.primaryDwellingSqFt / 2 + (input.aduType === "ATTACHED" ? 0 : input.sqft),
-    )} of ground on a ${sqft(input.lotSizeSqFt)} lot, so no permit can issue as entered. Check the house and lot areas against the tax record and plat, then run the diagnostic again.`;
+      input.primaryDwellingSqFt / 2 + (input.aduType === "ATTACHED" ? 0 : aduFootprint(input)),
+    )} of ground on a ${sqft(input.lotSizeSqFt)} lot, so no permit can issue as entered. Check the house and lot areas against the tax record and plat, then check again.`;
   }
   const blockerText = blockers.length
-    ? ` ${blockers.length} item${blockers.length > 1 ? "s" : ""} must be fixed before a permit can issue: ${blockers.map((b) => b.ruleId).join(", ")}.`
+    ? ` ${blockers.length} item${blockers.length > 1 ? "s" : ""} must be fixed before a permit can issue.`
     : "";
   const lead =
     verdict === "LIKELY ALLOWED"
@@ -859,7 +889,7 @@ function summarize(
         : `A ${what} in ${input.zone} (${where}) can work if the items below are fixed.`;
   const order =
     carve.carveOut === "PARTIAL"
-      ? `including filing with ${carve.label} for rental licensing and tree permits`
+      ? `including the filing order (DHCA first, then DPS) and the city's own rental license`
       : "including the filing order: DHCA application, yard sign and preliminary inspection come before the DPS building permit";
   return `${lead}${blockerText} ${warnings.length} item${warnings.length === 1 ? "" : "s"} to check or plan for, ${order}.`;
 }
@@ -879,7 +909,7 @@ function estimateTimeline(input: Required<StructuredInputs>, hasBlockers: boolea
   const septic = RULES.zones[input.zone].estateZone ? " Septic water-table tests run only February 1 to April 15, which can add months." : "";
   const variance =
     input.aduType === "GARAGE_CONVERSION" && !input.garageBuiltBefore2012
-      ? ` A setback variance would add ${RULES.setbacks.garageConversion.variance.typicalTimelineWeeks.join("–")} weeks.`
+      ? ` A setback variance would add about ${RULES.setbacks.garageConversion.variance.typicalTimelineWeeks.join("–")} weeks.`
       : "";
   const blockers = hasBlockers ? " Fixing the blockers above adds time." : "";
   return `About ${permitLo}–${permitHi} weeks to a building permit (design ${dLo}–${dHi} wks, DHCA application and preliminary inspection ${hLo}–${hHi} wks, DPS review ${revLo}–${revHi} wks), then ${cLo}–${cHi} months of construction and ${lLo}–${lHi} weeks for DHCA's final inspection and license. Planning estimates.${septic}${variance}${blockers}`;
@@ -904,14 +934,13 @@ function inspectorQuestions(input: Required<StructuredInputs>, findings: Finding
         : "My garage is closer to the lot line than today's setback. If I cannot show it was built before May 31, 2012, is a Board of Appeals variance the only route?",
     );
   }
-  if (has("FP-01", "WARNING")) {
-    q.push("Does the accessory building footprint cap (50% of the house footprint or 600 sq ft) apply to a detached ADU under Ord. 20-36?");
-  }
   if (has("SB-01", "WARNING") && (input.aduType === "DETACHED" || input.aduType === "GARAGE_CONVERSION")) {
     q.push("How do you measure the height and the wall length that increase accessory structure setbacks, and do roof overhangs or eaves count toward the setback?");
   }
   if (has("WELL-SEPTIC-01")) {
-    q.push("Can my existing septic reserve area carry the ADU, or will Well and Septic require a separate system and new soils testing?");
+    q.push(input.aduType === "ATTACHED"
+        ? "Can my existing septic system and reserve area take an ADU inside the house?"
+        : "Is there room on my lot for the separate septic system and reserve area a detached ADU needs, and when can the soil tests be done?");
   }
   if (has("OWN-01", "WARNING")) {
     q.push("When does Bill 41-26 take effect, and if I apply before then, does the owner-occupancy requirement stay on my license?");
@@ -934,6 +963,7 @@ function buildCountyChecklist(input: Required<StructuredInputs>): ChecklistStep[
   const affordable = input.affordableCommitment;
   const detachedLike = input.aduType !== "ATTACHED";
   const dps = dpsBuildingFee(input);
+  const dhcaFee = takoma ? lic.dhcaClass3.takomaParkFeeUsd : lic.dhcaClass3.feeUsd;
   const steps: Omit<ChecklistStep, "stepNumber">[] = [];
 
   steps.push({
@@ -942,40 +972,31 @@ function buildCountyChecklist(input: Required<StructuredInputs>): ChecklistStep[
       : "Have an architect or designer draw the ADU; bring in a structural engineer if walls or openings change",
     agency: "Owner",
     requiredFormOrDoc: detachedLike
-      ? "Survey with lot lines, easements and existing structures; site plan with setbacks; architectural and structural drawings; drainage plan on lots of 15,000 sq ft or less"
+      ? `Survey with lot lines, easements and existing structures; site plan with setbacks; architectural and structural drawings${input.aduType === "DETACHED" ? "; drainage plan" : ""}`
       : "Floor plans with ceiling heights, egress windows, entrance and gross floor areas",
     estimatedFee: "See the project budget",
-    proTip: "Ask the designer to check the setbacks, height and footprint against the zone before drawing in detail.",
+    proTip: "Check setbacks, height and coverage before detailed drawings.",
   });
-  if (takoma) {
-    steps.push({
-      action: "Apply for the City of Takoma Park rental housing license and any tree permit",
-      agency: "Municipality",
-      requiredFormOrDoc: "Takoma Park Rental Housing License application; Tree Impact Assessment if within the critical root zone",
-      estimatedFee: "Set by City fee schedule",
-      proTip: "DHCA still processes the ADU application; Takoma Park properties pay $490 to DHCA instead of $615 because the city issues the rental license.",
-    });
-  }
   steps.push({
     action: "Apply to DHCA for the Class 3 Accessory Dwelling Unit license",
     agency: "DHCA",
     requiredFormOrDoc: "Application; proof of residency and signed affidavit for every owner; ADU floor plan and parking/driveway sketch on 8.5×11 sheets",
-    estimatedFee: affordable ? `${usd(lic.dhcaClass3.feeUsd)} (waived once Bill 41-26 takes effect)` : takoma ? "$490" : usd(lic.dhcaClass3.feeUsd),
-    proTip: "DHCA checks the application within 5 business days. If you have an HOA, confirm ADUs are allowed first: the affidavit asks.",
+    estimatedFee: affordable ? `${usd(dhcaFee)} (waived once Bill 41-26 takes effect)` : usd(dhcaFee),
+    proTip: `If you have an HOA, confirm it allows ADUs first.`,
   });
   steps.push({
     action: `Post the DHCA notice sign in the yard for at least ${lic.yardSignNotice.days} days`,
     agency: "DHCA",
     requiredFormOrDoc: "The DHCA sign, posted within 5 days of acceptance",
-    estimatedFee: "Included ($230)",
-    proTip: "Leave it up until DHCA's initial inspection is done, then return it clean within 30 days.",
+    estimatedFee: "Included in the DHCA fee",
+    proTip: "Keep it up until DHCA inspects, then return it within 30 days.",
   });
   steps.push({
     action: "DHCA preliminary inspection; receive the Preliminary Inspection Report and stamped floor plan",
     agency: "DHCA",
     requiredFormOrDoc: "Access to the house and the ADU space",
     estimatedFee: "$0",
-    proTip: "No construction before this report. Work started early can block the license.",
+    proTip: "Do not start construction before this report.",
   });
   if (RULES.zones[input.zone].estateZone) {
     steps.push({
@@ -983,35 +1004,44 @@ function buildCountyChecklist(input: Required<StructuredInputs>): ChecklistStep[
       agency: "DPS",
       requiredFormOrDoc: "Soils test results; septic plan for a separate system and reserve area",
       estimatedFee: usdRange(RULES.wellSeptic.estimatedCostUsd),
-      proTip: "Water-table tests run only February 1 to April 15. Book early or lose a year.",
+      proTip: "Water-table tests usually run February 1 to April 15. Book early.",
+    });
+  }
+  if (takoma) {
+    steps.push({
+      action: "Ask the City of Takoma Park whether you need a tree permit",
+      agency: "Municipality",
+      requiredFormOrDoc: "Site plan showing the ADU, utility trenches and nearby trees",
+      estimatedFee: "Set by the city",
+      proTip: "Do this before any digging.",
     });
   }
   steps.push({
     action: "Apply to DPS for the building permit and the other permits the work needs",
     agency: "DPS",
-    requiredFormOrDoc: `DHCA Preliminary Inspection Report and stamped floor plan; plans per DPS submittal guidelines${detachedLike ? "; site plan; drainage plan; sprinkler drawings" : ""}`,
+    requiredFormOrDoc: `DHCA Preliminary Inspection Report and stamped floor plan; plans per DPS submittal guidelines${detachedLike ? `; site plan${input.aduType === "DETACHED" ? "; drainage plan" : ""}; sprinkler drawings` : ""}`,
     estimatedFee: affordable ? `About ${usd(Math.round(dps.totalUsd))} building permit (waived once Bill 41-26 takes effect); other permits extra` : `About ${usd(Math.round(dps.totalUsd))} building permit; electrical, mechanical, fire protection and others extra`,
-    proTip: "Sediment control is needed at 5,000 sq ft of disturbance; right-of-way work needs its own permit.",
+    proTip: "Disturbing 5,000 sq ft or more also needs a sediment control permit.",
   });
   steps.push({
     action: "Get WSSC plumbing and gas permits; confirm the water line and meter size",
     agency: "WSSC",
     requiredFormOrDoc: "WSSC plumbing permit application; fixture count; sprinkler demand if sprinklered",
     estimatedFee: "Set by WSSC",
-    proTip: "Ask early whether the sprinkler needs a bigger meter or service line: it changes the site work.",
+    proTip: "Ask early whether sprinklers need a bigger meter.",
   });
   steps.push({
     action: "Build, pass DPS inspections and the final inspection",
     agency: "DPS",
     requiredFormOrDoc: `Approved plans on site${input.aduType === "DETACHED" ? "; Use and Occupancy certificate for the detached ADU" : ""}`,
     estimatedFee: input.aduType === "DETACHED" ? "Use and Occupancy fee (separate)" : "Included in permits",
-    proTip: "Inspections follow the sequence for an addition, an alteration or an accessory structure, by project type.",
+    proTip: "Inspections depend on the project type.",
   });
   steps.push({
     action: takoma ? "DHCA final inspection, then the City of Takoma Park rental license" : "DHCA final inspection; license approved 30 days after the Director's final report",
     agency: takoma ? "Municipality" : "DHCA",
     requiredFormOrDoc: "All permits finalized; lead paint certificate and MDE registration if the house was built before 1978",
-    estimatedFee: "$0",
+    estimatedFee: takoma ? "City license fee, set by the city" : "$0",
     proTip: "Do not advertise or rent the unit before the license is issued.",
   });
 
@@ -1020,6 +1050,7 @@ function buildCountyChecklist(input: Required<StructuredInputs>): ChecklistStep[
 
 function buildMunicipalChecklist(input: Required<StructuredInputs>): ChecklistStep[] {
   const carve = RULES.municipalCarveOuts[input.municipality];
+  const rockville = input.municipality === "ROCKVILLE";
   const steps: Omit<ChecklistStep, "stepNumber">[] = [
     {
       action: `Request a zoning verification from ${carve.zoningAuthority}`,
@@ -1036,11 +1067,11 @@ function buildMunicipalChecklist(input: Required<StructuredInputs>): ChecklistSt
       proTip: "Do not file with county DPS. It will be rejected as outside county jurisdiction.",
     },
     {
-      action: "Confirm water and sewer service capacity with WSSC",
-      agency: "WSSC",
-      requiredFormOrDoc: "WSSC plumbing permit application",
-      estimatedFee: usdRange(RULES.utilities.estimatedCostUsd),
-      proTip: "WSSC serves both cities, so this step is the same as in the county process.",
+      action: rockville ? "Find out who supplies your water, then confirm the service can carry a second unit" : "Confirm water and sewer service capacity with WSSC",
+      agency: rockville ? "Municipality" : "WSSC",
+      requiredFormOrDoc: rockville ? "Your address, for the city's water service provider map" : "WSSC plumbing permit application",
+      estimatedFee: "Set by the utility",
+      proTip: rockville ? "The City of Rockville runs its own water and sewer system for most of the city; WSSC serves the rest." : "Ask before design whether the line and meter can also carry sprinklers.",
     },
     {
       action: `Obtain the ${carve.rentalLicensing} before renting`,

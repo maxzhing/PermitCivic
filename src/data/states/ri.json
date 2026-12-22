@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ri",
+  "name": "Rhode Island",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "R.I. Gen. Laws § 45-24-73",
+    "inForce": "2024-06-25",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "§ 45-24-73",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-73.htm"
+    }
+  ],
+  "scope": {
+    "question": "Which one describes the lot?",
+    "options": [
+      {
+        "id": "lot20",
+        "label": "A residential lot of 20,000 sq ft or more",
+        "covered": "YES",
+        "note": "One of the three cases where the unit is by right."
+      },
+      {
+        "id": "inside",
+        "label": "The unit fits in the existing footprint of the house or a building",
+        "covered": "YES",
+        "note": "One of the three cases where the unit is by right."
+      },
+      {
+        "id": "family",
+        "label": "The owner lives there and the unit is for a relative with a disability",
+        "covered": "YES",
+        "note": "One of the three cases where the unit is by right."
+      },
+      {
+        "id": "other",
+        "label": "None of these",
+        "covered": "NO",
+        "note": "Outside the three by-right cases. The town's own rules decide."
+      }
+    ],
+    "citation": "R.I. Gen. Laws § 45-24-73"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "LOT-01",
+      "rule": "Lot size",
+      "says": "The by-right case needs at least 20,000 sq ft.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "when": {
+        "places": [
+          "lot20"
+        ]
+      },
+      "test": {
+        "type": "MIN_LOT",
+        "sqFt": 20000
+      }
+    },
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU",
+      "says": "One ADU per lot by right.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "For a studio or one bedroom, protected up to 900 sq ft or 60% of the house, whichever is less.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "when": {
+        "bedroomsAtMost": 1
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 900,
+        "pctOfHouse": 60,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "For two bedrooms, protected up to 1,200 sq ft or 60% of the house, whichever is less.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "when": {
+        "bedroomsAtLeast": 2
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1200,
+        "pctOfHouse": 60,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "At most one extra space per bedroom.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "status": "WARNING"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks and coverage",
+      "says": "No stricter than for other accessory structures.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "CONVERSION"
+        ]
+      }
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "An HOA may not ban the unit.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "when": {
+        "hoa": true
+      }
+    },
+    {
+      "id": "STR-01",
+      "rule": "Short stays",
+      "says": "The unit may not be a short-term rental.",
+      "citation": "R.I. Gen. Laws § 45-24-73",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Does the town allow ADUs in more cases than the state's three?"
+  ],
+  "cities": [
+    "Providence",
+    "Warwick",
+    "Cranston",
+    "Pawtucket",
+    "East Providence",
+    "Woonsocket",
+    "Newport",
+    "South Kingstown",
+    "Bristol"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "One-bedroom cottage on a half acre",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1800,
+        "lotSqFt": 21780,
+        "place": "lot20",
+        "bedrooms": 1
+      }
+    },
+    {
+      "label": "Basement apartment, two bedrooms",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 1000,
+        "houseSqFt": 2000,
+        "lotSqFt": 8000,
+        "place": "inside",
+        "bedrooms": 2
+      }
+    },
+    {
+      "label": "Cottage on a small city lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 600,
+        "houseSqFt": 1500,
+        "lotSqFt": 6000,
+        "place": "other",
+        "bedrooms": 1
+      }
+    }
+  ]
+}

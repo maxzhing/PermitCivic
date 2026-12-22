@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vt",
+  "name": "Vermont",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "24 V.S.A. § 4412(1)(E)–(F) and § 4303(38)",
+    "inForce": "2023-07-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "24 V.S.A. § 4412: required provisions",
+      "url": "https://legislature.vermont.gov/statutes/section/24/117/04412"
+    },
+    {
+      "label": "24 V.S.A. § 4303: definitions",
+      "url": "https://legislature.vermont.gov/statutes/section/24/117/04303"
+    }
+  ],
+  "scope": {
+    "question": "Does the town have zoning?",
+    "options": [
+      {
+        "id": "town",
+        "label": "Yes",
+        "covered": "YES",
+        "note": "Every town with zoning is covered."
+      },
+      {
+        "id": "nozoning",
+        "label": "No",
+        "covered": "NO",
+        "note": "Without town zoning there is no ADU limit for this law to override. State permits can still apply."
+      },
+      {
+        "id": "unsure",
+        "label": "I do not know",
+        "covered": "ASK",
+        "note": "Ask the town clerk."
+      }
+    ],
+    "citation": "24 V.S.A. § 4412(1)(E)"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU",
+      "says": "One ADU within or next to a single-family home must be allowed.",
+      "citation": "24 V.S.A. § 4412(1)(E)",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Protected up to 900 sq ft or 30% of the house's habitable floor area, whichever is larger.",
+      "citation": "24 V.S.A. § 4303(38)",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 900,
+        "pctOfHouse": 30,
+        "pick": "GREATER"
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks and review",
+      "says": "The same review and dimensions as the house without the unit.",
+      "citation": "24 V.S.A. § 4412(1)(E)"
+    },
+    {
+      "id": "WATER-01",
+      "rule": "Wastewater",
+      "says": "The lot must have enough wastewater capacity.",
+      "citation": "24 V.S.A. § 4303(38)",
+      "status": "WARNING"
+    },
+    {
+      "id": "FLOOD-01",
+      "rule": "Flood hazard areas",
+      "says": "Flood hazard rules can still apply to the unit.",
+      "citation": "24 V.S.A. § 4412(1)(E)",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Do I need a state wastewater permit?"
+  ],
+  "cities": [
+    "Burlington",
+    "South Burlington",
+    "Rutland",
+    "Essex",
+    "Colchester",
+    "Montpelier",
+    "Barre",
+    "Brattleboro",
+    "Bennington",
+    "Stowe"
+  ],
+  "unverified": [
+    "The date shown is when the current definition took effect."
+  ],
+  "presets": [
+    {
+      "label": "900 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 900,
+        "houseSqFt": 1800,
+        "lotSqFt": 10000,
+        "place": "town"
+      }
+    },
+    {
+      "label": "In-law suite in a large house",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 1100,
+        "houseSqFt": 4000,
+        "lotSqFt": 20000,
+        "place": "town"
+      }
+    },
+    {
+      "label": "1,200 sq ft cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1200,
+        "houseSqFt": 2400,
+        "lotSqFt": 43560,
+        "place": "town"
+      }
+    }
+  ]
+}

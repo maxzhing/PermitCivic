@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { buildGenericAudit, buildMocoAudit } from "@/lib/auditServer";
+import { buildGenericAudit, buildMocoAudit, buildStateAudit } from "@/lib/auditServer";
 import { normalizeInputs, runDeterministicChecks } from "@/lib/deterministicEngine";
 import { runGenericEngine, type GenericInputs } from "@/lib/engine/generic";
+import { runStateCheck } from "@/lib/engine/stateLaw";
+import { STATE_LAWS } from "@/lib/stateLaws";
+import type { StateInputs } from "@/types/stateLaw";
 import { BENCHMARK_JURISDICTION, isJurisdictionId, rulesetFor } from "@/lib/rulesets";
 import { enrichWithGemini } from "@/lib/gemini";
 import { RULES } from "@/lib/rules";
-import { LOCAL_OCR_THRESHOLD, type AnalysisResponse, type GenericAnalysisResponse, type StructuredInputs } from "@/lib/types";
+import { LOCAL_OCR_THRESHOLD, type AnalysisResponse, type GenericAnalysisResponse, type StateAnalysisResponse, type StructuredInputs } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -19,6 +22,9 @@ interface AnalyzeBody {
   jurisdictionId?: unknown;
   /** Inputs for the generic engine (every jurisdiction except Montgomery County). */
   genericInputs?: Partial<GenericInputs>;
+  /** Two-letter code of a statewide check, with its inputs. */
+  stateId?: unknown;
+  stateInputs?: Partial<StateInputs>;
 }
 
 export async function POST(request: Request) {
@@ -27,6 +33,19 @@ export async function POST(request: Request) {
     body = (await request.json()) as AnalyzeBody;
   } catch {
     return NextResponse.json({ error: "Send a JSON body with structuredInputs." }, { status: 400 });
+  }
+
+  if (body === null || typeof body !== "object") {
+    return NextResponse.json({ error: "Send a JSON body with structuredInputs." }, { status: 400 });
+  }
+
+  // Statewide checks: what a state ADU law protects.
+  if (body.stateId !== undefined) {
+    const law = typeof body.stateId === "string" && Object.hasOwn(STATE_LAWS, body.stateId) ? STATE_LAWS[body.stateId] : undefined;
+    if (!law) return NextResponse.json({ error: "Unknown stateId." }, { status: 400 });
+    const report = runStateCheck(law, body.stateInputs ?? {});
+    const payload: StateAnalysisResponse = { ...report, analysisMode: "STATE_LAW", audit: buildStateAudit(report) };
+    return NextResponse.json(payload);
   }
 
   // Jurisdictions other than Montgomery County run on the generic engine over their unified

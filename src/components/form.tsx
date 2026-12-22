@@ -7,7 +7,7 @@ import { EASE_OUT, PRESS } from "@/lib/motion";
 /** Form controls shared by the jurisdiction workbenches. */
 
 export const inputCls =
-  "h-10 w-full rounded-lg border border-hairline bg-white px-3 text-[14px] text-ink outline-none transition-colors placeholder:text-[#94A3B8] hover:border-[#CBD5E1] focus:border-ink focus-visible:outline-none";
+  "h-10 w-full rounded-lg border border-hairline bg-white px-3 text-[14px] text-ink outline-none transition-colors placeholder:text-muted hover:border-[#CBD5E1] focus:border-ink focus-visible:outline-none";
 
 export function StepHeading({ n, id, title }: { n: number; id: string; title: string }) {
   return (
@@ -42,14 +42,28 @@ export function Field({
   );
 }
 
-export function NumberInput({ id, value, onChange, unit }: { id: string; value: string; onChange: (v: string) => void; unit: string }) {
+export function NumberInput({
+  id,
+  value,
+  onChange,
+  unit,
+  placeholder,
+}: {
+  id: string;
+  value: string;
+  onChange: (v: string) => void;
+  unit: string;
+  placeholder?: string;
+}) {
   return (
     <div className="relative">
       <input
         id={id}
-        inputMode="numeric"
+        inputMode="decimal"
         value={value}
-        onChange={(e) => onChange(e.target.value.replace(/[^\d,]/g, ""))}
+        placeholder={placeholder}
+        autoComplete="off"
+        onChange={(e) => onChange(e.target.value.replace(/[^\d,.]/g, ""))}
         className={`${inputCls} pr-14 font-mono tabular`}
       />
       <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-muted">{unit}</span>
@@ -65,6 +79,7 @@ export function Segmented<T extends string>({
   mono = false,
   grid = false,
   gridCols = 7,
+  ariaLabel,
 }: {
   name: string;
   value: T;
@@ -74,6 +89,7 @@ export function Segmented<T extends string>({
   /** Equal-width cells: 4 per row on phones, `gridCols` per row from sm up. */
   grid?: boolean;
   gridCols?: 4 | 7;
+  ariaLabel?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKeyDown = (e: React.KeyboardEvent, i: number) => {
@@ -89,6 +105,7 @@ export function Segmented<T extends string>({
     <LayoutGroup id={name}>
       <div
         role="radiogroup"
+        aria-label={ariaLabel}
         className={`gap-1 rounded-lg border border-hairline bg-canvas/70 p-1 ${
           grid ? `grid grid-cols-4 ${gridCols === 7 ? "sm:grid-cols-7" : ""}` : "flex flex-wrap"
         }`}

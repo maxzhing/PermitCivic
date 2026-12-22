@@ -11,7 +11,7 @@ import { SchemaValidator } from "./SchemaValidator";
 /** What each top-level key holds, in words. Types and required flags are read from the schema. */
 const FIELD_NOTES: Record<string, string> = {
   $schema: "Optional pointer to /schemas/ruleset.schema.json.",
-  schemaVersion: "Schema the file follows. Currently 1.0.0.",
+  schemaVersion: "Schema the file follows. Currently 1.2.0.",
   jurisdictionId: "<state>-<place>, lowercase: md-montgomery-county, dc-washington.",
   jurisdictionName: "Name shown in the switcher and on the audit sheet.",
   state: "Two-letter state or district code.",

@@ -1,51 +1,67 @@
 {
   "$schema": "/schemas/ruleset.schema.json",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "jurisdictionId": "md-montgomery-county",
   "jurisdictionName": "Montgomery County, Maryland",
   "state": "MD",
-  "rulesetVersion": "2026.12.11-r8",
+  "rulesetVersion": "2026.12.22-r10",
   "ordinance": {
     "code": "Ordinance 20-36 / ZTA 26-06 + Bill 41-26",
     "enactedDate": "2026-09-15",
     "effectiveDate": "2026-10-05",
-    "lastReviewed": "2026-12-11",
+    "lastReviewed": "2026-12-21",
     "sourceUrls": [
+      "https://assets.montgomerycountymd.gov/files/2026-09/Ordinance%2020-36%20(ZTA%2026-06).pdf",
       "https://www.montgomerycountymd.gov/department-permitting-services/all-permits/residential-permits/guidelines-accessory-dwelling-units-adu",
-      "https://assets.montgomerycountymd.gov/files/2026-04/ADUGuidelines.pdf",
       "https://assets.montgomerycountymd.gov/files/Class_3_ADU_Info.pdf",
       "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR60Zone.pdf",
       "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR90Zone.pdf",
       "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR200Zone.pdf",
       "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe1Zone.pdf",
       "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe2Zone.pdf",
-      "https://www.montgomerycountymd.gov/DPS/Resources/Files/Fees/BCRESFees.pdf",
       "https://montgomeryplanningboard.org/wp-content/uploads/2026/05/SR-ZTA-26-06-ADUs.pdf",
-      "https://www.mymcmedia.org/council-overrides-elrich-veto-accessory-dwelling-unit-bill/"
+      "https://www.mymcmedia.org/council-overrides-elrich-veto-accessory-dwelling-unit-bill/",
+      "https://www.montgomerycountymd.gov/department-permitting-services/fees/residential-building-fees",
+      "https://assets.montgomerycountymd.gov/files/2026-11/Memorandum-Veto_of_Bill_41-26-Landlord-Tenant-Relations.pdf",
+      "https://assets.montgomerycountymd.gov/files/VarianceApplication.pdf",
+      "https://www.montgomerycountymd.gov/department-housing-community-affairs/information-landlords/rental-housing-license-fees",
+      "https://assets.montgomerycountymd.gov/files/council/resources/files/zta/2022/ZTA%2022-09.pdf",
+      "https://www.montgomerycountymd.gov/office-zoning-administrative-hearings/how-apply/accessory-dwelling-unit",
+      "https://www.montgomerycountymd.gov/board-appeals/opinions"
     ]
   },
   "verification": {
     "status": "MAINTAINER_CONFIRMED",
     "notes": [
-      "Ordinance 20-36 (ZTA 26-06) took effect October 5, 2026. DPS's ADU guidelines (revised Oct 2026) say an ADU may be up to 75% of the size of the house, only one ADU is allowed per lot, and an ADU must meet the setback, height and lot coverage standards for an accessory structure in its zone.",
-      "Accessory structure setbacks, heights, footprint caps and coverage for R-60, R-90, R-200, RE-1 and RE-2 were read from the DPS Development Standards sheets for each zone. R-40 and RE-2C were not read and are assumed from R-60 and RE-2.",
-      "Filing order, fees, sign posting and license steps were read from DHCA's Class 3 ADU information sheet and requirements sheet (rev. 09/04/2025) and DPS's ADU guidelines.",
-      "Bill 41-26 was enacted over the County Executive's veto on December 1, 2026 (10-0, per press reports). It removes owner occupancy, caps owners at 2 ADUs and waives fees for affordable ADUs, but it is not yet in effect.",
-      "DPS building permit fees are computed from the FY2026 residential fee schedule (July 2025 – June 2026); the current year's schedule may differ.",
+      "Ordinance 20-36 (ZTA 26-06) took effect October 5, 2026. The signed text defines an ADU as not greater than 75% of the size of the primary dwelling, allows one ADU per lot, and requires an ADU to meet the setback, height and lot coverage standards for an accessory structure in its zone (§ 59.3.3.3.A).",
+      "Accessory structure setbacks, heights and coverage for R-60, R-90, R-200, RE-1 and RE-2 were read from the DPS Development Standards sheets for each zone (dated 2014–2017). R-40 and RE-2C have no readable sheet and are assumed from R-60 and RE-2.",
+      "The accessory building footprint cap (50% of the house footprint or 600 sq ft) printed on the DPS sheets is not applied to ADUs: the zoning code text quoted in ZTA 22-09 says the cap does not apply to § 3.3.3.C, Detached Accessory Dwelling Unit.",
+      "Filing order, license fees, sign posting and license steps were read from DHCA's Class 3 ADU information and requirements sheets (rev. 09/04/2025) and DPS's ADU guidelines (Oct 2026). Those DHCA sheets still print the size limits (1,200 sq ft, 50% of the house footprint, 10% of the lot) and the two-space driveway rule that Ordinance 20-36 removed; the ordinance controls.",
+      "Bill 41-26 was vetoed on November 23, 2026 and enacted over the veto on December 1, 2026 (10-0, per press reports). It removes owner occupancy, caps owners at 2 ADUs and waives fees for affordable ADUs, but it is not yet in effect.",
+      "DPS building permit fees are computed from the FY2027 residential schedule (July 1, 2026 – June 30, 2027).",
+      "Ordinance 20-36 also allows ADUs on lots with a detached house in many zones this ruleset does not model (AR, R, RC, RNC, the townhouse, multi-unit, commercial and employment zones).",
       "Whole-project budget figures are planning ranges from the sources listed, not quotes."
     ],
     "unverified": [
       {
         "path": "zones.R-40",
-        "reason": "DPS standards sheet for R-40 not read; accessory values assumed from R-60."
+        "reason": "No DPS standards sheet for R-40 could be read. Lot minimum and coverage come from a secondary quotation of § 59.4.4.10; accessory values are assumed from R-60."
       },
       {
         "path": "zones.RE-2C",
-        "reason": "DPS standards sheet for RE-2C not read; values assumed from RE-2."
+        "reason": "No DPS standards sheet for RE-2C could be read; values are assumed from RE-2."
       },
       {
         "path": "fireSuppression.estimatedCostRange",
-        "reason": "Typical installed cost, not a published figure."
+        "reason": "Sprinkler cost: a typical installed price, not a published figure."
+      },
+      {
+        "path": "extensions.mocoBenchmark.wellSeptic",
+        "reason": "Septic costs are planning estimates. The separate-system rule is from DPS guidance."
+      },
+      {
+        "path": "extensions.mocoBenchmark.utilities.estimatedCostUsd",
+        "reason": "Water and sewer cost: the $2,137 charge is published; the top of the range is an estimate."
       },
       {
         "path": "licensingAndSequence.steps.3.waitDays",
@@ -53,11 +69,11 @@
       },
       {
         "path": "extensions.mocoBenchmark.projectBudget",
-        "reason": "Planning ranges from builder guides and a county presentation, not quotes."
+        "reason": "Construction and design costs are planning ranges from a local builder and a 2026 presentation, not quotes."
       },
       {
         "path": "extensions.mocoBenchmark.legislativeHistory.bill41_26.expectedEffectiveDate",
-        "reason": "Computed as 91 days after enactment; the bill may set another date."
+        "reason": "Bill 41-26 start date: computed as 91 days after enactment. The bill may set another date."
       }
     ]
   },
@@ -69,13 +85,13 @@
   "zones": {
     "R-40": {
       "label": "R-40 Residential (one-family, small lot infill)",
-      "minLotSqFt": 4000,
+      "minLotSqFt": 6000,
       "maxLotCoveragePct": 35,
       "sideSetbackFt": 5,
       "rearSetbackFt": 5,
       "maxHeightFt": 20,
-      "citation": "MoCo Zoning Code § 59.4.4.10.B; accessory structure setbacks and height § 59.4.4.10.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater. Values not yet read from the DPS standards sheet for this zone."
+      "citation": "MoCo Zoning Code § 59.4.4.10.B; accessory structure setbacks and height § 59.4.4.10.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. Values not read from a primary source for this zone."
     },
     "R-60": {
       "label": "R-60 Residential (one-family, small lot)",
@@ -84,8 +100,8 @@
       "sideSetbackFt": 5,
       "rearSetbackFt": 5,
       "maxHeightFt": 20,
-      "citation": "MoCo Zoning Code § 59.4.4.9.B; accessory structure setbacks and height § 59.4.4.9.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater."
+      "citation": "MoCo Zoning Code § 59.4.4.9.B; accessory structure setbacks and height § 59.4.4.9.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. Corner lots: the rear setback is 10 ft where the abutting lot fronts on the side street, and the side-street setback is 25 ft, or 15 ft where the abutting lot does not front on it."
     },
     "R-90": {
       "label": "R-90 Residential (one-family, medium lot)",
@@ -94,8 +110,8 @@
       "sideSetbackFt": 5,
       "rearSetbackFt": 5,
       "maxHeightFt": 20,
-      "citation": "MoCo Zoning Code § 59.4.4.8.B; accessory structure setbacks and height § 59.4.4.8.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater."
+      "citation": "MoCo Zoning Code § 59.4.4.8.B; accessory structure setbacks and height § 59.4.4.8.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Side and rear setbacks grow 2 ft for each foot of height over 15 ft. Side or rear setback grows 2 ft for every 2 ft a wall along that lot line runs past 24 ft. Corner lots: the rear setback is 10 ft where the abutting lot fronts on the side street, and the side-street setback is 30 ft, or 15 ft where the abutting lot does not front on it."
     },
     "R-200": {
       "label": "R-200 Residential (one-family, large lot)",
@@ -104,8 +120,8 @@
       "sideSetbackFt": 12,
       "rearSetbackFt": 7,
       "maxHeightFt": 35,
-      "citation": "MoCo Zoning Code § 59.4.4.7.B; accessory structure setbacks and height § 59.4.4.7.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater."
+      "citation": "MoCo Zoning Code § 59.4.4.7.B; accessory structure setbacks and height § 59.4.4.7.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Corner lots: the rear setback is 12 ft where the abutting lot fronts on the side street, and the side-street setback is 40 ft, or 15 ft where the abutting lot does not front on it."
     },
     "RE-1": {
       "label": "RE-1 Residential Estate (1 acre)",
@@ -114,8 +130,8 @@
       "sideSetbackFt": 15,
       "rearSetbackFt": 10,
       "maxHeightFt": 50,
-      "citation": "MoCo Zoning Code § 59.4.4.6.B; accessory structure setbacks and height § 59.4.4.6.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater."
+      "citation": "MoCo Zoning Code § 59.4.4.6.B; accessory structure setbacks and height § 59.4.4.6.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Corner lots: the rear setback is 12 ft where the abutting lot fronts on the side street, and the side-street setback is 50 ft, or 20 ft where the abutting lot does not front on it."
     },
     "RE-2": {
       "label": "RE-2 Residential Estate (2 acres)",
@@ -124,8 +140,8 @@
       "sideSetbackFt": 15,
       "rearSetbackFt": 10,
       "maxHeightFt": 50,
-      "citation": "MoCo Zoning Code § 59.4.4.4.B; accessory structure setbacks and height § 59.4.4.4.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater."
+      "citation": "MoCo Zoning Code § 59.4.4.4.B; accessory structure setbacks and height § 59.4.4.4.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Corner lots: the rear setback is 12 ft where the abutting lot fronts on the side street, and the side-street setback is 50 ft, or 20 ft where the abutting lot does not front on it."
     },
     "RE-2C": {
       "label": "RE-2C Residential Estate (2 acres, cluster option)",
@@ -134,8 +150,8 @@
       "sideSetbackFt": 15,
       "rearSetbackFt": 10,
       "maxHeightFt": 50,
-      "citation": "MoCo Zoning Code § 59.4.4.5.B; accessory structure setbacks and height § 59.4.4.5.B / § 59.3.3.3.A.2 (Ord. 20-36)",
-      "note": "An accessory building's footprint may not exceed 50% of the house footprint or 600 sq ft, whichever is greater. Values not yet read from the DPS standards sheet for this zone."
+      "citation": "MoCo Zoning Code § 59.4.4.5.B; accessory structure setbacks and height § 59.4.4.5.B / § 59.3.3.3.A.2.c.v (Ord. 20-36)",
+      "note": "Values not read from a primary source for this zone."
     }
   },
   "floorAreaRules": {
@@ -148,7 +164,7 @@
       "ATTACHED",
       "GARAGE_CONVERSION"
     ],
-    "citation": "MoCo Zoning Code § 59.3.3.3.A.2.b / Ord. 20-36"
+    "citation": "MoCo Zoning Code § 59.3.3.3.A.1 (Ord. 20-36)"
   },
   "accessoryBuilding": null,
   "fireSuppression": {
@@ -160,13 +176,13 @@
       8000,
       18000
     ],
-    "citation": "Montgomery County Code Ch. 22 (Fire Safety Code) § 22-75 / NFPA 13D (2022) as adopted"
+    "citation": "DPS ADU guidelines (fire protection) / Montgomery County Code Ch. 22"
   },
   "parking": {
     "aduSpacesRequired": 1,
     "transitExemptRadiusMiles": 1,
     "transitLabel": "Any Metrorail, Purple Line or MARC Rail station",
-    "citation": "MoCo Zoning Code § 59.3.3.3.A.2 / § 59.6.2.4.B (Ord. 20-36); DPS ADU guidelines"
+    "citation": "MoCo Zoning Code § 59.3.3.3.A.2.c.ii (Ord. 20-36)"
   },
   "licensingAndSequence": {
     "steps": [
@@ -233,7 +249,7 @@
       }
     ],
     "ownerOccupancyRequired": true,
-    "ownerOccupancyCitation": "MoCo Zoning Code § 59.3.3.3.A.2 / Montgomery County Code Ch. 29; Bill 41-26 removes it once in effect",
+    "ownerOccupancyCitation": "Montgomery County Code Ch. 29 (ADU rental licensing) / DHCA ADU requirements sheet; Bill 41-26 removes it once in effect",
     "maxAdusPerOwner": 2,
     "maxAdusPerOwnerCitation": "Bill 41-26 (enacted over veto Dec 1, 2026; takes effect later)"
   },
@@ -260,16 +276,16 @@
     {
       "name": "City of Takoma Park",
       "scope": "licensing_only",
-      "note": "County zoning standards apply, but the city runs its own rental licensing and tree permitting. File with the city before DPS."
+      "note": "County zoning, DPS permits and the DHCA ADU application apply. The city issues the rental license, so DHCA charges $490 instead of $615. City tree permits may also be needed."
     }
   ],
-  "disclaimer": "PermitClear is a first-pass zoning screen for homeowners, not legal advice, a design, or a determination by any county agency. Every lot is different: confirm with DPS zoning, DHCA and WSSC, and with an architect, before you commit money.",
+  "disclaimer": "PermitClear is a first check, not legal advice or a permit. Confirm with DPS, DHCA and an architect before you spend money.",
   "shortLabel": "ZTA 26-06 • Oct 2026",
   "extensions": {
     "mocoBenchmark": {
       "datasetId": "permitclear/moco-adu",
       "schemaVersion": "1.2.0",
-      "datasetVersion": "2026.12.11-r8",
+      "datasetVersion": "2026.12.22-r10",
       "title": "Montgomery County, Maryland: Accessory Dwelling Unit rules after the October 2026 overhaul",
       "jurisdiction": "Montgomery County, Maryland (Maryland-Washington Regional District, unincorporated areas and municipalities without zoning authority)",
       "ordinance": "Ordinance 20-36 / ZTA 26-06",
@@ -278,26 +294,28 @@
       "supersedes": "ZTA 19-01 accessory dwelling unit standards (detached ADU capped at 50% of the principal dwelling or 1,200 sq ft, whichever is less)",
       "verification": {
         "status": "ENACTED",
-        "lastReviewed": "2026-12-11",
+        "lastReviewed": "2026-12-22",
         "notes": [
-          "Ordinance 20-36 (ZTA 26-06) took effect October 5, 2026. DPS's ADU guidelines (revised Oct 2026) say an ADU may be up to 75% of the size of the house, only one ADU is allowed per lot, and an ADU must meet the setback, height and lot coverage standards for an accessory structure in its zone.",
-          "Accessory structure setbacks, heights, footprint caps and coverage for R-60, R-90, R-200, RE-1 and RE-2 were read from the DPS Development Standards sheets for each zone. R-40 and RE-2C were not read and are assumed from R-60 and RE-2.",
-          "Filing order, fees, sign posting and license steps were read from DHCA's Class 3 ADU information sheet and requirements sheet (rev. 09/04/2025) and DPS's ADU guidelines.",
-          "Bill 41-26 was enacted over the County Executive's veto on December 1, 2026 (10-0, per press reports). It removes owner occupancy, caps owners at 2 ADUs and waives fees for affordable ADUs, but it is not yet in effect.",
-          "DPS building permit fees are computed from the FY2026 residential fee schedule (July 2025 – June 2026); the current year's schedule may differ.",
+          "Ordinance 20-36 (ZTA 26-06) took effect October 5, 2026. The signed text defines an ADU as not greater than 75% of the size of the primary dwelling, allows one ADU per lot, and requires an ADU to meet the setback, height and lot coverage standards for an accessory structure in its zone (§ 59.3.3.3.A).",
+          "Accessory structure setbacks, heights and coverage for R-60, R-90, R-200, RE-1 and RE-2 were read from the DPS Development Standards sheets for each zone (dated 2014–2017). R-40 and RE-2C have no readable sheet and are assumed from R-60 and RE-2.",
+          "The accessory building footprint cap (50% of the house footprint or 600 sq ft) printed on the DPS sheets is not applied to ADUs: the zoning code text quoted in ZTA 22-09 says the cap does not apply to § 3.3.3.C, Detached Accessory Dwelling Unit.",
+          "Filing order, license fees, sign posting and license steps were read from DHCA's Class 3 ADU information and requirements sheets (rev. 09/04/2025) and DPS's ADU guidelines (Oct 2026). Those DHCA sheets still print the size limits (1,200 sq ft, 50% of the house footprint, 10% of the lot) and the two-space driveway rule that Ordinance 20-36 removed; the ordinance controls.",
+          "Bill 41-26 was vetoed on November 23, 2026 and enacted over the veto on December 1, 2026 (10-0, per press reports). It removes owner occupancy, caps owners at 2 ADUs and waives fees for affordable ADUs, but it is not yet in effect.",
+          "DPS building permit fees are computed from the FY2027 residential schedule (July 1, 2026 – June 30, 2027).",
+          "Ordinance 20-36 also allows ADUs on lots with a detached house in many zones this ruleset does not model (AR, R, RC, RNC, the townhouse, multi-unit, commercial and employment zones).",
           "Whole-project budget figures are planning ranges from the sources listed, not quotes."
         ],
         "sources": [
+          {
+            "label": "Montgomery County Council: Ordinance 20-36 (ZTA 26-06), signed text",
+            "url": "https://assets.montgomerycountymd.gov/files/2026-09/Ordinance%2020-36%20(ZTA%2026-06).pdf"
+          },
           {
             "label": "DPS: Guidelines for Accessory Dwelling Units (revised Oct 2026)",
             "url": "https://www.montgomerycountymd.gov/department-permitting-services/all-permits/residential-permits/guidelines-accessory-dwelling-units-adu"
           },
           {
-            "label": "DPS: Guidelines for ADUs (PDF)",
-            "url": "https://assets.montgomerycountymd.gov/files/2026-04/ADUGuidelines.pdf"
-          },
-          {
-            "label": "DHCA: Class 3 ADU information and requirements",
+            "label": "DHCA: Class 3 ADU information and requirements (rev. 09/04/2025; size and two-space parking limits predate Ord. 20-36)",
             "url": "https://assets.montgomerycountymd.gov/files/Class_3_ADU_Info.pdf"
           },
           {
@@ -321,8 +339,20 @@
             "url": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe2Zone.pdf"
           },
           {
-            "label": "DPS: Residential fee schedule, FY2026",
-            "url": "https://www.montgomerycountymd.gov/DPS/Resources/Files/Fees/BCRESFees.pdf"
+            "label": "DPS: Residential building fees, FY2027 (July 2026 – June 2027)",
+            "url": "https://www.montgomerycountymd.gov/department-permitting-services/fees/residential-building-fees"
+          },
+          {
+            "label": "Board of Appeals: variance form with filing and sign fees",
+            "url": "https://assets.montgomerycountymd.gov/files/VarianceApplication.pdf"
+          },
+          {
+            "label": "Board of Appeals: how to apply for a variance",
+            "url": "https://www.montgomerycountymd.gov/board-appeals/how-apply"
+          },
+          {
+            "label": "County Executive: veto memorandum on Bill 41-26 (Nov 23, 2026)",
+            "url": "https://assets.montgomerycountymd.gov/files/2026-11/Memorandum-Veto_of_Bill_41-26-Landlord-Tenant-Relations.pdf"
           },
           {
             "label": "Planning Board staff report, ZTA 26-06 (May 2026)",
@@ -331,9 +361,33 @@
           {
             "label": "MyMCMedia: Council overrides Elrich veto of ADU bill",
             "url": "https://www.mymcmedia.org/council-overrides-elrich-veto-accessory-dwelling-unit-bill/"
+          },
+          {
+            "label": "DHCA: rental license fees, FY2027 ($615; $490 in Takoma Park)",
+            "url": "https://www.montgomerycountymd.gov/department-housing-community-affairs/information-landlords/rental-housing-license-fees"
+          },
+          {
+            "label": "ZTA 22-09: footprint cap does not apply to detached ADUs",
+            "url": "https://assets.montgomerycountymd.gov/files/council/resources/files/zta/2022/ZTA%2022-09.pdf"
+          },
+          {
+            "label": "Office of Zoning and Administrative Hearings: ADU parking waivers and objections",
+            "url": "https://www.montgomerycountymd.gov/office-zoning-administrative-hearings/how-apply/accessory-dwelling-unit"
+          },
+          {
+            "label": "Board of Appeals: published opinions",
+            "url": "https://www.montgomerycountymd.gov/board-appeals/opinions"
+          },
+          {
+            "label": "County Council: enacted zoning text amendments (ZTA 26-06, Ordinance 20-36)",
+            "url": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/resources/zoning-text-amendments-subdivision-regulation-amendments"
+          },
+          {
+            "label": "WSSC Water: permit fees and System Development Charges",
+            "url": "https://www.wsscwater.com/work-us/permit-services/permit-services-fees-charges"
           }
         ],
-        "disclaimer": "PermitClear is a first-pass zoning screen for homeowners, not legal advice, a design, or a determination by any county agency. Every lot is different: confirm with DPS zoning, DHCA and WSSC, and with an architect, before you commit money."
+        "disclaimer": "PermitClear is a first check, not legal advice or a permit. Confirm with DPS, DHCA and an architect before you spend money."
       },
       "legislativeHistory": {
         "ordinance20_36": {
@@ -347,7 +401,7 @@
           "subject": "Accessory dwelling unit licensing: owner occupancy, ownership cap, affordable fee waiver",
           "councilPassed": "2026-11-10",
           "councilVote": "10-1",
-          "vetoed": "2026-11",
+          "vetoed": "2026-11-23",
           "vetoOverridden": "2026-12-01",
           "overrideVote": "10-0",
           "status": "ENACTED_OVER_VETO",
@@ -358,7 +412,7 @@
       },
       "floorArea": {
         "ruleId": "FA-01",
-        "label": "Maximum ADU gross floor area",
+        "label": "Maximum ADU size",
         "maxPercentOfPrimaryDwelling": 75,
         "absoluteCapSqFt": null,
         "legacyAbsoluteCapSqFt": 1200,
@@ -369,15 +423,15 @@
           "ATTACHED",
           "GARAGE_CONVERSION"
         ],
-        "measurement": "Gross floor area of the ADU divided by gross floor area of the principal dwelling, excluding cellar space and unfinished attics.",
-        "citation": "MoCo Zoning Code § 59.3.3.3.A.2.b / Ord. 20-36",
+        "measurement": "The ordinance says an ADU may be 'not greater than 75% of the size of' the primary dwelling and does not say how size is measured. Ask DPS how it measures your house.",
+        "citation": "MoCo Zoning Code § 59.3.3.3.A.1 (Ord. 20-36)",
         "severityIfExceeded": "BLOCKER",
         "curable": false
       },
       "zones": {
         "R-40": {
           "label": "R-40 Residential (one-family, small lot infill)",
-          "minLotSizeSqFt": 4000,
+          "minLotSizeSqFt": 6000,
           "maxLotCoveragePct": 35,
           "detachedAdu": {
             "sideSetbackFt": 5,
@@ -395,17 +449,19 @@
             },
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": false,
             "source": "DPS Development Standards for the R-40 zone (not read; values assumed from a neighboring zone)",
-            "sourceUrl": null
+            "sourceUrl": null,
+            "cornerLot": null
           },
           "estateZone": false,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.10.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.10.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.10.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.10.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "R-60": {
@@ -428,17 +484,23 @@
             },
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": true,
             "source": "DPS Development Standards for the R-60 zone",
-            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR60Zone.pdf"
+            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR60Zone.pdf",
+            "cornerLot": {
+              "rearWhereAbuttingLotFrontsSideStreetFt": 10,
+              "sideStreetWhereAbuttingLotFrontsFt": 25,
+              "sideStreetOtherwiseFt": 15
+            }
           },
           "estateZone": false,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.9.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.9.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.9.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.9.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "R-90": {
@@ -461,17 +523,23 @@
             },
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": true,
             "source": "DPS Development Standards for the R-90 zone",
-            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR90Zone.pdf"
+            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR90Zone.pdf",
+            "cornerLot": {
+              "rearWhereAbuttingLotFrontsSideStreetFt": 10,
+              "sideStreetWhereAbuttingLotFrontsFt": 30,
+              "sideStreetOtherwiseFt": 15
+            }
           },
           "estateZone": false,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.8.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.8.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.8.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.8.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "R-200": {
@@ -488,17 +556,23 @@
             "lengthSetbackIncrease": null,
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": true,
             "source": "DPS Development Standards for the R-200 zone",
-            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR200Zone.pdf"
+            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForR200Zone.pdf",
+            "cornerLot": {
+              "rearWhereAbuttingLotFrontsSideStreetFt": 12,
+              "sideStreetWhereAbuttingLotFrontsFt": 40,
+              "sideStreetOtherwiseFt": 15
+            }
           },
           "estateZone": false,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.7.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.7.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.7.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.7.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "RE-1": {
@@ -515,17 +589,23 @@
             "lengthSetbackIncrease": null,
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": true,
             "source": "DPS Development Standards for the RE-1 zone",
-            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe1Zone.pdf"
+            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe1Zone.pdf",
+            "cornerLot": {
+              "rearWhereAbuttingLotFrontsSideStreetFt": 12,
+              "sideStreetWhereAbuttingLotFrontsFt": 50,
+              "sideStreetOtherwiseFt": 20
+            }
           },
           "estateZone": true,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.6.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.6.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.6.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.6.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "RE-2": {
@@ -542,17 +622,23 @@
             "lengthSetbackIncrease": null,
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": true,
             "source": "DPS Development Standards for the RE-2 zone",
-            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe2Zone.pdf"
+            "sourceUrl": "https://assets.montgomerycountymd.gov/files/2026-04/DevelopmentStandardsForRe2Zone.pdf",
+            "cornerLot": {
+              "rearWhereAbuttingLotFrontsSideStreetFt": 12,
+              "sideStreetWhereAbuttingLotFrontsFt": 50,
+              "sideStreetOtherwiseFt": 20
+            }
           },
           "estateZone": true,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.4.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.4.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.4.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.4.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         },
         "RE-2C": {
@@ -569,23 +655,25 @@
             "lengthSetbackIncrease": null,
             "footprintCap": {
               "pctOfMainFootprint": 50,
-              "orSqFt": 600
+              "orSqFt": 600,
+              "appliesToAdu": false
             },
             "verified": false,
             "source": "DPS Development Standards for the RE-2C zone (not read; values assumed from a neighboring zone)",
-            "sourceUrl": null
+            "sourceUrl": null,
+            "cornerLot": null
           },
           "estateZone": true,
           "citations": {
             "lotSize": "MoCo Zoning Code § 59.4.4.5.B.1",
             "coverage": "MoCo Zoning Code § 59.4.4.5.B.2",
-            "setbacks": "MoCo Zoning Code § 59.4.4.5.B (accessory structure setbacks and height) / § 59.3.3.3.A.2 as amended by Ord. 20-36"
+            "setbacks": "MoCo Zoning Code § 59.4.4.5.B (accessory structure setbacks and height) / § 59.3.3.3.A.2.c.v as amended by Ord. 20-36"
           }
         }
       },
       "lotCoverage": {
         "ruleId": "COV-01",
-        "method": "Sum of building footprints divided by lot area. When the principal dwelling footprint is not supplied, PermitClear assumes a two-story home (footprint = finished area / 2) and a one-story ADU (footprint = ADU floor area).",
+        "method": "Sum of building footprints divided by lot area. When the principal dwelling footprint is not supplied, PermitClear assumes a two-story home (footprint = finished area / 2). The ADU footprint is its floor area divided by its number of stories.",
         "warningMarginPctPoints": 3
       },
       "setbacks": {
@@ -596,19 +684,23 @@
           "ruleId": "SB-02",
           "issue": "A garage that sits closer to the lot line than today's accessory-structure setbacks can still become an ADU if it was legally built before May 31, 2012, is not enlarged or raised, and gets no new windows on the wall nearest the neighboring lot. Otherwise it must meet current setbacks or obtain a variance from the Board of Appeals.",
           "typicalLegacySetbackFt": 3,
-          "citation": "MoCo Zoning Code § 59.3.3.3.A.2 (pre-2012 structure exception) / § 59.7.3.2 (variance)",
+          "citation": "MoCo Zoning Code § 59.3.3.3.C.2.b (pre-2012 structures) / § 59.7.3.2 (variance)",
           "variance": {
             "agency": "Board of Appeals",
-            "filingFeeUsd": 1600,
+            "filingFeeUsd": 440,
+            "signFeeUsd": 220,
+            "signRefundUsd": 110,
             "typicalTimelineWeeks": [
-              12,
-              20
-            ]
+              6,
+              12
+            ],
+            "timelineBasis": "The Board schedules the hearing at least 35 days after filing and has 30 days after the record closes to issue its written opinion. The upper end is a planning estimate.",
+            "citation": "Board of Appeals variance form and How to Apply page"
           },
           "preexistingException": {
             "builtBefore": "2012-05-31",
             "conditions": "Not increased in size or height; no new windows on the wall nearest an abutting property.",
-            "citation": "MoCo Zoning Code § 59.3.3.3.A.2 / DPS ADU guidelines (Oct 2026)"
+            "citation": "MoCo Zoning Code § 59.3.3.3.C.2.b (Ord. 20-36)"
           }
         },
         "minimumsNote": "Setbacks are minimums. Easements, slopes, trees, stormwater, the building code's fire separation and the design itself often push a building farther from the lot line."
@@ -631,7 +723,8 @@
           "high": 18000
         },
         "relatedWsscImpact": "Sprinklers often need a larger water service line and meter; WSSC decides what is required.",
-        "attachedRule": "An attached or basement ADU needs an NFPA 13D system only if the existing house is already sprinklered."
+        "attachedRule": "An attached or basement ADU needs an NFPA 13D system only if the existing house is already sprinklered.",
+        "garageNote": "A detached garage turned into an ADU is a detached ADU and needs the system. An ADU in an attached garage follows the attached rule."
       },
       "licensing": {
         "ruleId": "LIC-01",
@@ -649,7 +742,8 @@
             "filingUsd": 260,
             "signUsd": 230,
             "annualLicenseUsd": 125
-          }
+          },
+          "takomaParkFeeUsd": 490
         },
         "yardSignNotice": {
           "days": 30,
@@ -669,15 +763,16 @@
           ],
           "citation": "DPS ADU guidelines (Oct 2026) / Montgomery County Code Ch. 8",
           "feeSchedule": {
-            "label": "DPS residential fee schedule, FY2026 (July 1, 2025 – June 30, 2026)",
-            "url": "https://www.montgomerycountymd.gov/DPS/Resources/Files/Fees/BCRESFees.pdf",
-            "newPerSqFt": 0.767865,
-            "newFilingMinUsd": 757.05,
-            "additionPerSqFt": 0.767865,
-            "alterationPerSqFt": 0.681345,
-            "addAlterFilingMinUsd": 286.6,
+            "label": "DPS residential fee schedule, FY2027 (July 1, 2026 – June 30, 2027)",
+            "url": "https://www.montgomerycountymd.gov/department-permitting-services/fees/residential-building-fees",
+            "newPerSqFt": 0.88305,
+            "newFilingMinUsd": 870.61,
+            "additionPerSqFt": 0.88305,
+            "alterationPerSqFt": 0.783545,
+            "addAlterFilingMinUsd": 329.59,
             "filingPctOfPermit": 50,
-            "note": "Building permit only. Electrical, mechanical, fire protection, right-of-way and drainage permits, the Use and Occupancy certificate for a detached ADU, and WSSC plumbing permits are charged separately."
+            "note": "Building permit only. Electrical, mechanical, fire protection, right-of-way and drainage permits, the Use and Occupancy certificate for a detached ADU, and WSSC plumbing permits are charged separately.",
+            "newOver5000PerSqFt": 0.3731
           }
         },
         "preliminaryInspection": {
@@ -699,18 +794,18 @@
           "radiusMiles": 1,
           "qualifyingStations": "Any Metrorail, Purple Line or MARC Rail station",
           "result": "No additional on-site parking space required",
-          "citation": "MoCo Zoning Code § 59.3.3.3.A.2 / § 59.6.2.4.B (Ord. 20-36); DPS ADU guidelines"
+          "citation": "MoCo Zoning Code § 59.3.3.3.A.2.c.ii (Ord. 20-36)"
         },
         "garageConversionReplacement": {
           "ruleId": "PARK-02",
-          "issue": "A converted garage loses its parking space. Outside the 0.5-mile transit area, the space the ADU requires must be provided elsewhere on the lot.",
+          "issue": "A converted garage loses its parking. Outside the 1-mile transit area the ADU still needs one on-site space, plus any space the house itself is required to keep.",
           "estimatedCostUsd": {
             "low": 4500,
             "high": 12000
           }
         },
-        "waiver": "A parking waiver may be sought from the Office of Zoning and Administrative Hearings (OZAH).",
-        "newDrivewayNote": "DHCA's requirements sheet (rev. 09/04/2025) says that if a new driveway must be built for the ADU, two on-site spaces totaling at least 480 sq ft are required."
+        "waiver": "A Hearing Examiner may waive the space if there is adequate on-street parking, or if the size or shape of the lot precludes another space (§ 29-26(b)). The form is one page and there is no fee (Planning Board staff report, May 2026).",
+        "noExistingParkingNote": "If the house has no on-site parking today, only the ADU's one space is needed. Ordinance 20-36 removed the old rule that a new driveway needs two spaces; DHCA's sheet (rev. 09/04/2025) still prints it."
       },
       "wellSeptic": {
         "ruleId": "WELL-SEPTIC-01",
@@ -720,9 +815,9 @@
           "RE-2C"
         ],
         "status": "WARNING",
-        "label": "Estate zone typically relies on private well & septic; DPS Well and Septic Section must verify reserve field capacity before building permit approval.",
+        "label": "Estate-zone lots often use private wells and septic. If yours does, a detached ADU needs its own septic system and reserve area, approved by DPS Well & Septic before the building permit.",
         "agency": "DPS",
-        "citation": "Montgomery County Code Ch. 27A (Individual Water Supply and Sewage Disposal Facilities) / COMAR 26.04.02",
+        "citation": "COMCOR 27A.00.01.03(7) / DPS ADU guidelines (Oct 2026), Well and Septic",
         "estimatedCostUsd": {
           "low": 2500,
           "high": 8000
@@ -731,22 +826,23 @@
           "low": 15000,
           "high": 40000
         },
-        "costNote": "Percolation testing and septic design typically $2,500–$8,000; enlarging or replacing a drainfield for a second unit can cost $15,000–$40,000. Planning estimates, not quotes."
+        "costNote": "Water-table and percolation testing plus a septic design is typically $2,500–$8,000; a new septic system can cost $15,000–$40,000. Planning estimates, not quotes.",
+        "labelAttached": "Estate-zone lots often use private wells and septic. If yours does, DPS Well & Septic must confirm the system can take the added unit before the building permit."
       },
       "utilities": {
         "ruleId": "UTIL-01",
         "agency": "WSSC",
         "detachedServiceReview": "Detached ADUs need a WSSC plumbing and service connection review; WSSC determines whether a System Development Charge applies and whether the existing service line is adequate.",
         "estimatedCostUsd": {
-          "low": 2000,
+          "low": 2500,
           "high": 9500
         },
-        "citation": "WSSC Water Plumbing & Fuel Gas Code § 301 / WSSC System Development Charge schedule"
+        "citation": "DPS ADU guidelines (Oct 2026), fire protection and water / WSSC Water permits"
       },
       "municipalCarveOuts": {
         "ruleId": "JUR-01",
         "UNINCORPORATED": {
-          "label": "Bethesda / Silver Spring (Unincorporated MoCo)",
+          "label": "Montgomery County outside the cities below",
           "zoningAuthority": "Montgomery County (Montgomery Planning / DPS)",
           "permitAuthority": "Montgomery County DPS",
           "rentalLicensing": "Montgomery County DHCA",
@@ -774,14 +870,24 @@
           "label": "City of Takoma Park",
           "zoningAuthority": "Montgomery County zoning applies (Takoma Park is inside the Regional District)",
           "permitAuthority": "Montgomery County DPS for building permits, plus City of Takoma Park tree and right-of-way permits",
-          "rentalLicensing": "City of Takoma Park rental housing license (replaces DHCA licensing)",
+          "rentalLicensing": "City of Takoma Park rental housing license, in addition to the DHCA ADU application",
           "carveOut": "PARTIAL",
           "citation": "City of Takoma Park Code Ch. 6.16 (Rental Housing Licensing) / Ch. 12.12 (Tree Permits)",
-          "note": "County zoning standards apply, but the city runs its own rental licensing and tree permitting. File with the city before DPS."
+          "note": "County zoning, DPS permits and the DHCA ADU application apply. The city issues the rental license, so DHCA charges $490 instead of $615. City tree permits may also be needed."
+        },
+        "otherTowns": {
+          "names": [
+            "Barnesville",
+            "Brookeville",
+            "Laytonsville",
+            "Poolesville",
+            "Washington Grove"
+          ],
+          "note": "Barnesville, Brookeville, Laytonsville, Poolesville and Washington Grove also run their own zoning. If you live in one of them, ask the town first: this county check does not apply."
         }
       },
       "confidenceModel": {
-        "description": "How complete and checkable the inputs and the compiled rules are, not the odds of approval. Documents do not count: the zoning check never reads them. A screen cannot see easements, slopes, trees, utilities or covenants, so it tops out below certainty.",
+        "description": "How complete your inputs and our rules are, not the odds of approval.",
         "base": 60,
         "min": 52,
         "max": 88,
@@ -834,7 +940,7 @@
             "id": "MUNICIPAL_CARVE_OUT",
             "score": 97,
             "when": "Municipality is City of Rockville or City of Gaithersburg",
-            "reason": "Statutory municipal carve-out verified in MoCo Code § 59.3.3.3.A"
+            "reason": "The city runs its own zoning, outside the county's zoning authority (the Maryland-Washington Regional District)"
           },
           {
             "id": "OWNERSHIP_CAP",
@@ -848,7 +954,7 @@
         "ruleId": "OWN-01",
         "required": true,
         "removedBy": "Bill 41-26, once it takes effect",
-        "citation": "MoCo Zoning Code § 59.3.3.3.A.2 / Montgomery County Code Ch. 29 (Bill 41-26 pending effective date)"
+        "citation": "Montgomery County Code Ch. 29 (ADU rental licensing) / DHCA ADU requirements sheet; Bill 41-26 removes it once in effect"
       },
       "ownershipCap": {
         "ruleId": "OWN-02",
@@ -897,14 +1003,14 @@
       "useStandards": {
         "oneAduPerLot": "Only one ADU is allowed per lot.",
         "noShortTermRental": "An ADU may not be on a lot where a short-term residential rental exists or is licensed.",
-        "occupancy": "No more than two adults may live in the ADU (DHCA requirements sheet).",
-        "detachedHouseOnly": "Only on a lot with a single-family detached house: not townhouses, condominiums or duplexes.",
+        "occupancy": "No more than two adults may live in the ADU.",
+        "detachedHouseOnly": "Only on a lot with a single-family detached house.",
         "entrance": "A separate entrance must be on the side or rear of the house, unless it is a shared front door or a front entrance that existed before May 20, 2013.",
         "basementCeiling": "A basement ADU needs a finished ceiling at least 6 ft 8 in high (beams and ducts may drop to 6 ft 4 in).",
-        "citation": "DPS ADU guidelines (Oct 2026) / DHCA ADU requirements sheet (rev. 09/04/2025)"
+        "citation": "MoCo Zoning Code § 59.3.3.3.A.2 and B.2.b (Ord. 20-36) / DHCA ADU requirements sheet (ceiling height)"
       },
       "projectBudget": {
-        "note": "Planning ranges to budget against, not quotes. Construction is the largest cost by far; get at least two contractor bids once you have drawings.",
+        "note": "Planning ranges, not quotes.",
         "lines": [
           {
             "id": "SURVEY",
@@ -952,45 +1058,43 @@
             "id": "CONSTRUCTION_DETACHED",
             "label": "Construction",
             "perSqFt": [
-              260,
-              385
+              250,
+              450
             ],
             "appliesTo": [
               "DETACHED"
             ],
-            "basis": "Local builder guides, 2026 (detached ADUs in Montgomery County)"
+            "basis": "Iron Gate, a local builder (2026): about $250 to $450 or more per sq ft"
           },
           {
             "id": "CONSTRUCTION_ATTACHED",
             "label": "Construction (basement or attached unit)",
-            "low": 80000,
+            "low": 75000,
             "high": 150000,
             "appliesTo": [
               "ATTACHED"
             ],
-            "basis": "Montgomery County ADU guide, The List Realty (2026)"
+            "basis": "Accessory Dwelling Units in Montgomery County, presentation by Eric Saul (2026). An addition costs more: about $200 to $375 per sq ft (Iron Gate, 2026)"
           },
           {
             "id": "CONSTRUCTION_GARAGE",
             "label": "Construction (garage conversion)",
-            "perSqFt": [
-              150,
-              300
-            ],
+            "low": 100000,
+            "high": 200000,
             "appliesTo": [
               "GARAGE_CONVERSION"
             ],
-            "basis": "National average for ADUs, Angi (2025)"
+            "basis": "Iron Gate, a local builder (2026): about $100,000 to $200,000 or more"
           },
           {
             "id": "UTILITY",
             "label": "WSSC charges and service connection",
-            "low": 2000,
+            "low": 2500,
             "high": 9500,
             "appliesTo": [
               "DETACHED"
             ],
-            "basis": "PermitClear planning estimate; WSSC sets the actual charge"
+            "basis": "WSSC publishes a $2,137 System Development Charge for a one-bath apartment unit, plus permits from $320. The top of the range allows for a new service line (planning estimate)"
           }
         ],
         "sources": [
@@ -1003,12 +1107,8 @@
             "url": "https://www.irongateusa.com/blog/can-you-build-adu-montgomery-county-md"
           },
           {
-            "label": "Accessory Dwelling Units in Montgomery County: 2026 rules, costs and use cases (The List Realty)",
-            "url": "https://thelistrealty.com/blog/accessory-dwelling-units-in-montgomery-county-2026-rules-costs-and-use-cases"
-          },
-          {
-            "label": "How much do ADUs cost? (Angi)",
-            "url": "https://angi.com/articles/how-much-do-adu-costs.htm"
+            "label": "WSSC Water: permit fees and System Development Charges (from July 1, 2026)",
+            "url": "https://www.wsscwater.com/work-us/permit-services/permit-services-fees-charges"
           }
         ]
       },
@@ -1043,6 +1143,15 @@
           8
         ],
         "licenseBasis": "DHCA final inspection, then 30 days after the Director's final report"
+      },
+      "drainage": {
+        "detachedAdu": "A drainage plan is required for a detached ADU of any size.",
+        "addition": "An addition needs one if it adds more than 400 sq ft of footprint on a lot under 15,000 sq ft.",
+        "citation": "Montgomery County Code § 8-29B / DPS ADU guidelines (Oct 2026)"
+      },
+      "infillCoverage": {
+        "note": "If the lot was platted before 1978, is under 25,000 sq ft, and the addition is larger than 50% of the existing floor area, a lower infill coverage cap applies: 30% on lots up to 6,000 sq ft, falling to 20% at 16,000 sq ft.",
+        "citation": "DPS Development Standards sheets, infill development"
       }
     }
   }

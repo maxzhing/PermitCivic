@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ma",
+  "name": "Massachusetts",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "M.G.L. c. 40A, §§ 1A and 3; 760 CMR 71.00",
+    "inForce": "2025-02-02",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state's ADU regulation and the statute."
+  },
+  "sources": [
+    {
+      "label": "760 CMR 71.00, the ADU regulation",
+      "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+    },
+    {
+      "label": "M.G.L. c. 40A, § 3",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "town",
+        "label": "A district that allows single-family homes",
+        "covered": "YES",
+        "note": "By right or by special permit both count."
+      },
+      {
+        "id": "boston",
+        "label": "Boston",
+        "covered": "NO",
+        "note": "Boston zones under its own law, not Chapter 40A. Check the city's ADU program."
+      },
+      {
+        "id": "other",
+        "label": "A district without single-family homes",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "M.G.L. c. 40A, § 3"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU by right",
+      "says": "One ADU per lot without a special permit. A second one needs a special permit.",
+      "citation": "M.G.L. c. 40A, § 3",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Protected up to half the floor area of the house or 900 sq ft, whichever is smaller.",
+      "citation": "760 CMR 71.00",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 900,
+        "pctOfHouse": 50,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "M.G.L. c. 40A, § 3"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "None may be required within half a mile of a commuter rail, subway, ferry or bus station.",
+      "citation": "M.G.L. c. 40A, § 3",
+      "when": {
+        "nearTransit": true
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "At most one extra space.",
+      "citation": "M.G.L. c. 40A, § 3",
+      "when": {
+        "nearTransit": false
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Setbacks, height and coverage",
+      "says": "No stricter than the most generous of the town's rules for the house, for a single-family home or for an accessory building.",
+      "citation": "760 CMR 71.00"
+    },
+    {
+      "id": "LOT-01",
+      "rule": "Lot size",
+      "says": "No minimum lot size for the unit.",
+      "citation": "760 CMR 71.00"
+    },
+    {
+      "id": "STR-01",
+      "rule": "Short stays",
+      "says": "The town may restrict or ban short-term rentals.",
+      "citation": "M.G.L. c. 40A, § 3",
+      "status": "WARNING"
+    },
+    {
+      "id": "HIST-01",
+      "rule": "Historic districts",
+      "says": "Historic district review still applies.",
+      "citation": "760 CMR 71.00",
+      "when": {
+        "historic": true
+      },
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The town may review the site plan, but may not require a special permit for the first ADU. Ask how long site plan review takes.",
+  "questions": [
+    "Has the town's ADU bylaw been approved by the Attorney General?",
+    "Does site plan review apply?"
+  ],
+  "cities": [
+    "Worcester",
+    "Springfield, Massachusetts",
+    "Cambridge",
+    "Lowell",
+    "Brockton",
+    "Quincy",
+    "Lynn",
+    "New Bedford",
+    "Newton",
+    "Somerville",
+    "Framingham",
+    "Plymouth"
+  ],
+  "unverified": [
+    "The February 2, 2025 start date was not in the text read."
+  ],
+  "presets": [
+    {
+      "label": "850 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 850,
+        "houseSqFt": 1900,
+        "lotSqFt": 9000,
+        "place": "town"
+      }
+    },
+    {
+      "label": "Basement unit near a station",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 800,
+        "houseSqFt": 2000,
+        "lotSqFt": 5000,
+        "place": "town",
+        "nearTransit": true
+      }
+    },
+    {
+      "label": "Large attached suite",
+      "inputs": {
+        "kind": "ADDITION",
+        "aduSqFt": 1100,
+        "houseSqFt": 2600,
+        "lotSqFt": 15000,
+        "place": "town"
+      }
+    }
+  ]
+}

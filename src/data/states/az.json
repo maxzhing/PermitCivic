@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "az",
+  "name": "Arizona",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "A.R.S. § 9-461.18 (cities) and § 11-810.01 (counties)",
+    "inForce": "2025-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "A.R.S. § 9-461.18: cities",
+      "url": "https://www.azleg.gov/ars/9/00461-18.htm"
+    },
+    {
+      "label": "A.R.S. § 11-810.01: counties",
+      "url": "https://www.azleg.gov/ars/11/00810-01.htm"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city of more than 75,000 people",
+        "covered": "YES"
+      },
+      {
+        "id": "county",
+        "label": "Outside any city",
+        "covered": "YES",
+        "note": "The county law applies."
+      },
+      {
+        "id": "small",
+        "label": "In a smaller city or town",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      },
+      {
+        "id": "base",
+        "label": "On tribal land, or by a military base or busy airport",
+        "covered": "NO",
+        "note": "The law leaves out tribal land and high-noise areas around airports."
+      }
+    ],
+    "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "Two ADUs per lot",
+      "says": "One attached and one detached unit must be allowed on a lot with a single-family home.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01",
+      "when": {
+        "lotUnderSqFt": 43560
+      },
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 2
+      }
+    },
+    {
+      "id": "UNITS-01",
+      "rule": "Three ADUs on an acre",
+      "says": "On a lot of one acre or more a second detached unit must be allowed if one ADU on the lot is kept affordable by deed or agreement.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01",
+      "when": {
+        "lotAtLeastSqFt": 43560
+      },
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 3
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Protected up to 75% of the house or 1,000 sq ft, whichever is less.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01",
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 75,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "At most 5 ft may be required.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ]
+      },
+      "test": {
+        "type": "MIN_SETBACK",
+        "ft": 5
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Height, coverage and lot size",
+      "says": "No stricter than for the house.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01"
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space and no fee in its place.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01"
+    },
+    {
+      "id": "DESIGN-01",
+      "rule": "Matching the house",
+      "says": "The unit does not have to match the house.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01"
+    },
+    {
+      "id": "FIRE-01",
+      "rule": "Sprinklers",
+      "says": "The city or county may not require fire sprinklers in the unit.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "The law does not say. Ask the city.",
+      "citation": "A.R.S. § 9-461.18; A.R.S. § 11-810.01",
+      "status": "ASK"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has the city adopted its ADU rules? If it missed the deadline, ADUs are allowed without limits."
+  ],
+  "cities": [
+    "Phoenix",
+    "Tucson",
+    "Mesa",
+    "Chandler",
+    "Gilbert",
+    "Glendale",
+    "Scottsdale",
+    "Peoria",
+    "Tempe",
+    "Surprise",
+    "Goodyear",
+    "Buckeye",
+    "Flagstaff"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "750 sq ft casita",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 750,
+        "houseSqFt": 1900,
+        "lotSqFt": 7000,
+        "place": "city",
+        "setbackFt": 5
+      }
+    },
+    {
+      "label": "Attached unit, 1,200 sq ft",
+      "inputs": {
+        "kind": "ADDITION",
+        "aduSqFt": 1200,
+        "houseSqFt": 2400,
+        "lotSqFt": 8000,
+        "place": "city",
+        "setbackFt": 7
+      }
+    },
+    {
+      "label": "Third ADU on two acres",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 900,
+        "houseSqFt": 2500,
+        "lotSqFt": 87120,
+        "place": "county",
+        "setbackFt": 20,
+        "adusAlready": 2
+      }
+    }
+  ]
+}

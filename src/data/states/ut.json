@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ut",
+  "name": "Utah",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Utah Code § 10-21-303 (inside) and § 10-21-304 (detached)",
+    "inForce": "2025-11-06",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state code online."
+  },
+  "sources": [
+    {
+      "label": "§ 10-21-303: units inside the house",
+      "url": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html"
+    },
+    {
+      "label": "§ 10-21-304: detached units, from October 1, 2026",
+      "url": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "A mostly residential zone in a city or town",
+        "covered": "YES",
+        "note": "The city may leave out up to 25% of its residential area, or 67% in a university town. Ask if your lot is in it."
+      },
+      {
+        "id": "county",
+        "label": "Outside city limits",
+        "covered": "ASK",
+        "note": "Counties have their own section, which this file does not cover."
+      },
+      {
+        "id": "other",
+        "label": "A zone that is not mostly residential",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "Utah Code § 10-21-303"
+  },
+  "kinds": [
+    "INSIDE",
+    "DETACHED",
+    "ADDITION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One unit inside the house",
+      "says": "A permitted use in a detached house, within its existing footprint.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      },
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "Protected only if an owner lives in the house.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      },
+      "test": {
+        "type": "OWNER_HOME"
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Size, lot and frontage",
+      "says": "The city may not limit the unit's size, or the lot size or frontage it needs, beyond the lot rule below.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      }
+    },
+    {
+      "id": "LOT-01",
+      "rule": "Small lots",
+      "says": "The city may refuse a unit on a lot of 6,000 sq ft or less.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      },
+      "test": {
+        "type": "MIN_LOT",
+        "sqFt": 6001
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "At most one extra space.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "RENT-01",
+      "rule": "Rental length",
+      "says": "Rentals must run at least 30 days.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ]
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "SEPTIC-01",
+      "rule": "Septic",
+      "says": "The city may refuse if the septic system is failing.",
+      "citation": "Utah Code § 10-21-303",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/10-21-S303.html",
+      "when": {
+        "kinds": [
+          "INSIDE"
+        ],
+        "septic": true
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "CITY-01",
+      "rule": "Is the city covered",
+      "says": "The detached rule binds only specified municipalities. Ask if yours is one.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ]
+      },
+      "status": "ASK"
+    },
+    {
+      "id": "LOT-02",
+      "rule": "Lot size for a detached unit",
+      "says": "Protected on lots of 11,000 sq ft or more.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ]
+      },
+      "test": {
+        "type": "MIN_LOT",
+        "sqFt": 11000
+      }
+    },
+    {
+      "id": "SIZE-02",
+      "rule": "Detached unit size",
+      "says": "The city may ask that the unit be no larger than the house.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ]
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "pctOfHouse": 100
+      }
+    },
+    {
+      "id": "PARK-02",
+      "rule": "Parking for a detached unit",
+      "says": "At most two spaces.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ],
+        "unitAtLeastSqFt": 650
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "PARK-02",
+      "rule": "Parking for a detached unit",
+      "says": "At most one space.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ],
+        "unitUnderSqFt": 650
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "OWNER-02",
+      "rule": "Owner living there",
+      "says": "The city may require it. It may also bar rentals under 90 days.",
+      "citation": "Utah Code § 10-21-304",
+      "sourceUrl": "https://le.utah.gov/xcode/Title10/Chapter21/C10-21-S304_2026050620261001.html",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ]
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "OTHER-01",
+      "rule": "Attached additions and garages",
+      "says": "Neither section covers a unit outside the house's existing footprint that is not detached.",
+      "citation": "Utah Code § 10-21-303; Utah Code § 10-21-304",
+      "when": {
+        "kinds": [
+          "ADDITION"
+        ]
+      },
+      "status": "CITY"
+    }
+  ],
+  "timeline": "The city may not require a conditional use permit for a covered detached unit. Ask how long the permit takes.",
+  "questions": [
+    "Is my lot in the part of the city where internal ADUs are barred?",
+    "Is the city a specified municipality under § 10-21-304?"
+  ],
+  "cities": [
+    "Salt Lake City",
+    "West Valley City",
+    "Provo",
+    "West Jordan",
+    "Orem",
+    "Sandy",
+    "Ogden",
+    "St. George",
+    "Layton",
+    "South Jordan",
+    "Lehi",
+    "Millcreek",
+    "Logan"
+  ],
+  "unverified": [
+    "Which cities are specified municipalities was not compiled."
+  ],
+  "presets": [
+    {
+      "label": "Basement apartment, owner upstairs",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 1100,
+        "houseSqFt": 2600,
+        "lotSqFt": 8000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Detached cottage on a large lot",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 2200,
+        "lotSqFt": 12000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement unit on a 5,000 sq ft lot",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 900,
+        "houseSqFt": 2000,
+        "lotSqFt": 5000,
+        "place": "city"
+      }
+    }
+  ]
+}

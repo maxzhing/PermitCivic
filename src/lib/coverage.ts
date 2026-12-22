@@ -18,6 +18,8 @@ export interface CoverageInput {
   aduType: AduType;
   aduSqFt: number;
   primarySqFt: number;
+  /** The house's real footprint, when it is known. Without it, half the floor area is used. */
+  houseFootprintSqFt?: number;
   lotSqFt: number;
   maxCoveragePct: number;
   warningMarginPctPoints: number;
@@ -38,7 +40,7 @@ export function aduAddsFootprint(aduType: AduType): boolean {
 }
 
 export function estimateCoverage(c: CoverageInput): CoverageEstimate {
-  const houseFootprintSqFt = Math.max(c.primarySqFt, 0) / 2;
+  const houseFootprintSqFt = c.houseFootprintSqFt && c.houseFootprintSqFt > 0 ? c.houseFootprintSqFt : Math.max(c.primarySqFt, 0) / 2;
   const aduFootprintSqFt = aduAddsFootprint(c.aduType) ? Math.max(c.aduSqFt, 0) : 0;
   const footprintSqFt = houseFootprintSqFt + aduFootprintSqFt;
   // A zero or negative lot cannot hold anything; treat it as fully exceeded rather than divide by 0.

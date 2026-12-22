@@ -2,12 +2,24 @@
 
 An open-source zoning compiler: municipal accessory dwelling unit (ADU) rules, compiled from the ordinance into schema-validated, version-stamped JSON, and a deterministic engine that audits a project against them with a citation on every line.
 
-Two jurisdictions are live:
+**10 local codes** get a full lot check (size, setbacks, height, coverage, parking, owner occupancy, permits):
 
-- **Montgomery County, Maryland** (benchmark), after the October 5, 2026 overhaul (**Ordinance 20-36 / ZTA 26-06** and Bill 41-26): `src/data/rulesets/md-montgomery-county.json`.
-- **Washington, D.C.**, from the Zoning Regulations of 2016 (11 DCMR, Subtitles A, C, D, E, U and Y), checked against the official compilation exported October 1, 2025: `src/data/rulesets/dc-washington.json`.
+- Washington, D.C.: 11 DCMR, Zoning Regulations of 2016, as amended through Z.C. Order 25-12
+- Montgomery County, Maryland: Ordinance 20-36 / ZTA 26-06 + Bill 41-26
+- Howard County, MD: Howard County Zoning Regulations, as amended by Council Bill 3-2026
+- Fairfax County, VA: Fairfax County Zoning Ordinance § 4102.7.B, Accessory Living Units, as amended November 17, 2026
+- Arlington County, VA: Arlington County Zoning Ordinance (ACZO), edition in effect June 13, 2026, § 12.9.2
+- Falls Church, VA: Falls Church City Code § 48-1222 and following, accessory dwellings, approved April 14, 2025
+- Frederick County, MD: Frederick County Code § 1-19-8.212 and § 1-19-8.321, accessory dwelling units
+- Carroll County, MD: Carroll County Ordinance 2026-11, County Code § 158.177
+- Anne Arundel County, MD: Anne Arundel County Code § 18-10-125, accessory dwelling units
+- Rockville, MD: City of Rockville Zoning Ordinance, in effect August 1, 2026, § 25.6.3.6
 
-A jurisdiction switcher sits at the top of the workbench, and **View Schema Spec to Add a City** opens the schema, a valid template and an in-browser validator. See [Multi-jurisdiction rulesets](#multi-jurisdiction-rulesets).
+**20 states** get a check of what state law stops a city from refusing (`src/data/states/`): Arizona, Arkansas, California, Colorado, Hawaii, Idaho, Iowa, Maine, Maryland, Massachusetts, Montana, Nevada, North Carolina, Oregon, Rhode Island, Utah, Vermont, Virginia, Washington, West Virginia.
+
+State checks do not hold a city's own numbers, and the page says so. A state with no readable law text is left out rather than guessed.
+
+Type a place or city into the picker above the workbench, or use the coverage map. **Add a place** opens the schema, a valid template and an in-browser validator. See [Multi-jurisdiction rulesets](#multi-jurisdiction-rulesets) and [State ADU laws](#state-adu-laws).
 
 A homeowner describes a project (jurisdiction, zone, structure type, floor area). PermitClear runs it through a deterministic, version-stamped JSON ruleset and returns:
 
@@ -17,7 +29,7 @@ A homeowner describes a project (jurisdiction, zone, structure type, floor area)
 - an agency-by-agency checklist (DHCA, DPS, WSSC, Municipality) in filing order
 - up to four specific questions to ask the inspector
 - a confidence score with the reason it landed there (see [Confidence model](#confidence-model))
-- the permit and license fees (DHCA $615; the DPS building permit computed from the FY2026 fee schedule) and code-mandated hardware (NFPA 13D sprinklers)
+- the permit and license fees (DHCA $615; the DPS building permit computed from the FY2027 fee schedule) and code-mandated hardware (NFPA 13D sprinklers)
 - a whole-project planning budget: design and engineering, sitework and utilities, construction (the largest cost by far), sprinklers and fees, each with its basis and source
 - a list of what the screen cannot check (easements, slopes, trees, stormwater, historic and HOA rules, building code, real construction cost)
 - a shareable link that reopens the same project (see [Shareable links](#shareable-links))
@@ -38,7 +50,7 @@ Why not let the model answer directly? The county code is online, but the rules 
 
 **Who it is for.** A homeowner deciding whether an ADU is worth paying an architect to design. It is a first screen: "Likely allowed" means the numbers entered meet the zoning standards, not that a permit will be issued. Every lot is different, and a surveyor, a designer and the agencies make the real call.
 
-## Legislative status (dataset v2026.12.11-r8, reviewed 2026-12-11)
+## Legislative status (dataset v2026.12.22-r10, reviewed 2026-12-22)
 
 | Measure | Status | What the engine applies |
 | --- | --- | --- |
@@ -88,15 +100,15 @@ All seven Montgomery County residential detached zones where ADUs are most often
 
 | Zone | Min lot (sq ft) | Max coverage | ADU setbacks (side / rear) | ADU height | Notes |
 | --- | ---: | ---: | --- | ---: | --- |
-| R-40 | 4,000 | 35% | 5 / 5 ft | 20 ft | |
-| R-60 | 6,000 | 35% | 5 / 5 ft | 20 ft | |
-| R-90 | 9,000 | 30% | 5 / 5 ft | 20 ft | |
-| R-200 | 20,000 | 25% | 12 / 7 ft | 20 ft | |
-| RE-1 | 40,000 | 15% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
-| RE-2 | 87,120 | 10% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
-| RE-2C | 87,120 | 10% | 17 / 35 ft | 25 ft | Estate zone: `WELL-SEPTIC-01` |
+| R-40 | 6,000 | 35% | 5 / 5 ft | 20 ft |  Not read from a DPS sheet |
+| R-60 | 6,000 | 35% | 5 / 5 ft | 20 ft |  |
+| R-90 | 9,000 | 30% | 5 / 5 ft | 20 ft |  |
+| R-200 | 20,000 | 25% | 12 / 7 ft | 35 ft |  |
+| RE-1 | 40,000 | 15% | 15 / 10 ft | 50 ft | Estate zone: `WELL-SEPTIC-01` |
+| RE-2 | 87,120 | 25% | 15 / 10 ft | 50 ft | Estate zone: `WELL-SEPTIC-01` |
+| RE-2C | 87,120 | 25% | 15 / 10 ft | 50 ft | Estate zone: `WELL-SEPTIC-01` Not read from a DPS sheet |
 
-R-40 and the RE values are maintainer-supplied dataset values (recorded in `verification.notes`); confirm them against the current Zoning Ordinance before filing.
+R-40 and RE-2C are assumed from R-60 and RE-2 because their sheets could not be read; confirm them before filing.
 
 **`WELL-SEPTIC-01` (WARNING, RE-1 / RE-2 / RE-2C).** Estate zones typically rely on a private well and septic system. The DPS Well and Septic Section must verify reserve drain field capacity before the building permit is approved. The engine adds the warning, a cost trap (percolation testing and possible drain field expansion), a checklist step and an inspector question.
 
@@ -143,7 +155,7 @@ Computed by `buildSoftCosts()` and `buildProjectBudget()` in the engine and retu
 | Line | Unincorporated MoCo | Notes |
 | --- | --- | --- |
 | DHCA | **$615** ($260 filing + $230 sign + $125 annual license) | Waived with the affordability commitment once Bill 41-26 takes effect |
-| DPS building permit | Computed from the FY2026 fee schedule (about $0.77 per sq ft for new construction, with a minimum filing fee) | Other DPS permits (electrical, mechanical, drainage, right-of-way) and WSSC plumbing permits are listed without amounts |
+| DPS building permit | Computed from the FY2027 fee schedule (about $0.88 per sq ft for new construction, with a minimum filing fee) | Other DPS permits (electrical, mechanical, drainage, right-of-way) and WSSC plumbing permits are listed without amounts |
 | Hardware | **$8,000–$18,000** NFPA 13D sprinklers | Detached ADU always; attached ADU only when the house is sprinklered |
 | Design and engineering, sitework and utilities, construction | Planning ranges by ADU type | Construction is marked as the largest cost. Ranges come from cited secondary sources and are listed as unverified |
 
@@ -176,6 +188,7 @@ Then replace every placeholder from the ordinance, cite each rule, and list anyt
 | `questions` | Questions for the zoning office, with the same conditions |
 | `confidenceModel` | Points for each confidence adjustment; the engine's defaults apply when omitted |
 | `softCosts` | A labeled estimate of design-revision fees avoided |
+| `occupancy`, `houseForms`, `askAgency`, `sources` | Owner rule details; which houses may have a unit; rules the file does not hold, shown as questions; named links |
 | `licensingAndSequence.steps[].agencyShort`, `.document` | Checklist badge and what to bring |
 
 The confidence score works as in Montgomery County: it measures how complete and verifiable the inputs and the compiled rules are, not the odds of approval. For the generic engine it starts at 60 and adds or subtracts for lot and house size, unit size, lot width, rules read in the primary text, unverified filing-step values and an uncompiled building code; a statutory bar that cannot be waived sets it to 96.
@@ -206,16 +219,18 @@ Both engines return an `audit` block that the print sheet renders.
 
 ### Washington, D.C. notes
 
-The D.C. ruleset was read from the official Zoning Regulations of 2016 text. Points that differ from commonly repeated summaries:
+Read from the Zoning Regulations of 2016 as amended by the final rule in case 25-12 (July 10, 2026). Open points, also shown in the report:
 
-- The 2016 regulations were renumbered in 2023: development standards are in Subtitle D §§ 202, 203, 207, 208 and 210, and accessory apartments in Subtitle U § 253. Older guides cite D-302/304/306.
-- Lot occupancy is 40% in R-1B, R-2 and R-3. The 60% figure applies only to R-3 row houses and to RF-1.
-- Required rear yards are 25 ft in R-1 zones and 20 ft in R-2, R-3 and RF-1.
-- The 450 sq ft figure is the accessory **building** footprint allowance in D § 5003.1 (the greater of 30% of the required rear yard or 450 sq ft), not a floor-area minimum. An apartment inside the house is capped at 35% of the house's gross floor area (U § 253.7(b)), and the house must be at least 2,000 sq ft (R-1) or 1,200 sq ft (R-2, R-3).
-- Accessory buildings are limited to 22 ft and 2 stories (D § 5002.1).
-- Accessory apartments are not allowed in RF zones (E § 201). RF-1 allows a second principal unit (a flat) instead, and a unit in an accessory building only by special exception unless the building existed on January 1, 2013.
-- Owner occupancy (U § 253.5) cannot be waived.
-- The Board of Zoning Adjustment special exception fee is $325. The regulations set no DOB or DLCP fees or processing times, so the sheet says "set by the agency". Four entries are listed under `verification.unverified`: the certificate-of-occupancy step, the licensing agency's name after the 2022 reorganisation, the agency fees and processing times, and the absence of an ADU-specific sprinkler rule.
+- DOB and DLCP fees and review times are not in the zoning regulations and are not listed here.
+- Sprinkler rules come from the D.C. Construction Codes (12 DCMR), which this file does not cover.
+
+## State ADU laws
+
+`src/lib/engine/stateLaw.ts` compares a project with one file per state (`src/types/stateLaw.ts`, checked by `src/lib/stateLaws.ts` at build time). Verdicts: `PROTECTED BY STATE LAW`, `YOUR CITY DECIDES`, `NOT COVERED`, `NOT IN EFFECT YET`, `INSUFFICIENT INFO`. Every line has a citation and a link, and each file lists what was not read. Files are served at `/data/states/<state>.json`.
+
+```json
+{ "stateId": "mt", "stateInputs": { "place": "city", "kind": "DETACHED", "aduSqFt": 800, "houseSqFt": 1600, "lotSqFt": 7500 } }
+```
 
 ## Variance rulings archive
 
@@ -244,7 +259,8 @@ scripts/
   ingest_ocr_rulings.py        OCR text -> validated precedents JSON (see README_OCR.md)
   new-jurisdiction.mjs         Scaffold and register a new jurisdiction
 src/
-  data/rulesets/               index.ts (registry), md-montgomery-county.json, dc-washington.json
+  data/rulesets/               index.ts (registry) and one JSON file per local code
+  data/states/                 index.ts and one JSON file per state law
   data/ruleset-template.json   Starting file for npm run new-jurisdiction
   data/precedents/             md-montgomery-county.json (75 rulings + 6 templates)
   types/ruleset.ts, precedent.ts
@@ -267,6 +283,8 @@ src/
     precedents.ts              Validated precedents, matching for the audit sheet, OCR telemetry
     rulesets.ts, rulesetSchema.ts, rulesetTemplate.ts   Ruleset loading, JSON Schema + validator, template
     engine/generic.ts          runGenericEngine(): any unified ruleset -> rule rows, verdict, sequence
+    engine/stateLaw.ts, stateLaws.ts   State law check, loader and validator
+    places.ts, placeIndex.ts   Every place, with search
     audit.ts, auditServer.ts   Audit sheet data, built on the server for both engines
     types.ts                   AnalysisReport and input types
   components/                  Client components (framer-motion lives only here)
@@ -275,6 +293,8 @@ src/
     ResultsReport.tsx          Verdict, soft-cost strip, audit, traps, checklist, copy/share
     VariancePrecedents.tsx     Rulings archive: provenance badges, OCR-Extracted / All toggle, filters
     GenericWorkbench.tsx       Form for generic-engine jurisdictions (results use ResultsReport via src/lib/reportView.ts)
+    StateWorkbench.tsx         Form for state law checks
+    PlacePicker.tsx, CoverageMap.tsx   Place search and US map
     AuditSheet.tsx             Export button and the printed audit sheet
     SchemaSpecDrawer.tsx, SchemaValidator.tsx  "Add a city" drawer and in-browser validator
     ModeTabs.tsx, ModeViews.tsx, ModeContext.tsx   Tab state and view switching

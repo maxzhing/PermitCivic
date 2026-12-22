@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "or",
+  "name": "Oregon",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "ORS 197A.425",
+    "inForce": "2018-07-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state statutes online."
+  },
+  "sources": [
+    {
+      "label": "ORS chapter 197A",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors197a.html"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city of more than 2,500 people",
+        "covered": "YES",
+        "note": "The lot must be inside the urban growth boundary."
+      },
+      {
+        "id": "county",
+        "label": "Urban land in a county of more than 15,000 people",
+        "covered": "YES",
+        "note": "The lot must be inside the urban growth boundary."
+      },
+      {
+        "id": "rural",
+        "label": "Rural land or a smaller city",
+        "covered": "NO",
+        "note": "Not covered by this law. Rural ADUs have their own state rules, which this check does not cover."
+      }
+    ],
+    "citation": "ORS 197A.425(1)"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU per house",
+      "says": "At least one ADU must be allowed for each detached single-unit home.",
+      "citation": "ORS 197A.425",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra off-street space may be required.",
+      "citation": "ORS 197A.425"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required.",
+      "citation": "ORS 197A.425"
+    },
+    {
+      "id": "DESIGN-01",
+      "rule": "Siting and design",
+      "says": "The city may set reasonable siting and design rules.",
+      "citation": "ORS 197A.425",
+      "status": "WARNING"
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "State law gives no number. Your city sets it.",
+      "citation": "ORS 197A.425",
+      "status": "ASK"
+    },
+    {
+      "id": "STR-01",
+      "rule": "Vacation rentals",
+      "says": "The bans on parking and owner rules do not apply to units used as vacation rentals.",
+      "citation": "ORS 197A.425",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "What is the city's maximum ADU size?"
+  ],
+  "cities": [
+    "Portland",
+    "Salem",
+    "Eugene",
+    "Gresham",
+    "Hillsboro",
+    "Beaverton",
+    "Bend",
+    "Medford",
+    "Springfield",
+    "Corvallis",
+    "Ashland"
+  ],
+  "unverified": [
+    "The start date was not in the text read."
+  ],
+  "presets": [
+    {
+      "label": "800 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1900,
+        "lotSqFt": 5000,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 700,
+        "houseSqFt": 2000,
+        "lotSqFt": 5000,
+        "place": "city"
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "md-frederick-county",
+  "jurisdictionName": "Frederick County, MD",
+  "state": "MD",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Frederick County Code § 1-19-8.212 and § 1-19-8.321, accessory dwelling units",
+    "enactedDate": "2026-12-01",
+    "effectiveDate": "2026-12-01",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.frederickcountymd.gov/DocumentCenter/View/309468/Accessory-Dwelling-Unit-",
+      "https://www.frederickcountymd.gov/DocumentCenter/View/350425/Accessory-Dwelling-Unit-ADU-Policy-Document?bidId=",
+      "https://www.frederickcountymd.gov/DocumentCenter/View/334390/Chapter-1-19-Zoning"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Unit rules read in the county's permit guide and policy document, both dated December 2026.",
+      "The guide says 1,300 sq ft is the limit without a hearing. Some older county pages, and one line inside the guide, still say 1,000.",
+      "Setbacks, lot sizes and the height rule come from an older copy of Chapter 1-19 that the county still posts."
+    ],
+    "unverified": [
+      {
+        "path": "ordinance.effectiveDate",
+        "reason": "The date of the county's guide; the date the 1,300 sq ft limit took effect was not found."
+      },
+      {
+        "path": "zones",
+        "reason": "Setbacks, lot sizes and heights were read in a copy of the code from about 2014."
+      },
+      {
+        "path": "floorAreaRules.byRightMaxSqFt",
+        "reason": "County pages disagree: 1,300 sq ft in the December 2026 guide, 1,000 on older pages."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-1": {
+      "label": "R-1: lots from 40,000 sq ft",
+      "minLotSqFt": 40000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)",
+      "accessoryFootprintSqFt": 2000,
+      "note": "The 2,000 sq ft footprint allowance needs a lot of at least 20,000 sq ft."
+    },
+    "R-3": {
+      "label": "R-3: lots from 12,000 sq ft",
+      "minLotSqFt": 12000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "R-5": {
+      "label": "R-5: lots from 8,000 sq ft",
+      "minLotSqFt": 8000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "R-8": {
+      "label": "R-8: lots from 6,000 sq ft",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "R-12": {
+      "label": "R-12: lots from 6,000 sq ft",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "R-16": {
+      "label": "R-16: lots from 6,000 sq ft",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "A": {
+      "label": "A: agricultural",
+      "minLotSqFt": null,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    },
+    "RC": {
+      "label": "RC: resource conservation",
+      "minLotSqFt": 435600,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 6,
+      "rearSetbackFt": 6,
+      "maxHeightFt": 21,
+      "citation": "County Code § 1-19-6.100 (lot size), § 1-19-4.300.1 (setbacks), § 1-19-8.240(B) (height)"
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 50,
+    "hardCapSqFt": null,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "County ADU guide; § 1-19-8.321(E)",
+    "houseAreaLabel": "House floor area, everything under roof",
+    "note": "Count everything under a roof. The county allows no exception to this limit.",
+    "byRightMaxSqFt": 1300,
+    "byRightCitation": "County Code § 1-19-8.212(E)",
+    "overLimit": "NOT_PERMITTED"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": 600,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": null,
+    "permanentAccess": null,
+    "citation": "County Code § 1-19-8.240(B)",
+    "maxFootprintPctOfHouseFootprint": 50,
+    "footprintCeilingPctOfHouse": 75,
+    "footprintCeilingCitation": "County ADU guide; § 1-19-8.321(E)",
+    "minDistanceFromHouseFt": 6
+  },
+  "fireSuppression": {
+    "triggerStructures": [
+      "DETACHED"
+    ],
+    "estimatedCostRange": null,
+    "citation": "County ADU guide"
+  },
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 1,
+    "minOnSite": 0,
+    "transitLabel": "A street space can count.",
+    "citation": "County Code § 1-19-8.212(D)"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Board of Appeals",
+        "action": "Ask for a special exception. Units over 1,300 sq ft always need one",
+        "when": "ZONING_RELIEF",
+        "citation": "County Code § 1-19-8.321",
+        "waitDays": 90,
+        "sourceUrl": "https://www.frederickcountymd.gov/DocumentCenter/View/350425/Accessory-Dwelling-Unit-ADU-Policy-Document?bidId=",
+        "agencyShort": "BOA"
+      },
+      {
+        "order": 2,
+        "agency": "Permits and Inspections",
+        "action": "File the building permit online with a plot plan and the signed ADU affidavit",
+        "when": "ALWAYS",
+        "citation": "County ADU guide",
+        "feeUsd": 132,
+        "feeByTypeUsd": {
+          "ATTACHED": 403,
+          "DETACHED": 1155
+        },
+        "waitDays": 14,
+        "note": "Automation $11, filing $33 and zoning review $88, plus the building fee: $271 inside the house or an existing building, $751 for an addition, $1,023 for a new building up to 4,000 sq ft. The first review comments take about two weeks.",
+        "agencyShort": "Permits"
+      },
+      {
+        "order": 3,
+        "agency": "Permits and Inspections",
+        "action": "Pay the impact fees before the permit issues",
+        "when": "ALWAYS",
+        "citation": "County ADU guide",
+        "note": "$566 for libraries, and $9,429 for schools if the unit is over 800 sq ft.",
+        "agencyShort": "Permits"
+      },
+      {
+        "order": 4,
+        "agency": "Permits and Inspections",
+        "action": "Pass inspections and get the certificate of occupancy",
+        "when": "ALWAYS",
+        "citation": "County ADU guide",
+        "agencyShort": "Permits"
+      },
+      {
+        "order": 5,
+        "agency": "Zoning Administrator",
+        "action": "File the yearly statement that nothing has changed",
+        "when": "ALWAYS",
+        "citation": "County Code § 1-19-8.212(H)",
+        "agencyShort": "Zoning"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "County Code § 1-19-8.212(C)",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [
+    {
+      "name": "City of Frederick",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Brunswick",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Thurmont",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Middletown",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Mount Airy",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Walkersville",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Emmitsburg",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    }
+  ],
+  "disclaimer": "A pre-filing check, not a zoning decision. The county's zoning staff decide. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "§ 1-19-8.212 • Dec 2026",
+  "reliefBody": "Board of Appeals",
+  "presets": [
+    {
+      "label": "780 sq ft cottage, R-3 lot",
+      "zone": "R-3",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 780,
+      "houseSqFt": 2800,
+      "lotSqFt": 14000,
+      "lotWidthFt": 90,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 16,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "houseFootprintSqFt": 1600
+    },
+    {
+      "label": "Basement apartment in an R-5 house",
+      "zone": "R-5",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2400,
+      "lotSqFt": 8500,
+      "lotWidthFt": 70,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "1,400 sq ft unit on a farm lot",
+      "zone": "A",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1400,
+      "houseSqFt": 4000,
+      "lotSqFt": 130680,
+      "lotWidthFt": 250,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 18,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "houseFootprintSqFt": 2800
+    },
+    {
+      "label": "Garage apartment, R-1 lot",
+      "zone": "R-1",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1000,
+      "houseSqFt": 3000,
+      "lotSqFt": 43560,
+      "lotWidthFt": 130,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 21,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "Going over 800 sq ft costs $9,429 more",
+      "explanation": "The school impact fee starts above 800 sq ft. The $566 library fee applies either way.",
+      "citation": "County ADU guide",
+      "costImpact": "$9,429",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "Sprinklers for a separate building",
+      "explanation": "A unit in or built as an accessory building needs a sprinkler permit.",
+      "citation": "County ADU guide",
+      "costImpact": "Get a price early",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Well or septic adds a review",
+      "explanation": "The Health Department charges $75 to review, and septic work has its own permits at $60 to $300.",
+      "citation": "County ADU guide",
+      "costImpact": "$75 and up",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "No short stays",
+      "explanation": "Extended-stay, vacation and seasonal rentals are not allowed.",
+      "citation": "County Code § 1-19-8.212(G)",
+      "costImpact": "No short-stay income",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "A new owner must file again",
+      "explanation": "After a sale the buyer has to send the county a statement about the unit.",
+      "citation": "County Code § 1-19-8.212(I)",
+      "costImpact": "Tell your buyer",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Is the limit without a hearing 1,300 sq ft for my application?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot in a town that runs its own zoning?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "What setbacks apply to a building with a unit on my lot today?",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "text": "Is my septic system sized for the added bedrooms?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Building permit guide for ADUs, December 2026",
+      "url": "https://www.frederickcountymd.gov/DocumentCenter/View/309468/Accessory-Dwelling-Unit-"
+    },
+    {
+      "label": "ADU policy document, December 2026",
+      "url": "https://www.frederickcountymd.gov/DocumentCenter/View/350425/Accessory-Dwelling-Unit-ADU-Policy-Document?bidId="
+    },
+    {
+      "label": "Zoning code, Chapter 1-19 (older posted copy)",
+      "url": "https://www.frederickcountymd.gov/DocumentCenter/View/334390/Chapter-1-19-Zoning"
+    }
+  ],
+  "coversPlaces": [
+    "Urbana",
+    "New Market area",
+    "Ijamsville",
+    "Monrovia",
+    "Adamstown",
+    "Jefferson",
+    "Libertytown",
+    "Ballenger Creek",
+    "Spring Ridge",
+    "Linganore",
+    "Point of Rocks"
+  ],
+  "drawing": {
+    "frontYardFt": 30
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "County Code § 1-19-8.212(B)"
+  }
+}

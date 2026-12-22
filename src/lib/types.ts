@@ -1,10 +1,12 @@
 import type { AuditData } from "./audit";
 import type { GenericReport } from "./engine/generic";
+import type { StateReport } from "./engine/stateLaw";
 
 export type Municipality = "UNINCORPORATED" | "ROCKVILLE" | "GAITHERSBURG" | "TAKOMA_PARK";
 export type ZoneId = "R-40" | "R-60" | "R-90" | "R-200" | "RE-1" | "RE-2" | "RE-2C";
 export type AduType = "DETACHED" | "ATTACHED" | "GARAGE_CONVERSION";
-export type RuleStatus = "PASS" | "WARNING" | "BLOCKER";
+/** ASK: the rule exists, but this app does not hold the number, or a local office decides. */
+export type RuleStatus = "PASS" | "WARNING" | "BLOCKER" | "ASK";
 /** Agency badge on a checklist step: DHCA, DPS, WSSC, Municipality in Montgomery County; any short name elsewhere. */
 export type Agency = string;
 
@@ -12,7 +14,12 @@ export type Verdict =
   | "LIKELY ALLOWED"
   | "CONDITIONAL / NEEDS VARIANCE"
   | "RESTRICTED"
-  | "INSUFFICIENT INFO";
+  | "INSUFFICIENT INFO"
+  // Statewide checks: what the law protects, not what a city allows.
+  | "PROTECTED BY STATE LAW"
+  | "YOUR CITY DECIDES"
+  | "NOT IN EFFECT YET"
+  | "NOT COVERED";
 
 export interface StructuredInputs {
   municipality: Municipality;
@@ -35,6 +42,8 @@ export interface StructuredInputs {
   houseSprinklered?: boolean;
   /** The garage being converted was legally built before May 31, 2012. */
   garageBuiltBefore2012?: boolean;
+  /** Stories in a detached ADU. Omitted: two if taller than 15 ft, otherwise one. */
+  aduStories?: 1 | 2;
   /** ADUs the owner already holds in the county (Bill 41-26 caps owners at 2). */
   existingAdusOwned?: number;
   /** Owner commits to rent at or below 65% AMI for 10 years (Bill 41-26 fee waiver). */
@@ -46,6 +55,12 @@ export interface DeterministicFlag {
   status: RuleStatus;
   label: string;
   citation: string;
+  /** Where the cited rule can be read. */
+  sourceUrl?: string;
+  /** The finding without the rule's name, for views that print the name separately. */
+  detail?: string;
+  /** The smallest change that would make this rule pass, when there is one. */
+  fix?: string;
 }
 
 export interface HiddenTrap {
@@ -53,6 +68,8 @@ export interface HiddenTrap {
   explanation: string;
   ruleCitation: string;
   estimatedCostImpact: string;
+  /** Where the cited rule can be read. */
+  sourceUrl?: string;
 }
 
 export interface ChecklistStep {
@@ -171,13 +188,20 @@ export interface AnalysisResponse extends AnalysisReport {
 /** /api/analyze response for jurisdictions on the generic engine. */
 export type GenericAnalysisResponse = GenericReport & { analysisMode: "GENERIC_ENGINE"; audit: AuditData };
 
+/** /api/analyze response for statewide checks. */
+export type StateAnalysisResponse = StateReport & { analysisMode: "STATE_LAW"; audit: AuditData };
+
 /**
  * What the results report renders. Both engines map to it (src/lib/reportView.ts), so every
  * jurisdiction gets the same verdict card, confidence score, cost strip, traps, checklist,
  * questions and exports.
  */
-export interface ReportView extends AnalysisReport {
-  analysisMode: AnalysisMode | "GENERIC_ENGINE";
+export interface ReportView extends Omit<AnalysisReport, "confidenceScore" | "softCostSummary"> {
+  /** null for statewide checks, which have no local numbers to be confident about. */
+  confidenceScore: number | null;
+  /** null for statewide checks: fees are set locally. */
+  softCostSummary: SoftCostSummary | null;
+  analysisMode: AnalysisMode | "GENERIC_ENGINE" | "STATE_LAW";
   modeReason?: string;
   geminiModel?: string;
   jurisdictionName: string;

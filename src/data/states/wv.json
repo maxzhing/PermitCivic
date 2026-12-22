@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wv",
+  "name": "West Virginia",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "W. Va. Code §§ 8-40-1 to 8-40-3 (Senate Bill 659, 2026)",
+    "inForce": "2026-06-04",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the enrolled bill."
+  },
+  "sources": [
+    {
+      "label": "Senate Bill 659, enrolled",
+      "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659+enr.htm&yr=2026&sesstype=RS&i=659"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "city",
+        "label": "In a city or town",
+        "covered": "YES",
+        "note": "Local rules that conflict become invalid on January 1, 2027."
+      },
+      {
+        "id": "county",
+        "label": "Outside city limits",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "W. Va. Code § 8-40-2"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "One ADU by right",
+      "says": "At least one ADU on a lot with a single-family home.",
+      "citation": "W. Va. Code § 8-40-2",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 1
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "Up to 75% of the house or 1,000 sq ft, whichever is less.",
+      "citation": "W. Va. Code § 8-40-2",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION",
+          "CONVERSION"
+        ]
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000,
+        "pctOfHouse": 75,
+        "pick": "LESSER"
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "No extra space and no fee in its place.",
+      "citation": "W. Va. Code § 8-40-2"
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Height, setbacks, lot size and coverage",
+      "says": "No stricter than for the house.",
+      "citation": "W. Va. Code § 8-40-2"
+    },
+    {
+      "id": "DESIGN-01",
+      "rule": "Matching the house",
+      "says": "Matching design may be required only in a historic district.",
+      "citation": "W. Va. Code § 8-40-2"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Fees",
+      "says": "Impact fees and the application fee are at most $250 each. Usual building fees still apply.",
+      "citation": "W. Va. Code § 8-40-2; W. Va. Code § 8-40-3"
+    },
+    {
+      "id": "MH-01",
+      "rule": "Manufactured homes",
+      "says": "One on a permanent foundation may be the ADU.",
+      "citation": "W. Va. Code § 8-40-2"
+    },
+    {
+      "id": "UTIL-01",
+      "rule": "Water and sewer",
+      "says": "The town may ask for letters from both systems, or Health Department approval.",
+      "citation": "W. Va. Code § 8-40-3",
+      "status": "WARNING"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "The law does not say. Ask the town.",
+      "citation": "W. Va. Code § 8-40-2",
+      "status": "ASK"
+    },
+    {
+      "id": "STR-01",
+      "rule": "Short stays",
+      "says": "The town may regulate short-term rentals.",
+      "citation": "W. Va. Code § 8-40-3",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The law sets no review clock for ADUs. Ask the permit office how long it takes.",
+  "questions": [
+    "Has the town updated its code for Article 40?"
+  ],
+  "cities": [
+    "Charleston, West Virginia",
+    "Huntington",
+    "Morgantown",
+    "Parkersburg",
+    "Wheeling",
+    "Martinsburg",
+    "Weirton",
+    "Shepherdstown"
+  ],
+  "unverified": [],
+  "presets": [
+    {
+      "label": "800 sq ft backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 800,
+        "houseSqFt": 1500,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "Basement apartment",
+      "inputs": {
+        "kind": "INSIDE",
+        "aduSqFt": 900,
+        "houseSqFt": 2000,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    },
+    {
+      "label": "1,000 sq ft unit, small house",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 1000,
+        "lotSqFt": 7500,
+        "place": "city"
+      }
+    }
+  ]
+}

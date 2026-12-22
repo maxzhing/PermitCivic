@@ -1,0 +1,337 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "va-falls-church",
+  "jurisdictionName": "Falls Church, VA",
+  "state": "VA",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Falls Church City Code § 48-1222 and following, accessory dwellings, approved April 14, 2025",
+    "enactedDate": "2025-04-14",
+    "effectiveDate": "2025-04-14",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.fallschurchva.gov/DocumentCenter/View/22514/Accessory-Dwelling-Approved-Amendments-Summary-April-2025",
+      "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Rules read in the city's own summary of the April 14, 2025 amendments and on its permit page, not in the code itself.",
+      "Zone lot coverage and rear yard depth could not be read, so this check asks you to look them up."
+    ],
+    "unverified": [
+      {
+        "path": "ordinance",
+        "reason": "Read in the city's summary, not in the codified text."
+      },
+      {
+        "path": "ordinance.effectiveDate",
+        "reason": "The approval date is shown; the city's summary gives no separate effective date."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-1A": {
+      "label": "R-1A: single-family homes",
+      "minLotSqFt": null,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 8,
+      "maxHeightFt": 20,
+      "citation": "City Code § 48-1222 and following",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 15,
+          "upToStories": 1,
+          "sideFt": 8,
+          "rearFt": 8
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 10,
+          "rearFt": 10
+        }
+      ],
+      "maxStories": 1.5
+    },
+    "R-1B": {
+      "label": "R-1B: single-family homes",
+      "minLotSqFt": null,
+      "maxLotCoveragePct": null,
+      "sideSetbackFt": 8,
+      "rearSetbackFt": 8,
+      "maxHeightFt": 20,
+      "citation": "City Code § 48-1222 and following",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 15,
+          "upToStories": 1,
+          "sideFt": 8,
+          "rearFt": 8
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 10,
+          "rearFt": 10
+        }
+      ],
+      "maxStories": 1.5
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 50,
+    "hardCapSqFt": 1000,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "City Code § 48-1222 and following",
+    "smallHouse": {
+      "underSqFt": 1400.5,
+      "maxPctOfPrimary": null,
+      "hardCapSqFt": 700
+    },
+    "wholeBasementAllowed": true
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": 1.5,
+    "permanentAccess": null,
+    "citation": "City Code § 48-1222 and following",
+    "minDistanceFromHouseFt": 5,
+    "notTallerThanHouse": true,
+    "sourceUrl": "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 0,
+    "transitLabel": "No parking is required for the unit.",
+    "citation": "City Code § 48-1222 and following"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Permits Counter",
+        "action": "File the building permit with a certified plat and the affidavit of compliance",
+        "when": "ALWAYS",
+        "citation": "City permit page",
+        "sourceUrl": "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti",
+        "agencyShort": "Permits"
+      },
+      {
+        "order": 2,
+        "agency": "Board of Zoning Appeals",
+        "action": "Ask for a special use permit, for example for a 5 ft setback on a one-story unit",
+        "when": "ZONING_RELIEF",
+        "citation": "City Code § 48-1222 and following",
+        "agencyShort": "BZA"
+      },
+      {
+        "order": 3,
+        "agency": "City inspections",
+        "action": "Pass inspections, with a height and wall check survey, and get the certificate of occupancy",
+        "when": "ALWAYS",
+        "citation": "City permit page",
+        "sourceUrl": "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti",
+        "agencyShort": "City"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "AT_APPROVAL",
+    "ownerOccupancyCitation": "City Code § 48-1222 and following",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Zoning Administrator decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "§ 48-1222 • Apr 2025",
+  "reliefBody": "Board of Zoning Appeals",
+  "presets": [
+    {
+      "label": "700 sq ft one-story cottage, R-1B",
+      "zone": "R-1B",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 700,
+      "houseSqFt": 2000,
+      "lotSqFt": 7500,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 14,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Whole basement apartment, R-1A",
+      "zone": "R-1A",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1100,
+      "houseSqFt": 2400,
+      "lotSqFt": 10000,
+      "lotWidthFt": 75,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "wholeBasement": true
+    },
+    {
+      "label": "Two-story carriage house",
+      "zone": "R-1B",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 950,
+      "houseSqFt": 2200,
+      "lotSqFt": 7500,
+      "lotWidthFt": 60,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 22,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "680 sq ft unit with a small house",
+      "zone": "R-1B",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 680,
+      "houseSqFt": 1300,
+      "lotSqFt": 7500,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 14,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "Upstairs windows need 10 ft",
+      "explanation": "Any part above the first story with windows must be 10 ft from every lot line, unless the windows are high clerestory ones.",
+      "citation": "City permit page",
+      "costImpact": "Moving windows or walls",
+      "when": [
+        "DETACHED"
+      ],
+      "sourceUrl": "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti"
+    },
+    {
+      "title": "No short stays",
+      "explanation": "The unit may not be a short-term rental.",
+      "citation": "City Code § 48-1222 and following",
+      "costImpact": "No vacation rental income",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "Four people at most",
+      "explanation": "No more than four people may live in the unit.",
+      "citation": "City Code § 48-1222 and following",
+      "costImpact": "Limits who you can rent to",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "Townhouse zones work differently",
+      "explanation": "In R-M zones only a unit inside the house is possible, and it needs a special use permit.",
+      "citation": "City Code § 48-1222 and following",
+      "costImpact": "A hearing before anything else",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "What lot coverage does § 48-1102 allow on my lot, and what counts?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "How deep is my required rear yard?",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "text": "Which yards count as front yards on my corner lot?",
+      "when": [
+        "DETACHED"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "City summary of the approved rules",
+      "url": "https://www.fallschurchva.gov/DocumentCenter/View/22514/Accessory-Dwelling-Approved-Amendments-Summary-April-2025"
+    },
+    {
+      "label": "City page: approval and permits",
+      "url": "https://www.fallschurchva.gov/2325/Accessory-Dwelling-Approval-and-Permitti"
+    }
+  ],
+  "coversPlaces": [
+    "Falls Church",
+    "City of Falls Church"
+  ],
+  "drawing": {
+    "frontYardFt": 25
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "City Code § 48-1222 and following"
+  },
+  "occupancy": {
+    "maxPeople": 4,
+    "citation": "City Code § 48-1222 and following"
+  },
+  "askAgency": [
+    {
+      "ruleId": "COV-01",
+      "rule": "Lot coverage",
+      "ask": "The unit counts toward your zone's lot coverage limit. Ask the city for the figure.",
+      "citation": "City Code § 48-1102",
+      "when": [
+        "ALWAYS"
+      ],
+      "sourceUrl": "https://www.fallschurchva.gov/DocumentCenter/View/22514/Accessory-Dwelling-Approved-Amendments-Summary-April-2025"
+    },
+    {
+      "ruleId": "ACC-04",
+      "rule": "Half of the required rear yard",
+      "ask": "Buildings with a unit may cover up to 50% of the required rear yard. Ask how deep yours is.",
+      "citation": "City Code § 48-1222 and following",
+      "when": [
+        "DETACHED"
+      ],
+      "sourceUrl": "https://www.fallschurchva.gov/DocumentCenter/View/22514/Accessory-Dwelling-Approved-Amendments-Summary-April-2025"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "md-anne-arundel-county",
+  "jurisdictionName": "Anne Arundel County, MD",
+  "state": "MD",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Anne Arundel County Code § 18-10-125, accessory dwelling units",
+    "enactedDate": "2023-05-27",
+    "effectiveDate": "2023-05-27",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.aacounty.org/sites/default/files/2026-07/bill-61-26.pdf",
+      "https://www.aacounty.org/county-council/legislation/bill-no-61-26",
+      "https://mgaleg.maryland.gov/2025RS/chapters_noln/Ch_197_hb1466T.pdf"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "Read as the existing text printed inside Bill 61-26, which would have rewritten the rules. The Council defeated that bill on October 19, 2026, so the older text stays.",
+      "State law required every Maryland county to adopt ADU rules that meet its terms by October 1, 2026. Ask the county how it applies that law."
+    ],
+    "unverified": [
+      {
+        "path": "ordinance.effectiveDate",
+        "reason": "May 27, 2023 is the date the section itself uses for older units."
+      },
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Fees and review times were not found and are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "RA": {
+      "label": "RA: rural agricultural",
+      "minLotSqFt": 40000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 15,
+      "rearSetbackFt": 15,
+      "maxHeightFt": 45,
+      "citation": "County Code § 18-4-301",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 7.9,
+          "sideFt": 10,
+          "rearFt": 10
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 15,
+          "rearFt": 15
+        }
+      ],
+      "setbackGrowth": {
+        "aboveHeightFt": 25,
+        "addFtPerFt": 1
+      }
+    },
+    "RLD": {
+      "label": "RLD: residential low density",
+      "minLotSqFt": 40000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 20,
+      "rearSetbackFt": 20,
+      "maxHeightFt": 45,
+      "citation": "County Code § 18-4-401",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 7.9,
+          "sideFt": 10,
+          "rearFt": 10
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 20,
+          "rearFt": 20
+        }
+      ],
+      "setbackGrowth": {
+        "aboveHeightFt": 25,
+        "addFtPerFt": 1
+      }
+    },
+    "R1": {
+      "label": "R1: lots from 30,000 sq ft",
+      "minLotSqFt": 30000,
+      "maxLotCoveragePct": 50,
+      "sideSetbackFt": 15,
+      "rearSetbackFt": 15,
+      "maxHeightFt": 45,
+      "citation": "County Code § 18-4-501",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 7.9,
+          "sideFt": 10,
+          "rearFt": 10
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 15,
+          "rearFt": 15
+        }
+      ],
+      "setbackGrowth": {
+        "aboveHeightFt": 25,
+        "addFtPerFt": 1
+      }
+    },
+    "R2": {
+      "label": "R2: lots from 20,000 sq ft",
+      "minLotSqFt": 20000,
+      "maxLotCoveragePct": 60,
+      "sideSetbackFt": 7,
+      "rearSetbackFt": 7,
+      "maxHeightFt": 25,
+      "citation": "County Code § 18-4-601",
+      "note": "10,000 sq ft is enough on public sewer.",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 7.9,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 7,
+          "rearFt": 7
+        }
+      ]
+    },
+    "R5": {
+      "label": "R5: lots from 10,000 sq ft",
+      "minLotSqFt": 10000,
+      "maxLotCoveragePct": 65,
+      "sideSetbackFt": 7,
+      "rearSetbackFt": 7,
+      "maxHeightFt": 25,
+      "citation": "County Code § 18-4-701",
+      "note": "5,000 sq ft is enough on public sewer.",
+      "setbackSteps": [
+        {
+          "upToHeightFt": 7.9,
+          "sideFt": 5,
+          "rearFt": 5
+        },
+        {
+          "upToHeightFt": null,
+          "sideFt": 7,
+          "rearFt": 7
+        }
+      ]
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 50,
+    "hardCapSqFt": 800,
+    "basis": "PRIMARY_DWELLING",
+    "appliesTo": [
+      "DETACHED"
+    ],
+    "citation": "County Code § 18-10-125(4)"
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": null,
+    "permanentAccess": null,
+    "citation": "County Code § 18-10-125; Article 18, Title 4"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 0,
+    "transitLabel": "The ADU section asks for no extra parking.",
+    "citation": "County Code § 18-10-125"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Office of Planning and Zoning",
+        "action": "Confirm zoning, including any critical area rules",
+        "when": "ALWAYS",
+        "citation": "County Code § 18-10-125",
+        "agencyShort": "OPZ"
+      },
+      {
+        "order": 2,
+        "agency": "Office of Administrative Hearings",
+        "action": "Ask for a variance for the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "County Code Article 18, Title 16",
+        "note": "The setback to a neighbor in a residential zone cannot be reduced for a new building.",
+        "agencyShort": "OAH"
+      },
+      {
+        "order": 3,
+        "agency": "Inspections and Permits",
+        "action": "Get the building permit and pass inspections",
+        "when": "ALWAYS",
+        "citation": "County Code § 18-10-125(4)",
+        "agencyShort": "I&P"
+      }
+    ],
+    "ownerOccupancyRequired": false,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "County Code § 18-10-125",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [
+    {
+      "name": "Annapolis",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    },
+    {
+      "name": "Highland Beach",
+      "scope": "full",
+      "note": "Runs its own zoning."
+    }
+  ],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Office of Planning and Zoning decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "§ 18-10-125",
+  "reliefBody": "Administrative Hearing Officer",
+  "presets": [
+    {
+      "label": "780 sq ft cottage, R2 lot",
+      "zone": "R2",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 780,
+      "houseSqFt": 2200,
+      "lotSqFt": 20000,
+      "lotWidthFt": 100,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 15,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Garage apartment over the limit, R5",
+      "zone": "R5",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2400,
+      "lotSqFt": 10000,
+      "lotWidthFt": 75,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 24,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Apartment in an R1 house",
+      "zone": "R1",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 1100,
+      "houseSqFt": 2800,
+      "lotSqFt": 32000,
+      "lotWidthFt": 140,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Tall barn conversion, RA",
+      "zone": "RA",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 800,
+      "houseSqFt": 3000,
+      "lotSqFt": 87120,
+      "lotWidthFt": 200,
+      "accessoryStories": 2,
+      "accessoryHeightFt": 32,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "No setback variance next to a home lot",
+      "explanation": "The county may not reduce the setback to a neighboring residential lot, unless you convert a building from before May 27, 2023.",
+      "citation": "County Code § 18-10-125(9)",
+      "costImpact": "Relief you cannot get",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Keep it lower than the house in R2 and R5",
+      "explanation": "There a separate building may be 25 ft tall or as tall as the house, whichever is less.",
+      "citation": "County Code § 18-4-601, § 18-4-701",
+      "costImpact": "A lower roof",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Short stays only if you live there",
+      "explanation": "The house or the unit may be a short-term rental only if you live in one of them.",
+      "citation": "County Code § 18-10-125(7)",
+      "costImpact": "No short-stay income if you move out",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "The Chesapeake critical area",
+      "explanation": "Lots near the water have extra limits on paving, trees and building.",
+      "citation": "County Code Article 18, Title 13",
+      "costImpact": "Extra review near the shore",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "How does the county apply Maryland's 2025 ADU law now that Bill 61-26 failed?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot in the critical area?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot on public sewer?",
+      "when": [
+        "ALWAYS"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "County Code text as printed in Bill 61-26",
+      "url": "https://www.aacounty.org/sites/default/files/2026-07/bill-61-26.pdf"
+    },
+    {
+      "label": "Bill 61-26, defeated October 19, 2026",
+      "url": "https://www.aacounty.org/county-council/legislation/bill-no-61-26"
+    },
+    {
+      "label": "Maryland's 2025 ADU law",
+      "url": "https://mgaleg.maryland.gov/2025RS/chapters_noln/Ch_197_hb1466T.pdf"
+    }
+  ],
+  "coversPlaces": [
+    "Glen Burnie",
+    "Severna Park",
+    "Crofton",
+    "Odenton",
+    "Pasadena",
+    "Severn",
+    "Arnold",
+    "Edgewater",
+    "Gambrills",
+    "Millersville",
+    "Deale",
+    "Shady Side",
+    "Maryland City"
+  ],
+  "drawing": {
+    "frontYardFt": 30
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "County Code § 18-10-125"
+  },
+  "askAgency": [
+    {
+      "ruleId": "FA-01",
+      "rule": "Unit size in or against the house",
+      "ask": "The county section sets no limit here. Maryland's law describes an ADU as up to 75% of the house. Ask which figure staff use.",
+      "citation": "Md. Land Use § 4-501",
+      "when": [
+        "ATTACHED"
+      ],
+      "sourceUrl": "https://mgaleg.maryland.gov/2025RS/chapters_noln/Ch_197_hb1466T.pdf"
+    }
+  ]
+}

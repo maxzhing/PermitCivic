@@ -1,0 +1,351 @@
+{
+  "$schema": "/schemas/ruleset.schema.json",
+  "schemaVersion": "1.2.0",
+  "jurisdictionId": "va-arlington-county",
+  "jurisdictionName": "Arlington County, VA",
+  "state": "VA",
+  "rulesetVersion": "2026.12.22-r1",
+  "ordinance": {
+    "code": "Arlington County Zoning Ordinance (ACZO), edition in effect June 13, 2026, § 12.9.2",
+    "enactedDate": "2026-06-13",
+    "effectiveDate": "2026-06-13",
+    "lastReviewed": "2026-12-22",
+    "sourceUrls": [
+      "https://www.arlingtonva.us/files/sharedassets/public/v/2/building/documents/codes-and-ordinances/aczo_effective_06.13.2026.pdf"
+    ]
+  },
+  "verification": {
+    "status": "VERIFIED_PRIMARY",
+    "notes": [
+      "All rules read in the county's June 13, 2026 edition of the Zoning Ordinance.",
+      "Lot coverage uses the base figure. A front porch of 60 sq ft or more, or a detached garage in the rear yard, raises it by 3 to 5 points."
+    ],
+    "unverified": [
+      {
+        "path": "licensingAndSequence.steps",
+        "reason": "Fees and review times are not in the ordinance and are not listed."
+      }
+    ]
+  },
+  "structureTypes": {
+    "ATTACHED": "In or against the house",
+    "DETACHED": "In a separate building"
+  },
+  "zones": {
+    "R-5": {
+      "label": "R-5: lots of 5,000 sq ft",
+      "minLotSqFt": 5000,
+      "maxLotCoveragePct": 45,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "ACZO § 3.2.5 (coverage), Article 5 (lot size), § 12.9.2.A.2 (accessory building)",
+      "accessoryFootprintSqFt": 560,
+      "maxStories": 1.5,
+      "note": "Older, smaller lots may be legal lots of record."
+    },
+    "R-6": {
+      "label": "R-6: lots of 6,000 sq ft",
+      "minLotSqFt": 6000,
+      "maxLotCoveragePct": 40,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "ACZO § 3.2.5 (coverage), Article 5 (lot size), § 12.9.2.A.2 (accessory building)",
+      "accessoryFootprintSqFt": 560,
+      "maxStories": 1.5,
+      "note": "Older, smaller lots may be legal lots of record."
+    },
+    "R-8": {
+      "label": "R-8: lots of 8,000 sq ft",
+      "minLotSqFt": 8000,
+      "maxLotCoveragePct": 35,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "ACZO § 3.2.5 (coverage), Article 5 (lot size), § 12.9.2.A.2 (accessory building)",
+      "accessoryFootprintSqFt": 650,
+      "maxStories": 1.5,
+      "note": "Older, smaller lots may be legal lots of record."
+    },
+    "R-10": {
+      "label": "R-10: lots of 10,000 sq ft",
+      "minLotSqFt": 10000,
+      "maxLotCoveragePct": 32,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "ACZO § 3.2.5 (coverage), Article 5 (lot size), § 12.9.2.A.2 (accessory building)",
+      "accessoryFootprintSqFt": 650,
+      "maxStories": 1.5,
+      "note": "Older, smaller lots may be legal lots of record."
+    },
+    "R-20": {
+      "label": "R-20: lots of 20,000 sq ft",
+      "minLotSqFt": 20000,
+      "maxLotCoveragePct": 25,
+      "sideSetbackFt": 5,
+      "rearSetbackFt": 5,
+      "maxHeightFt": 25,
+      "citation": "ACZO § 3.2.5 (coverage), Article 5 (lot size), § 12.9.2.A.2 (accessory building)",
+      "accessoryFootprintSqFt": 650,
+      "maxStories": 1.5,
+      "note": "Older, smaller lots may be legal lots of record."
+    }
+  },
+  "floorAreaRules": {
+    "maxPctOfPrimary": 35,
+    "hardCapSqFt": 750,
+    "basis": "COMBINED",
+    "appliesTo": [
+      "DETACHED",
+      "ATTACHED"
+    ],
+    "citation": "ACZO § 12.9.2.A.2(e)",
+    "smallHouse": {
+      "underSqFt": 1000,
+      "maxPctOfPrimary": 45,
+      "hardCapSqFt": 500
+    },
+    "wholeBasementAllowed": true
+  },
+  "accessoryBuilding": {
+    "maxFootprintSqFt": null,
+    "maxFootprintPctOfRequiredRearYard": null,
+    "maxStories": 1.5,
+    "permanentAccess": null,
+    "citation": "ACZO § 12.9.2.A.2(b)–(d)"
+  },
+  "fireSuppression": null,
+  "parking": {
+    "transitExemptRadiusMiles": null,
+    "aduSpacesRequired": 1,
+    "transitLabel": "Only if the lot has no space now, and the county finds the block's street parking at least 65% full. If you have one or two spaces, keep them. If you have more, keep two.",
+    "citation": "ACZO § 14.3"
+  },
+  "licensingAndSequence": {
+    "steps": [
+      {
+        "order": 1,
+        "agency": "Zoning Administrator",
+        "action": "Apply for the accessory dwelling permit with a floor plan and a certified plat",
+        "when": "ALWAYS",
+        "citation": "ACZO § 12.9.2.B",
+        "agencyShort": "Zoning"
+      },
+      {
+        "order": 2,
+        "agency": "Board of Zoning Appeals",
+        "action": "Ask for relief from the rules the plan does not meet",
+        "when": "ZONING_RELIEF",
+        "citation": "ACZO § 15.6",
+        "agencyShort": "BZA"
+      },
+      {
+        "order": 3,
+        "agency": "Arlington County land records",
+        "action": "Record the covenant that names the accessory dwelling, before the building permit",
+        "when": "ALWAYS",
+        "citation": "ACZO § 12.9.2.C.1",
+        "agencyShort": "Records"
+      },
+      {
+        "order": 4,
+        "agency": "Inspection Services",
+        "action": "Get the building permit and pass inspections",
+        "when": "ALWAYS",
+        "citation": "ACZO § 12.9.2.C.1",
+        "agencyShort": "ISD"
+      },
+      {
+        "order": 5,
+        "agency": "Zoning Administrator",
+        "action": "File the affidavit of compliance, then get the certificate of occupancy",
+        "when": "ALWAYS",
+        "citation": "ACZO § 12.9.2.C.4",
+        "note": "File it again after structural changes or a sale. The county may inspect once a year.",
+        "agencyShort": "Zoning"
+      }
+    ],
+    "ownerOccupancyRequired": true,
+    "ownerOccupancyTiming": "ALWAYS",
+    "ownerOccupancyCitation": "ACZO § 12.9.2.C.3",
+    "maxAdusPerOwner": null
+  },
+  "affordabilityWaiver": null,
+  "municipalCarveOuts": [],
+  "disclaimer": "A pre-filing check, not a zoning decision. The Zoning Administrator decides. Historic districts, easements, wells, septic systems and private covenants are not covered.",
+  "shortLabel": "ACZO • June 2026",
+  "reliefBody": "Board of Zoning Appeals",
+  "presets": [
+    {
+      "label": "Basement apartment in an R-6 house",
+      "zone": "R-6",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 900,
+      "houseSqFt": 2200,
+      "lotSqFt": 6000,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true,
+      "wholeBasement": true
+    },
+    {
+      "label": "Cottage behind an R-10 house",
+      "zone": "R-10",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 650,
+      "houseSqFt": 2400,
+      "lotSqFt": 10000,
+      "lotWidthFt": 80,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 16,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Garage-top studio on an R-5 lot",
+      "zone": "R-5",
+      "aduType": "DETACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 740,
+      "houseSqFt": 1900,
+      "lotSqFt": 5500,
+      "lotWidthFt": 50,
+      "accessoryStories": 1.5,
+      "accessoryHeightFt": 24,
+      "access": "NONE",
+      "ownerOccupied": true,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    },
+    {
+      "label": "Unit rented where the owner does not live",
+      "zone": "R-6",
+      "aduType": "ATTACHED",
+      "houseForm": "DETACHED",
+      "aduSqFt": 600,
+      "houseSqFt": 2000,
+      "lotSqFt": 6000,
+      "lotWidthFt": 60,
+      "accessoryStories": 1,
+      "accessoryHeightFt": 0,
+      "access": "NONE",
+      "ownerOccupied": false,
+      "accessoryBuildingExisting": false,
+      "willRent": true
+    }
+  ],
+  "traps": [
+    {
+      "title": "If you move out, only one family may live there",
+      "explanation": "When the owner lives in neither home, one family at most may use the whole property.",
+      "citation": "ACZO § 12.9.2.C.3",
+      "costImpact": "You lose the second rent",
+      "when": [
+        "RENTAL"
+      ]
+    },
+    {
+      "title": "25 ft from every street",
+      "explanation": "A new building with a unit must stand 25 ft from any street line, which matters most on corner lots.",
+      "citation": "ACZO § 12.9.2.A.2(b)(3)",
+      "costImpact": "Less room on corner lots",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "title": "Three people at most",
+      "explanation": "No more than three people may live in the unit.",
+      "citation": "ACZO § 12.9.2.C.2",
+      "costImpact": "Limits who you can rent to",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "No outside stairs facing the street",
+      "explanation": "A unit whose door is above the first floor may not have outside stairs on the street side.",
+      "citation": "ACZO § 12.9.2.A.2(f)",
+      "costImpact": "Redrawing the stairs",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "title": "Buildings from before May 18, 2019 can be converted",
+      "explanation": "An older garage may hold a unit after interior work only, even if it is too close to the line.",
+      "citation": "ACZO § 12.9.2.A.2(a)",
+      "costImpact": "Can save a demolition",
+      "when": [
+        "DETACHED"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Is the street parking on my block surveyed at 65% or more?",
+      "when": [
+        "ALWAYS"
+      ]
+    },
+    {
+      "text": "Is my lot a corner lot for these setbacks?",
+      "when": [
+        "DETACHED"
+      ]
+    },
+    {
+      "text": "Does my garage count as approved before May 18, 2019?",
+      "when": [
+        "DETACHED"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Arlington County Zoning Ordinance, June 13, 2026",
+      "url": "https://www.arlingtonva.us/files/sharedassets/public/v/2/building/documents/codes-and-ordinances/aczo_effective_06.13.2026.pdf"
+    }
+  ],
+  "coversPlaces": [
+    "Arlington",
+    "Ballston",
+    "Clarendon",
+    "Cherrydale",
+    "Shirlington",
+    "Lyon Park",
+    "Westover",
+    "Rosslyn",
+    "Crystal City",
+    "Columbia Pike"
+  ],
+  "drawing": {
+    "frontYardFt": 25
+  },
+  "houseForms": {
+    "inDwelling": [
+      "DETACHED",
+      "SEMI_DETACHED",
+      "ROW"
+    ],
+    "accessoryBuilding": [
+      "DETACHED"
+    ],
+    "citation": "ACZO § 12.9.2.A.1",
+    "note": "A semi-detached house or townhouse qualifies only if it was built under § 10.4, and the unit must be inside or attached."
+  },
+  "occupancy": {
+    "maxPeople": 3,
+    "citation": "ACZO § 12.9.2.C.2"
+  }
+}

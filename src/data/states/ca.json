@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ca",
+  "name": "California",
+  "dataVersion": "2026.12.22-r1",
+  "law": {
+    "code": "Gov. Code §§ 66310–66342",
+    "inForce": "2025-01-01",
+    "lastReviewed": "2026-12-22",
+    "readFrom": "Read in the state housing department's ADU Handbook (March 2026), not in the statute."
+  },
+  "sources": [
+    {
+      "label": "HCD Accessory Dwelling Unit Handbook, March 2026",
+      "url": "https://www.hcd.ca.gov/sites/default/files/docs/policy-and-research/adu-handbook-update.pdf"
+    }
+  ],
+  "scope": {
+    "question": "Which one fits your lot?",
+    "options": [
+      {
+        "id": "res",
+        "label": "A lot zoned for homes, with a home on it or planned",
+        "covered": "YES",
+        "note": "Every city and county is covered."
+      },
+      {
+        "id": "other",
+        "label": "A lot where homes are not allowed",
+        "covered": "NO",
+        "note": "Not covered by this law. The local zoning code decides."
+      }
+    ],
+    "citation": "HCD ADU Handbook, March 2026"
+  },
+  "kinds": [
+    "DETACHED",
+    "ADDITION",
+    "INSIDE",
+    "CONVERSION"
+  ],
+  "rules": [
+    {
+      "id": "UNITS-01",
+      "rule": "How many",
+      "says": "One conversion ADU, one detached ADU and one junior ADU must be allowed on a single-family lot.",
+      "citation": "Gov. Code § 66323; HCD ADU Handbook, March 2026",
+      "test": {
+        "type": "MAX_UNITS",
+        "count": 3
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "A studio or one-bedroom of up to 850 sq ft must be allowed.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ],
+        "bedroomsAtMost": 1
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 850
+      }
+    },
+    {
+      "id": "SIZE-01",
+      "rule": "Unit size",
+      "says": "A unit with two or more bedrooms of up to 1,000 sq ft must be allowed.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ],
+        "bedroomsAtLeast": 2
+      },
+      "test": {
+        "type": "MAX_SIZE",
+        "sqFt": 1000
+      }
+    },
+    {
+      "id": "SIZE-02",
+      "rule": "The 800 sq ft floor",
+      "says": "Coverage, floor area ratio, front setbacks and lot size may not stop an 800 sq ft unit with 4 ft side and rear setbacks.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ]
+      }
+    },
+    {
+      "id": "SETBACK-01",
+      "rule": "Side and rear setbacks",
+      "says": "At most 4 ft may be required.",
+      "citation": "Gov. Code § 66314; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED",
+          "ADDITION"
+        ]
+      },
+      "test": {
+        "type": "MIN_SETBACK",
+        "ft": 4
+      }
+    },
+    {
+      "id": "SETBACK-02",
+      "rule": "Converting a building",
+      "says": "No setback may be required for a legal existing garage or building.",
+      "citation": "Gov. Code § 66314; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "CONVERSION",
+          "INSIDE"
+        ]
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Height",
+      "says": "A detached unit up to 16 ft tall must be allowed.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ],
+        "nearTransit": false
+      },
+      "test": {
+        "type": "MAX_HEIGHT",
+        "ft": 16
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Height",
+      "says": "Near major transit, a detached unit up to 18 ft must be allowed, plus 2 ft to match the roof pitch.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "DETACHED"
+        ],
+        "nearTransit": true
+      },
+      "test": {
+        "type": "MAX_HEIGHT",
+        "ft": 18
+      }
+    },
+    {
+      "id": "HEIGHT-01",
+      "rule": "Height",
+      "says": "An attached unit may be 25 ft tall or as tall as the zone allows, whichever is lower.",
+      "citation": "Gov. Code § 66321; HCD ADU Handbook, March 2026",
+      "when": {
+        "kinds": [
+          "ADDITION"
+        ]
+      },
+      "test": {
+        "type": "MAX_HEIGHT",
+        "ft": 25
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "None within a half-mile walk of transit.",
+      "citation": "Gov. Code § 66322; HCD ADU Handbook, March 2026",
+      "when": {
+        "nearTransit": true
+      }
+    },
+    {
+      "id": "PARK-01",
+      "rule": "Parking",
+      "says": "At most one space. None for conversions, or in a historic district.",
+      "citation": "Gov. Code § 66314, 66322; HCD ADU Handbook, March 2026",
+      "when": {
+        "nearTransit": false
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "OWNER-01",
+      "rule": "Owner living there",
+      "says": "It may not be required for an ADU. A junior ADU that shares a bathroom with the house can require it.",
+      "citation": "Gov. Code § 66315; HCD ADU Handbook, March 2026"
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Impact fees",
+      "says": "None for a unit of 750 sq ft or less.",
+      "citation": "Gov. Code § 66311.5; HCD ADU Handbook, March 2026",
+      "when": {
+        "unitUnderSqFt": 750.5
+      }
+    },
+    {
+      "id": "FEE-01",
+      "rule": "Impact fees",
+      "says": "Charged in proportion to the size of the house.",
+      "citation": "Gov. Code § 66311.5; HCD ADU Handbook, March 2026",
+      "when": {
+        "unitAtLeastSqFt": 750.5
+      },
+      "status": "WARNING"
+    },
+    {
+      "id": "HOA-01",
+      "rule": "HOA rules",
+      "says": "An HOA may not ban or unreasonably restrict an ADU.",
+      "citation": "HCD ADU Handbook, March 2026",
+      "when": {
+        "hoa": true
+      }
+    },
+    {
+      "id": "STR-01",
+      "rule": "Rental length",
+      "says": "Many ADUs may only be rented for more than 30 days.",
+      "citation": "Gov. Code § 66323; HCD ADU Handbook, March 2026",
+      "status": "WARNING"
+    }
+  ],
+  "timeline": "The city must decide within 60 days of a complete application.",
+  "questions": [
+    "Has HCD found problems with the city's ADU ordinance?",
+    "Do the 2027 changes in AB 956 or SB 1117 help this project?"
+  ],
+  "cities": [
+    "Los Angeles",
+    "San Diego",
+    "San Jose",
+    "San Francisco",
+    "Fresno",
+    "Sacramento",
+    "Long Beach",
+    "Oakland",
+    "Bakersfield",
+    "Anaheim",
+    "Santa Ana",
+    "Riverside",
+    "Irvine",
+    "Berkeley",
+    "Pasadena, California",
+    "Santa Barbara",
+    "Santa Cruz"
+  ],
+  "unverified": [
+    "Read in the state's handbook. The code sections themselves were not read.",
+    "Bills reported to change these rules from January 1, 2027 (AB 956 and SB 1117) were not read."
+  ],
+  "presets": [
+    {
+      "label": "Two-bedroom backyard cottage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1000,
+        "houseSqFt": 1800,
+        "lotSqFt": 6000,
+        "place": "res",
+        "bedrooms": 2,
+        "heightFt": 16,
+        "setbackFt": 4
+      }
+    },
+    {
+      "label": "Garage conversion near transit",
+      "inputs": {
+        "kind": "CONVERSION",
+        "aduSqFt": 420,
+        "houseSqFt": 1500,
+        "lotSqFt": 5000,
+        "place": "res",
+        "bedrooms": 0,
+        "nearTransit": true
+      }
+    },
+    {
+      "label": "Tall studio over a garage",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 600,
+        "houseSqFt": 1600,
+        "lotSqFt": 5500,
+        "place": "res",
+        "bedrooms": 0,
+        "heightFt": 22,
+        "setbackFt": 4
+      }
+    },
+    {
+      "label": "1,200 sq ft two-bedroom",
+      "inputs": {
+        "kind": "DETACHED",
+        "aduSqFt": 1200,
+        "houseSqFt": 2000,
+        "lotSqFt": 8000,
+        "place": "res",
+        "bedrooms": 2,
+        "heightFt": 16,
+        "setbackFt": 5
+      }
+    }
+  ]
+}

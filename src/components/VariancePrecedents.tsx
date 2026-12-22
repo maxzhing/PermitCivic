@@ -146,7 +146,7 @@ export function VariancePrecedents({
             setQuery(e.target.value);
             setShown(PAGE);
           }}
-          placeholder="Search by case number, zone, words in the ruling or code section, e.g. R-60 garage setback"
+          placeholder="Search rulings, e.g. R-60 garage setback"
           className="h-10 w-full rounded-lg border border-hairline bg-white pl-9 pr-9 text-[13.5px] text-ink outline-none placeholder:text-[#94A3B8] focus:border-ink"
           data-testid="precedent-search"
         />

@@ -18,6 +18,9 @@ interface ModeState {
   /** The jurisdiction on screen in the workbench, so the header pill and dataset viewer follow it. */
   jurisdiction: ActiveJurisdiction | null;
   setJurisdiction: (j: ActiveJurisdiction) => void;
+  /** Open a place in the workbench and bring it into view. Used by the coverage map. */
+  openPlace: (id: string) => void;
+  subscribePlace: (fn: (id: string) => void) => () => void;
 }
 
 export interface ActiveJurisdiction {
@@ -36,6 +39,7 @@ export const preloadGuide = () => void import("./SimpleGuide");
 export function ModeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>("workbench");
   const listeners = useRef(new Set<ScenarioListener>());
+  const placeListeners = useRef(new Set<(id: string) => void>());
   const [jurisdiction, setJurisdiction] = useState<ActiveJurisdiction | null>(null);
 
   const selectMode = useCallback((next: Mode, opts?: { scroll?: boolean }) => {
@@ -62,9 +66,23 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const openPlace = useCallback(
+    (id: string) => {
+      placeListeners.current.forEach((fn) => fn(id));
+      selectMode("workbench", { scroll: true });
+    },
+    [selectMode],
+  );
+  const subscribePlace = useCallback((fn: (id: string) => void) => {
+    placeListeners.current.add(fn);
+    return () => {
+      placeListeners.current.delete(fn);
+    };
+  }, []);
+
   const value = useMemo(
-    () => ({ mode, selectMode, loadScenario, subscribeScenario, jurisdiction, setJurisdiction }),
-    [mode, selectMode, loadScenario, subscribeScenario, jurisdiction],
+    () => ({ mode, selectMode, loadScenario, subscribeScenario, jurisdiction, setJurisdiction, openPlace, subscribePlace }),
+    [mode, selectMode, loadScenario, subscribeScenario, jurisdiction, openPlace, subscribePlace],
   );
   return <ModeCtx.Provider value={value}>{children}</ModeCtx.Provider>;
 }
