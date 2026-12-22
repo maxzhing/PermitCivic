@@ -100,8 +100,9 @@ const PIPELINE = [
   { name: "Optional enrichment", tool: "gemini-3.5-flash-lite, JSON mode", detail: "Rewords the summary. It cannot change a rule, fee or verdict." },
 ] as const;
 
-/** Sources in the footer, one entry per place besides the benchmark county, which lists its own. */
+/** Sources in the footer, one entry per place. */
 const SOURCE_GROUPS = [
+  { name: "Montgomery County, MD", sources: [...new Map([...RULES.verification.sources, ...RULES.projectBudget.sources].map((s) => [s.url, s])).values()] },
   ...Object.values(RULESETS)
     .filter((r) => r.jurisdictionId !== BENCHMARK_JURISDICTION)
     .map((r) => ({ name: r.jurisdictionName, sources: r.sources ?? [] })),
@@ -143,6 +144,7 @@ export default function Home() {
             workbench={
               <Workbench
                 places={PLACES}
+                reviewed={RULES.verification.lastReviewed}
                 sampleDocs={sampleDocs}
                 zoneGeometry={zoneGeometry}
                 legacyGarageSetbackFt={RULES.setbacks.garageConversion.typicalLegacySetbackFt}
@@ -338,7 +340,7 @@ export default function Home() {
       </main>
 
       <footer data-print="hide" className="border-t border-hairline bg-card/60">
-        <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 text-[13px] text-ink-2 sm:px-8 md:grid-cols-[1fr_1.2fr]">
+        <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 text-[13px] text-ink-2 sm:px-8 md:grid-cols-[1fr_1.7fr]">
           <div>
             <div className="flex items-center gap-2.5 text-ink">
               <BrandMark className="size-6" />
@@ -369,24 +371,14 @@ export default function Home() {
           </div>
           <div>
             <h2 className="font-semibold text-ink">Sources</h2>
-            <h3 className="mt-2 text-muted">Montgomery County</h3>
-            <ul className="mt-2 grid gap-1.5">
-              {RULES.verification.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-hairline underline-offset-[3px] hover:decoration-ink">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 divide-y divide-hairline border-y border-hairline">
+            <div className="mt-3 border-t border-hairline sm:columns-2 sm:gap-x-8">
               {SOURCE_GROUPS.map((g) => (
-                <details key={g.name} className="group">
+                <details key={g.name} className="group break-inside-avoid border-b border-hairline">
                   <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 py-1.5 text-ink [&::-webkit-details-marker]:hidden">
                     <ChevronRight className="size-3.5 text-muted transition-transform duration-150 group-open:rotate-90" aria-hidden />
                     {g.name}
                     <span className="ml-auto text-[12px] text-muted">
-                      {g.sources.length} {g.sources.length === 1 ? "source" : "sources"}
+                      {g.sources.length}<span className="sr-only"> sources</span>
                     </span>
                   </summary>
                   <ul className="grid gap-1.5 pb-3 pl-[22px]">

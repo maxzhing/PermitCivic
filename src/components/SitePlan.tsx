@@ -128,7 +128,13 @@ export const SitePlan = memo(function SitePlan(p: Props) {
   const showEnvelope = p.aduType !== "ATTACHED" && envelope.height >= 4 && envelope.width >= 4;
   const isGarage = p.aduType === "GARAGE_CONVERSION";
   const isAttached = p.aduType === "ATTACHED";
-  const aduW = Math.min(Math.sqrt(Math.max(p.aduSqFt, 0)) * 1.25, frontage);
+  // Prefer a 1.25-to-1 plan. When that is wider than the space between the setbacks, use a narrower,
+  // deeper one (up to 1 to 2.2) if it fits, so the sketch does not call a buildable unit too big.
+  const wide = Math.sqrt(Math.max(p.aduSqFt, 0)) * 1.25;
+  const roomW = envelope.width / scale;
+  const roomD = envelope.height / scale;
+  const canNarrow = !isAttached && !isGarage && wide > roomW && roomW > 0 && roomW * roomW * 2.2 >= p.aduSqFt && p.aduSqFt / roomW <= roomD;
+  const aduW = Math.min(canNarrow ? roomW : wide, frontage);
   const aduD = p.aduSqFt > 0 && aduW > 0 ? p.aduSqFt / aduW : 0;
   const adu = isAttached
     ? box(house.x, house.y + house.height * 0.55, house.width * 0.55, house.height * 0.45)

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowRight, FileText, FileUp, Loader2, Play, Plus, ScanLine } from "lucide-react";
+import { ChevronDown, ArrowRight, FileText, FileUp, Loader2, Play, Plus, ScanLine } from "lucide-react";
 import { EASE_OUT, PRESS } from "@/lib/motion";
 import { scenarioFromSearch, shareUrlFor, writeScenario, type Scenario, type ScenarioRequest } from "@/lib/scenario";
 import {
@@ -200,6 +200,8 @@ interface MocoWorkbenchProps {
   zoneGeometry: ZoneGeometry;
   legacyGarageSetbackFt: number;
   costHints: CostHints;
+  /** Date the county's rules were last reviewed. */
+  reviewed: string;
 }
 
 function MocoWorkbench({
@@ -207,6 +209,7 @@ function MocoWorkbench({
   zoneGeometry,
   legacyGarageSetbackFt,
   costHints,
+  reviewed,
   pendingScenario,
   onPendingConsumed,
   onOpenPlace,
@@ -404,124 +407,13 @@ function MocoWorkbench({
     <>
       <div className="overflow-hidden rounded-2xl border border-hairline bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-28px_rgba(15,23,42,0.18)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline px-5 py-3.5 sm:px-6">
-          <h2 className="text-[15px] font-semibold">Diagnostic workbench</h2>
-          <p className="text-[13px] text-muted">Pick a rulebook, describe the project, run the check.</p>
+          <h2 className="text-[15px] font-semibold">Montgomery County, MD</h2>
+          <p className="text-[13px] text-muted">Rules reviewed {reviewed}</p>
         </div>
 
         <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-          {/* Step 1 ------------------------------------------------------------ */}
-          <section aria-labelledby={`${ids}-s1`} className="border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:border-r">
-            <StepHeading n={1} id={`${ids}-s1`} title="Document source (optional)" />
-            <LayoutGroup id="docs">
-              <div className="mt-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Built-in Montgomery County documents">
-                {sampleDocs.map((d) => {
-                  const active = doc.kind === "sample" && doc.id === d.id;
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => {
-                        setDoc({ kind: "sample", id: d.id });
-                        setUpload({ status: "idle" });
-                      }}
-                      className={`relative isolate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                        active ? "text-white" : "text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      {active ? (
-                        <motion.span
-                          layoutId="activeDocPill"
-                          className="absolute inset-0 -z-10 rounded-full bg-ink"
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                        />
-                      ) : (
-                        <span className="absolute inset-0 -z-10 rounded-full border border-hairline" />
-                      )}
-                      {d.id === "scanned-variance" ? (
-                        <ScanLine className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
-                      ) : (
-                        <FileText className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
-                      )}
-                      {d.shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-            </LayoutGroup>
-
-            <motion.div
-              onDragEnter={(e) => {
-                e.preventDefault();
-                setDragOver(true);
-              }}
-              onDragOver={(e) => e.preventDefault()}
-              onDragLeave={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOver(false);
-              }}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragOver(false);
-                const file = e.dataTransfer.files[0];
-                if (file) void readFile(file);
-              }}
-              animate={{ scale: dragOver ? 1.015 : 1 }}
-              transition={{ duration: 0.18, ease: EASE_OUT }}
-              className={`mt-4 rounded-xl border border-dashed px-4 py-5 text-center transition-colors duration-[180ms] ${
-                dragOver ? "border-ink bg-canvas" : doc.kind === "upload" ? "border-ink/40 bg-canvas/60" : "border-[#CBD5E1]"
-              }`}
-            >
-              <FileUp className="mx-auto size-5 text-muted" aria-hidden />
-              <p className="mt-2 text-[13px] text-ink-2">
-                Drop a county PDF here, or{" "}
-                <button type="button" className="font-medium text-ink underline underline-offset-2" onClick={() => fileInput.current?.click()}>
-                  choose a file
-                </button>
-              </p>
-              <p className="mt-1 text-[12px] text-muted">Up to 4 MB. Text is read on the server and not stored.</p>
-              <input
-                ref={fileInput}
-                type="file"
-                aria-label="Upload a PDF"
-                accept="application/pdf,.pdf"
-                className="sr-only"
-                tabIndex={-1}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) void readFile(file);
-                  e.target.value = "";
-                }}
-              />
-              {upload.status === "reading" ? (
-                <p className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] text-ink-2">
-                  <Loader2 className="size-3.5 animate-spin" aria-hidden /> Reading text layer…
-                </p>
-              ) : upload.status === "error" ? (
-                <p className="mt-2 text-[12.5px] font-medium text-block" role="alert">
-                  {upload.message}
-                </p>
-              ) : null}
-            </motion.div>
-
-            {docMeta ? (
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12.5px]">
-                <dt className="text-muted">Document</dt>
-                <dd className="font-medium text-ink">{docMeta.title}</dd>
-                <dt className="text-muted">Issuer</dt>
-                <dd className="text-ink-2">{docMeta.issuer}</dd>
-                <dt className="text-muted">Text layer</dt>
-                <dd className="font-mono text-ink-2 tabular">
-                  {docMeta.pages} pp, {docMeta.chars.toLocaleString("en-US")} chars
-                  {lowText ? <span className="ml-2 rounded bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">needs OCR</span> : null}
-                </dd>
-              </dl>
-            ) : null}
-          </section>
-
-          {/* Step 2 ------------------------------------------------------------ */}
-          <section aria-labelledby={`${ids}-s2`} className="border-t border-hairline p-5 sm:p-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:border-t-0">
-            <StepHeading n={2} id={`${ids}-s2`} title="Project parameters" />
+          <section aria-labelledby={`${ids}-s2`} className="border-hairline p-5 sm:p-6 lg:col-span-7 lg:row-span-2 lg:border-r">
+            <StepHeading n={1} id={`${ids}-s2`} title="Your project" />
 
             <div className="mt-4">
               <p className="text-[12.5px] text-muted">Try an example.</p>
@@ -689,10 +581,8 @@ function MocoWorkbench({
             </div>
           </section>
 
-          {/* Live site plan: its own grid cell. Phones and tablets get it after the parameters, so
-              it sits next to the inputs that change it; desktop keeps it under step 1. */}
-          <div className="border-t border-hairline p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:border-r lg:border-t-0 lg:pt-0">
-            <p className="mb-2 text-[12.5px] font-medium text-ink-2 lg:sr-only">Live site plan</p>
+          <div className="border-t border-hairline p-5 sm:p-6 lg:col-span-5 lg:border-t-0">
+            <h3 className="mb-3 text-[15px] font-semibold">Your lot</h3>
             <div className="mx-auto w-full max-w-[360px] rounded-xl border border-hairline bg-canvas/50 p-4 lg:max-w-none">
               <SitePlan
                 zone={params.zone}
@@ -707,6 +597,120 @@ function MocoWorkbench({
               />
             </div>
           </div>
+
+          {/* Optional document: only the AI summary reads it, so it comes last and stays closed. */}
+          <details className="group/doc border-t border-hairline p-5 sm:p-6 lg:col-span-5 lg:self-start">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+              Add a document (optional)
+              <ChevronDown className="ml-auto size-4 text-muted transition-transform duration-150 group-open/doc:rotate-180" aria-hidden />
+            </summary>
+            <p className="mt-2 text-[13px] text-ink-2">Only the written summary uses it. The check does not.</p>
+            <LayoutGroup id="docs">
+              <div className="mt-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Built-in Montgomery County documents">
+                {sampleDocs.map((d) => {
+                  const active = doc.kind === "sample" && doc.id === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => {
+                        setDoc({ kind: "sample", id: d.id });
+                        setUpload({ status: "idle" });
+                      }}
+                      className={`relative isolate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                        active ? "text-white" : "text-ink-2 hover:text-ink"
+                      }`}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId="activeDocPill"
+                          className="absolute inset-0 -z-10 rounded-full bg-ink"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        />
+                      ) : (
+                        <span className="absolute inset-0 -z-10 rounded-full border border-hairline" />
+                      )}
+                      {d.id === "scanned-variance" ? (
+                        <ScanLine className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
+                      ) : (
+                        <FileText className="mr-1.5 inline size-3.5 -translate-y-px" aria-hidden />
+                      )}
+                      {d.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+
+            <motion.div
+              onDragEnter={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragOver={(e) => e.preventDefault()}
+              onDragLeave={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOver(false);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                const file = e.dataTransfer.files[0];
+                if (file) void readFile(file);
+              }}
+              animate={{ scale: dragOver ? 1.015 : 1 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
+              className={`mt-4 rounded-xl border border-dashed px-4 py-5 text-center transition-colors duration-[180ms] ${
+                dragOver ? "border-ink bg-canvas" : doc.kind === "upload" ? "border-ink/40 bg-canvas/60" : "border-[#CBD5E1]"
+              }`}
+            >
+              <FileUp className="mx-auto size-5 text-muted" aria-hidden />
+              <p className="mt-2 text-[13px] text-ink-2">
+                Drop a county PDF here, or{" "}
+                <button type="button" className="font-medium text-ink underline underline-offset-2" onClick={() => fileInput.current?.click()}>
+                  choose a file
+                </button>
+              </p>
+              <p className="mt-1 text-[12px] text-muted">Up to 4 MB. Text is read on the server and not stored.</p>
+              <input
+                ref={fileInput}
+                type="file"
+                aria-label="Upload a PDF"
+                accept="application/pdf,.pdf"
+                className="sr-only"
+                tabIndex={-1}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void readFile(file);
+                  e.target.value = "";
+                }}
+              />
+              {upload.status === "reading" ? (
+                <p className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] text-ink-2">
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden /> Reading text layer…
+                </p>
+              ) : upload.status === "error" ? (
+                <p className="mt-2 text-[12.5px] font-medium text-block" role="alert">
+                  {upload.message}
+                </p>
+              ) : null}
+            </motion.div>
+
+            {docMeta ? (
+              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12.5px]">
+                <dt className="text-muted">Document</dt>
+                <dd className="font-medium text-ink">{docMeta.title}</dd>
+                <dt className="text-muted">Issuer</dt>
+                <dd className="text-ink-2">{docMeta.issuer}</dd>
+                <dt className="text-muted">Text layer</dt>
+                <dd className="font-mono text-ink-2 tabular">
+                  {docMeta.pages} pp, {docMeta.chars.toLocaleString("en-US")} chars
+                  {lowText ? <span className="ml-2 rounded bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">needs OCR</span> : null}
+                </dd>
+              </dl>
+            ) : null}
+          </details>
         </div>
 
         <div className="flex flex-col gap-3 border-t border-hairline bg-canvas/60 px-5 py-4 sm:flex-row sm:items-center sm:px-6">

@@ -53,15 +53,15 @@
       },
       {
         "path": "fireSuppression.estimatedCostRange",
-        "reason": "Typical installed cost, not a published figure."
+        "reason": "Sprinkler cost: a typical installed price, not a published figure."
       },
       {
         "path": "extensions.mocoBenchmark.wellSeptic",
-        "reason": "The separate-system rule is from DPS guidance; the dollar ranges are planning estimates, not published figures."
+        "reason": "Septic costs are planning estimates. The separate-system rule is from DPS guidance."
       },
       {
         "path": "extensions.mocoBenchmark.utilities.estimatedCostUsd",
-        "reason": "Planning estimate; WSSC sets the actual charges."
+        "reason": "Water and sewer cost: the $2,137 charge is published; the top of the range is an estimate."
       },
       {
         "path": "licensingAndSequence.steps.3.waitDays",
@@ -69,11 +69,11 @@
       },
       {
         "path": "extensions.mocoBenchmark.projectBudget",
-        "reason": "Planning ranges from builder guides and a county presentation, not quotes."
+        "reason": "Construction and design costs are planning ranges from a local builder and a 2026 presentation, not quotes."
       },
       {
         "path": "extensions.mocoBenchmark.legislativeHistory.bill41_26.expectedEffectiveDate",
-        "reason": "Computed as 91 days after enactment; the bill may set another date."
+        "reason": "Bill 41-26 start date: computed as 91 days after enactment. The bill may set another date."
       }
     ]
   },
@@ -294,7 +294,7 @@
       "supersedes": "ZTA 19-01 accessory dwelling unit standards (detached ADU capped at 50% of the principal dwelling or 1,200 sq ft, whichever is less)",
       "verification": {
         "status": "ENACTED",
-        "lastReviewed": "2026-12-21",
+        "lastReviewed": "2026-12-22",
         "notes": [
           "Ordinance 20-36 (ZTA 26-06) took effect October 5, 2026. The signed text defines an ADU as not greater than 75% of the size of the primary dwelling, allows one ADU per lot, and requires an ADU to meet the setback, height and lot coverage standards for an accessory structure in its zone (§ 59.3.3.3.A).",
           "Accessory structure setbacks, heights and coverage for R-60, R-90, R-200, RE-1 and RE-2 were read from the DPS Development Standards sheets for each zone (dated 2014–2017). R-40 and RE-2C have no readable sheet and are assumed from R-60 and RE-2.",
